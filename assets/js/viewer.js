@@ -3,8 +3,8 @@
 // Keep the source for export. The viewer and parts use the cleaned geometry.
 
 import { bareBoard } from './bare-board.js?v=mv49';
-import { materialFor, partFinish } from './finishes.js?v=mv49';
-import { THREE, threeQuarter, tokenColor } from './stage.js?v=mv50';
+import { materialFor, partFinish } from './finishes.js?v=mv51';
+import { THREE, threeQuarter, tokenColor } from './stage.js?v=mv51';
 import { loadGLB } from './model-file.js';
 import { originalMeshes } from './stl.js';
 import { planExplosion } from './explode.js';

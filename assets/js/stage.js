@@ -1,4 +1,4 @@
-import { CanvasView } from './canvas-view.js?v=mv50';
+import { CanvasView } from './canvas-view.js?v=mv51';
 // The 3D stage: one canvas, one camera, studio lights that travel with the camera,
 // free orbit, and drawing only when something changed.
 // "The model is lit like a studio object: matte light-grey material on the paper background,
@@ -165,7 +165,8 @@ export class Stage {
   }
 
   /** Put the camera on the standard three-quarter view, far enough to see everything. */
-  frame(direction = this.viewDirection, margin = 1.12) {
+  frame(direction = this.viewDirection, margin = this.playbackBounds ? this.replayMargin ?? 1.12 : 1.12) {
+    if(this.playbackBounds)this.replayMargin=margin;
     this.viewDirection = direction.clone().normalize();
     this.camera.up.set(0, 1, 0);
     this.#place(this.bounds, this.viewDirection, margin);
@@ -200,6 +201,7 @@ export class Stage {
     this.controls.maxDistance = Math.max(radius * 9, distance * 2.5);
     this.camera.lookAt(centre);
     this.controls.update();
+    this.automaticFit=this.playbackBounds ? {box,margin,position:this.camera.position.clone(),centre} : null;
     this.invalidate();
   }
 
@@ -214,6 +216,11 @@ export class Stage {
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.controls.handleResize();
+    // A narrower viewport must not crop a freshly framed press. Respect
+    // any manual orbit, pan or zoom since the last explicit fit.
+    const fit=this.automaticFit;
+    if(this.playbackBounds && fit && this.camera.position.distanceToSquared(fit.position)<1e-8 &&
+       this.controls.target.distanceToSquared(fit.centre)<1e-8)this.fit(fit.box,fit.margin);
     this.invalidate();
   }
 
@@ -250,9 +257,18 @@ export class Stage {
     if (this._dirty) {
       this._dirty = false;
       // keep the depth range tight around the model: large CAD files z-fight otherwise
-      const sphere = this.bounds.getBoundingSphere(new THREE.Sphere());
-      const distance = this.camera.position.distanceTo(sphere.center);
-      const reach = Math.max(sphere.radius * 2.2, 1);
+      const bounds=this.playbackBounds || this.bounds;
+      const sphere=bounds.getBoundingSphere(new THREE.Sphere());
+      let distance=this.camera.position.distanceTo(sphere.center);
+      let reach=Math.max(sphere.radius*2.2,1);
+      if(this.playbackBounds){
+        // Using a sphere around the entire press puts the near plane next
+        // to the camera, losing depth precision at the bed and skates.
+        const forward=this.camera.getWorldDirection(new THREE.Vector3());
+        const size=bounds.getSize(new THREE.Vector3());
+        distance=forward.dot(sphere.center.sub(this.camera.position));
+        reach=12+.5*(Math.abs(forward.x)*size.x+Math.abs(forward.y)*size.y+Math.abs(forward.z)*size.z);
+      }
       this.camera.near = Math.max(0.05, distance - reach);
       this.camera.far = Math.max(this.camera.near + 1, distance + reach);
       this.camera.updateProjectionMatrix();

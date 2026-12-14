@@ -1,8 +1,9 @@
+import {causticGLSL, opticalTexture, glassRadius} from './optics.js?v=mv51';
 // Progressive full-triangle paths for WebGL 2. No readbacks or CPU pixel copies.
 // A threaded BVH is uploaded once per pose. Orbiting only resets accumulation.
-import { THREE } from './stage.js?v=mv50';
-import { blueGLSL, blueTile } from './sampling.js?v=mv50';
-import { finishGLSL } from './finishes.js?v=mv49';
+import { THREE } from './stage.js?v=mv51';
+import { blueGLSL, blueTile, scramble } from './sampling.js?v=mv51';
+import { finishGLSL } from './finishes.js?v=mv51';
 
 const vertexShader=`
   void main(){ gl_Position=vec4(position.xy,0.,1.); }
@@ -16,7 +17,7 @@ const fragmentShader=`
   uniform mat4 pose;
   uniform float tanFov, aspect;
   uniform vec3 backdrop,plateMin,plateMax;
-  uniform vec4 plate;
+  ${causticGLSL}
   ${blueGLSL}
   ${finishGLSL}
   vec4 fetch4(highp sampler2D t,int i) {
@@ -76,13 +77,28 @@ const fragmentShader=`
     for(int bounce=0;bounce<2;bounce++){
       Hit hit;
       bool found=trace(o,d,5000.,false,hit);
-      if(bounce==0 && plate.a>0.) {
+      if(bounce==0 && glassBottom> -1.e4) {
         vec3 x=(plateMin-o)/(d+vec3(1.e-12)), y=(plateMax-o)/(d+vec3(1.e-12));
         vec3 lo=min(x,y),hi=max(x,y);
         float entry=max(lo.x,max(lo.y,lo.z));
-        if(entry>0. && entry<min(hit.t,min(hi.x,min(hi.y,hi.z)))){
-          radiance=plate.rgb*plate.a;
-          weight*=1.-plate.a;
+        float leave=min(hi.x,min(hi.y,hi.z));
+        if(entry>0. && entry<min(hit.t,leave)){
+          const float radius=${glassRadius};
+          vec3 n=vec3(0.);
+          for(int i=0;i<3;i++){
+            vec3 p=o+entry*d;
+            vec3 edge=p-clamp(p,plateMin+radius,plateMax-radius);
+            n=normalize(edge);
+            entry+=max(0.,length(edge)-radius)/max(.08,-dot(d,n));
+          }
+          if(entry<min(hit.t,leave) && dot(d,n)<0.){
+            float f=.041+.959*pow(1.-clamp(-dot(n,d),0.,1.),5.);
+            float spec=2.*f/(1.+f);
+            vec3 r=reflect(d,n);
+            vec3 env=vec3(.099,.185,.218)+.14*max(0.,r.y)+ribbon(vec3(r.x,-r.z,r.y),.18)*1.45;
+            radiance=spec*env;
+            weight=(1.-spec)*exp(-vec3(.006,.0016,.002)*min(40.,leave-entry));
+          }
         }
       }
       if(!found){
@@ -116,7 +132,7 @@ const fragmentShader=`
       if(cosine>0. && !trace(o,l,length(delta),true,tmp)) {
         float h=max(0.,dot(n,normalize(l-d)));
         float spec=pow(h,min(135.,7./(r*r)));
-        value+=albedo*cosine*(1.04-.68*m)+spec*(.082+.34*m);
+        value+=caustic(o)*(albedo*cosine*(1.04-.68*m)+spec*(.082+.34*m));
       }
       value+=ribbon(vec3(refl.x,-refl.z,refl.y),r)*(.054+.16*m)+.038*pow(1.-facing,4.);
       radiance+=weight*value;
@@ -167,11 +183,14 @@ export class GpuTrace {
     const {tree,faces,vertices,nodes,plate}=data;
     if(Math.ceil(vertices.length/4096)>this.renderer.capabilities.maxTextureSize)throw Error('Mesh exceeds graphics limits');
     this.maps=[texture(tree),texture(faces),texture(vertices),blueTile(THREE)];
+    if(plate)this.maps.push(opticalTexture(THREE));
+    this.shifts=new Uint8Array(12);
     this.uniforms={
+      filmShift:{value:new THREE.Vector4()},keyShift:{value:new THREE.Vector4()},returnShift:{value:new THREE.Vector4()},
       nodesTex:{value:this.maps[0]},facesTex:{value:this.maps[1]},verticesTex:{value:this.maps[2]},
       plateMin:{value:new THREE.Vector3(...(plate?.min || []))},
       plateMax:{value:new THREE.Vector3(...(plate?.max || []))},
-      plate:{value:plate ? new THREE.Vector4(...plate.color,plate.opacity) : new THREE.Vector4(0,0,0,0)},
+      glassBottom:{value:plate?.min[1] ?? -1e5},fluxTable:{value:this.maps[4] || null},
       ranks:{value:this.maps[3]},count:{value:nodes},historyTex:{value:null},passIndex:{value:0},
       size:{value:new THREE.Vector2()},tileOffset:{value:new THREE.Vector2()},pose:{value:new THREE.Matrix4()},
       tanFov:{value:0},aspect:{value:1},backdrop:{value:new THREE.Vector3()},
@@ -219,6 +238,12 @@ export class GpuTrace {
     const [previous,next]=this.buffers;
     this.uniforms.historyTex.value=previous.texture;
     this.uniforms.passIndex.value=this.sample;
+    if(this.row===0){
+      const ranks=scramble(this.sample,this.shifts);
+      this.uniforms.filmShift.value.fromArray(ranks);
+      this.uniforms.keyShift.value.fromArray(ranks,4);
+      this.uniforms.returnShift.value.fromArray(ranks,8);
+    }
     this.screen.material=this.path;
     // Limit the amount of GPU time submitted before the next camera update.
     const rows=Math.min(next.height-this.row,Math.max(1,Math.floor(this.budget/next.width)));

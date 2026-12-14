@@ -15,7 +15,7 @@ function report(error) {
 
 async function init() {
   const [{Stage}, {ReplayPanel}, index, catalog] = await Promise.all([
-    import('./stage.js?v=mv50'),import('./replay.js?v=mv50'),
+    import('./stage.js?v=mv51'),import('./replay.js?v=mv51'),
     fetchJSON('sim/index.json?v=mv49'),loadCatalog()
   ]);
   const stage = new Stage($('#stage'));

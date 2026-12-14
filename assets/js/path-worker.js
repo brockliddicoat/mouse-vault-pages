@@ -1,19 +1,19 @@
+import {caustic, glassRadius,useOptics} from './optics.js?v=mv51';
 // Shared triangle hierarchy for both paths. Only the fallback traces on the CPU.
-import { blue } from './sampling.js?v=mv50';
-import { coat } from './finishes.js?v=mv49';
+import { blue, scramble } from './sampling.js?v=mv51';
+import { coat } from './finishes.js?v=mv51';
 let pos, normal, tint, metal, rough, indices, order, boxes, nodes;
 let reference, surface, plate;
 const PI = Math.PI, finish={};
 let pixel, dimension;
-const offset=new Float64Array(12);
+const offset=new Uint8Array(12);
 // The two lighting streams are shifted on the same torus as the GLSL sampler.
 const streams=[0,27+6*64,13+41*64];
 function random(){
   const k=dimension++;
   const shift=streams[k>>2];
   const rank=((pixel+shift)&63)|(((pixel&4032)+(shift&4032))&4032);
-  const a=(blue[4*rank+(k&3)]+.5)/256+offset[k];
-  return a-Math.floor(a);
+  return ((blue[4*rank+(k&3)]^offset[k])+.5)/256;
 }
 const stack = new Int32Array(128);
 const hit = {face:-1,t:0,u:0,v:0};
@@ -30,11 +30,11 @@ function prepare(meshes) {
   rough = new Float32Array(size/3);
   indices = new Uint32Array(count);
   let vertex=0, offset=0;
-  for (const {p,n,c,index,base,metal:m,rough:r,restPoint,ids} of meshes) {
+  for (const {p,n,c,index,base,metal:m,rough:r,restPoint,ids,finish:id} of meshes) {
     pos.set(p,vertex*3);
     reference.set(restPoint || p,vertex*3);
     if (ids) surface.set(ids,vertex);
-    else surface.fill(m<.25 ? 5 : 12,vertex,vertex+p.length/3);
+    else surface.fill(id ?? (m<.25 ? 5 : 12),vertex,vertex+p.length/3);
     if (n) normal.set(n,vertex*3);
     for (let i=0;i<p.length;i++) tint[3*vertex+i] = c ? c[i] : base[i%3];
     metal.fill(m || 0, vertex, vertex+p.length/3);
@@ -181,23 +181,49 @@ function smooth(lo,hi,value) {
   return t*t*(3-2*t);
 }
 
-function throughPlate(x,y,z,dx,dy,dz,limit) {
+const transmission=new Float64Array(3);
+function throughPlate(x,y,z,dx,dy,dz,limit,acc,k) {
   const a=plate.min,b=plate.max;
   const x0=(a[0]-x)/(dx||1e-16),x1=(b[0]-x)/(dx||1e-16);
   const y0=(a[1]-y)/(dy||1e-16),y1=(b[1]-y)/(dy||1e-16);
   const z0=(a[2]-z)/(dz||1e-16),z1=(b[2]-z)/(dz||1e-16);
-  const entry=Math.max(Math.min(x0,x1),Math.min(y0,y1),Math.min(z0,z1));
-  return entry>0 && entry<Math.min(limit,Math.max(x0,x1),Math.max(y0,y1),Math.max(z0,z1));
+  let t=Math.max(Math.min(x0,x1),Math.min(y0,y1),Math.min(z0,z1));
+  const leave=Math.min(Math.max(x0,x1),Math.max(y0,y1),Math.max(z0,z1));
+  if(t<=0 || t>=Math.min(limit,leave))return false;
+  const r=glassRadius;
+  let nx,ny,nz,cos;
+  for(let j=0;j<3;j++){
+    const px=x+t*dx,py=y+t*dy,pz=z+t*dz;
+    nx=px-Math.max(a[0]+r,Math.min(b[0]-r,px));
+    ny=py-Math.max(a[1]+r,Math.min(b[1]-r,py));
+    nz=pz-Math.max(a[2]+r,Math.min(b[2]-r,pz));
+    const len=Math.sqrt(nx*nx+ny*ny+nz*nz);
+    if(len===0)return false;
+    nx/=len;ny/=len;nz/=len;
+    cos=-(nx*dx+ny*dy+nz*dz);
+    t+=Math.max(0,len-r)/Math.max(.08,cos);
+  }
+  if(t>=Math.min(limit,leave) || cos<=0)return false;
+  const rx=dx+2*cos*nx,ry=dy+2*cos*ny,rz=dz+2*cos*nz;
+  const f=.041+.959*(1-Math.min(1,cos))**5,spec=2*f/(1+f);
+  const warm=(1-smooth(.025,.0922,Math.abs(Math.abs(rx)-.84)))*smooth(-.3,.3,ry);
+  const cool=(1-smooth(.05,.1172,Math.abs(ry-.59)))*smooth(.17,.8,rz);
+  const sky=.14*Math.max(0,ry),len=Math.min(40,leave-t);
+  acc[k]+=spec*(.099+sky+1.45*(warm+.77*cool));
+  acc[k+1]+=spec*(.185+sky+1.45*(.96*warm+.87*cool));
+  acc[k+2]+=spec*(.218+sky+1.45*(.91*warm+cool));
+  transmission[0]=(1-spec)*Math.exp(-.006*len);
+  transmission[1]=(1-spec)*Math.exp(-.0016*len);
+  transmission[2]=(1-spec)*Math.exp(-.002*len);
+  return true;
 }
 
 function sampleRay(x,y,z,dx,dy,dz,backdrop,acc,k) {
   let red=1,green=1,blue=1;
   for (let bounce=0;bounce<2;bounce++) {
     const found=intersect(x,y,z,dx,dy,dz,5000,false);
-    if(!bounce && plate && throughPlate(x,y,z,dx,dy,dz,found ? hit.t : 5000)){
-      const {color,opacity}=plate;
-      for(let i=0;i<3;i++)acc[k+i]+=color[i]*opacity;
-      red=green=blue=1-opacity;
+    if(!bounce && plate && throughPlate(x,y,z,dx,dy,dz,found ? hit.t : 5000,acc,k)){
+      red=transmission[0];green=transmission[1];blue=transmission[2];
     }
     if(!found) {
       if(!bounce){
@@ -205,8 +231,8 @@ function sampleRay(x,y,z,dx,dy,dz,backdrop,acc,k) {
         return;
       }
       const sky=.25+.4*Math.max(0,dy);
-      const a=(1-smooth(.025,.1149,Math.abs(Math.abs(dx)-.84)))*smooth(-.3,.3,dy);
-      const b=(1-smooth(.05,.1399,Math.abs(dy-.59)))*smooth(.17,.8,dz);
+      const a=(1-smooth(.025,.1299,Math.abs(Math.abs(dx)-.84)))*smooth(-.3,.3,dy);
+      const b=(1-smooth(.05,.1549,Math.abs(dy-.59)))*smooth(.17,.8,dz);
       acc[k]+=red*(sky+1.35*(a+.77*b));
       acc[k+1]+=green*(sky+1.35*(.96*a+.87*b));
       acc[k+2]+=blue*(sky+1.35*(.91*a+b));
@@ -251,10 +277,11 @@ function sampleRay(x,y,z,dx,dy,dz,backdrop,acc,k) {
     const facing=Math.max(0,Math.min(1,-(nx*dx+ny*dy+nz*dz)));
     let diffuse=.115+.155*Math.max(0,nx*.78+ny*.59+nz*.21), highlight=0;
     if(cosine>0 && gx*lx+gy*ly+gz*lz>0 && !intersect(x,y,z,lx,ly,lz,dist,true)) {
-      diffuse+=cosine*(1.04-.68*m);
+      const light=plate ? caustic(x,z,plate.min[1]-y) : 1;
+      diffuse+=light*cosine*(1.04-.68*m);
       const hx=lx-dx,hy=ly-dy,hz=lz-dz;
       const h=Math.max(0,(nx*hx+ny*hy+nz*hz)/Math.sqrt(hx*hx+hy*hy+hz*hz));
-      highlight=Math.pow(h,Math.min(135,7/(r*r)))*(.082+.34*m);
+      highlight=light*Math.pow(h,Math.min(135,7/(r*r)))*(.082+.34*m);
     }
     const rx=dx+2*facing*nx,ry=dy+2*facing*ny,rz=dz+2*facing*nz;
     const width=.015+r*.29;
@@ -271,7 +298,8 @@ function sampleRay(x,y,z,dx,dy,dz,backdrop,acc,k) {
     const bx=length*Math.cos(az), by=length*Math.sin(az), bz=s;
     if(m>.26) {
       dx+=2*facing*nx+r*r*bx; dy+=2*facing*ny+r*r*by; dz+=2*facing*nz+r*r*bz;
-      red=green=blue=red*(.16+.45*m);
+      const factor=.16+.45*m;
+      red*=factor;green*=factor;blue*=factor;
     } else {
       dx=nx+bx; dy=ny+by; dz=nz+bz;
       red*=cr*.72; green*=cg*.72; blue*=cb*.72;
@@ -324,6 +352,7 @@ self.onmessage=({data})=>{
   revision=data.revision;
   if (data.meshes) {
     plate=data.plate;
+    if(plate)useOptics(plate.profile);
     prepare(data.meshes);
     if (data.gpu) upload();
     return;
@@ -341,8 +370,6 @@ function display(linear) {
   const v=linear/(1+.22*linear);
   return 255*(v<=.0031308 ? v*12.92 : 1.055*Math.pow(v,1/2.4)-.055);
 }
-const rotation=[.754877666,.569840296,.430159704,.245122334,
-  .81917251,.67104361,.54970048,.45029952,.569840296,.754877666,.618033988,.414213562];
 
 async function refine(job) {
   const {rect:m,aspect,width:w,height:h,backdrop,fov,rows,lane,lanes,acc}=job;
@@ -352,7 +379,7 @@ async function refine(job) {
   const target=Math.min(job.limit,job.sample+(job.sample<4 ? 1 : 4));
   for(;job.sample<target;job.sample++){
     const sample=job.sample;
-    for(let i=0;i<rotation.length;i++)offset[i]=(sample*rotation[i])%1;
+    scramble(sample,offset);
     for(let y=lane,k=0;y<h;y+=lanes){
       if(performance.now()-tick>24){
         await new Promise(resolve=>setTimeout(resolve,0));

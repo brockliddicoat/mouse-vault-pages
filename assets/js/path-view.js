@@ -1,6 +1,7 @@
-import { viewSeed } from './sampling.js?v=mv50';
-import { GpuTrace } from './gpu-trace.js?v=mv50';
-import { THREE } from './stage.js?v=mv50';
+import { optics } from './optics.js?v=mv51';
+import { viewSeed } from './sampling.js?v=mv51';
+import { GpuTrace } from './gpu-trace.js?v=mv51';
+import { THREE } from './stage.js?v=mv51';
 
 // Snapshot just the visible triangles. Transfer copies so playback and the
 // original download buffers remain usable while the worker refines this view.
@@ -15,7 +16,7 @@ function snapshot(root) {
       // reaches the plate before the shell should see its transparent tint.
       const bounds=new THREE.Box3().setFromObject(obj);
       plate={min:bounds.min.toArray(),max:bounds.max.toArray(),
-        color:obj.material.color.clone().multiplyScalar(.28).toArray(),opacity:obj.material.opacity};
+        profile:optics()};
       return;
     }
     if (obj.material.transparent) return;
@@ -28,13 +29,13 @@ function snapshot(root) {
     const index = g.index?.array.slice(start,start+count);
     const restPoint=g.attributes.restPoint?.array.slice() || position.array.slice();
     const ids=g.attributes.finishId?.array.slice();
-    meshes.push({p,n,c,index,restPoint,ids,base:mat.color.toArray(),metal:mat.metalness,rough:mat.roughness});
+    meshes.push({p,n,c,index,restPoint,ids,finish:mat.userData.finish,base:mat.color.toArray(),metal:mat.metalness,rough:mat.roughness});
     for (const a of [p,n,c,index,restPoint,ids]) if (a) buffers.push(a.buffer);
   });
   return [{meshes,plate},buffers];
 }
 
-const gpuSamples=64, cpuSamples=32;
+const gpuSamples=128, cpuSamples=64;
 
 export class PathView {
   constructor(stage, root) {
@@ -138,7 +139,7 @@ export class PathView {
     this.status.textContent='Live Path Tracing, Refinement Unavailable';
   }
   makeWorker(){
-    const worker=new Worker(new URL('./path-worker.js?v=mv50',import.meta.url),{type:'module'});
+    const worker=new Worker(new URL('./path-worker.js?v=mv51',import.meta.url),{type:'module'});
     this.workers.push(worker);
     worker.onerror=()=>{if(this.workers.includes(worker))this.fail();};
     worker.onmessage=({data})=>{

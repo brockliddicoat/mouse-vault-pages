@@ -1,13 +1,14 @@
+import {toolFrame} from './press-rig.js?v=mv51';
 // Recorded surfaces use millimetres, with the nose along +Y and height along +Z.
 // A single parent transform takes this coordinate system into the viewer.
-import { THREE } from './stage.js?v=mv50';
+import { THREE } from './stage.js?v=mv51';
 import { url, loadCatalog } from './data.js';
-import { materialFor, palette } from './finishes.js?v=mv49';
+import { materialFor, palette } from './finishes.js?v=mv51';
 import { bareBoard } from './bare-board.js?v=mv49';
 import { loadGLB } from './model-file.js';
 
 async function reader(base, spec, signal) {
-  const res = await fetch(url(base + spec.file+'?v=mv49'), {signal});
+  const res = await fetch(url(base + spec.file+'?v=mv51'), {signal});
   if (!res.ok) throw new Error('Could not open the recorded motion.');
   let bytes = await res.arrayBuffer();
   if (new DataView(bytes).getUint16(0) === 0x1f8b) {
@@ -180,7 +181,7 @@ export async function loadPress(run, base, signal) {
   group.add(solver.mesh);
   if (product) group.add(product.mesh);
   return {
-    group, bounds:(product || solver).mesh.geometry.boundingBox, detailed:!!product,
+    group, product, bounds:(product || solver).mesh.geometry.boundingBox, detailed:!!product,
     draw(test, fraction, scale, heatmap) {
       const {d, fi} = fields.get(test.key);
       const factor = test.step*fraction*scale;
@@ -209,9 +210,294 @@ export async function loadPress(run, base, signal) {
   };
 }
 
-export async function loadCrush(test, base, signal) {
+// Sample the CAD surface at the simulation nodes. The two meshes are in
+// the same physical frame but have different topology. Only transfer normals,
+// never move a contact vertex or bridge a split with a cosmetic triangle.
+function scanNormals(source,rest,faces,role,base) {
+  const geometry=source.mesh.geometry;
+  const normals=geometry.attributes.normal?.array;
+  if(!normals)return;
+  const tris=geometry.index.array, original=source.rest;
+  const bin=x=>Math.floor(x*.625);
+  const cell=(x,y,z)=>x+128*y+16384*z;
+  const grid=new Map(),r=.38;
+  const a=new THREE.Vector3(), b=a.clone(),c=a.clone();
+  for(let i=0;i<tris.length;i+=3) {
+    if(source.ids[tris[i]]>4)continue;
+    a.fromArray(original,tris[i]*3);
+    b.fromArray(original,tris[i+1]*3);
+    c.fromArray(original,tris[i+2]*3);
+    for(let z=bin(Math.min(a.z,b.z,c.z)-r);z<=bin(Math.max(a.z,b.z,c.z)+r);z++)
+    for(let y=bin(Math.min(a.y,b.y,c.y)-r);y<=bin(Math.max(a.y,b.y,c.y)+r);y++)
+    for(let x=bin(Math.min(a.x,b.x,c.x)-r);x<=bin(Math.max(a.x,b.x,c.x)+r);x++) {
+      const id=cell(x,y,z),bucket=grid.get(id);
+      if(bucket)bucket.push(i);else grid.set(id,[i]);
+    }
+  }
+  const group=new Uint8Array(rest.length/3).fill(255);
+  for(let i=0;i<role.length;i++)if(role[i]<128) {
+    group[faces[i*3]]=group[faces[i*3+1]]=group[faces[i*3+2]]=role[i];
+  }
+  const tri=new THREE.Triangle(a,b,c),p=a.clone(),q=a.clone(),w=a.clone(),n=a.clone(),g=a.clone();
+  const matched=new Float32Array(rest.length);
+  for(let i=0;i<rest.length;i+=3){
+    p.fromArray(rest,i);g.fromArray(base,i);
+    const list=grid.get(cell(bin(p.x),bin(p.y),bin(p.z)));
+    if(!list)continue;
+    let best=r*r;
+    for(const j of list) {
+      const x=tris[j],y=tris[j+1],z=tris[j+2];
+      if(source.ids[x]!==group[i/3])continue;
+      a.fromArray(original,3*x);b.fromArray(original,3*y);c.fromArray(original,3*z);
+      tri.closestPointToPoint(p,q);
+      let distance=p.distanceToSquared(q);
+      if(distance>=best || !tri.getBarycoord(q,w))continue;
+      n.set(w.x*normals[x*3]+w.y*normals[y*3]+w.z*normals[z*3],
+        w.x*normals[x*3+1]+w.y*normals[y*3+1]+w.z*normals[z*3+1],
+        w.x*normals[x*3+2]+w.y*normals[y*3+2]+w.z*normals[z*3+2]).normalize();
+      const align=g.dot(n);
+      if(Math.abs(align)<.64)continue;
+      // Prefer the matching side of a thin shell or a button crease.
+      distance+=.018*(1-Math.abs(align));
+      if(distance>=best)continue;
+      best=distance;
+      if(align<0)n.negate();
+      n.toArray(matched,i);
+    }
+  }
+  return function orient(current) {
+    for(let i=0;i<rest.length;i+=3) {
+      n.fromArray(matched,i);
+      if(n.lengthSq()<.5)continue;
+      g.fromArray(base,i);
+      q.fromArray(current,i);
+      // Transport the reference normal by the shortest rotation from the
+      // rest plane to the displaced one. At a torn edge use the fresh face.
+      const dot=g.dot(q);
+      if(dot<.75)continue;
+      a.crossVectors(g,q);b.crossVectors(a,n);c.crossVectors(a,b);
+      n.add(b).addScaledVector(c,1/(1+dot));
+      q.lerp(n,Math.min(1,(dot-.75)*5)).normalize().toArray(current,i);
+    }
+  };
+}
+
+// Bind the intact scan to nearby solver nodes on the same part. Sharing
+// weights at identical coordinates keeps the two sides of a CAD seam together.
+// A part that loses a face switches to its exact changing solver topology.
+function detailBinding(source,rest,faces,role,gone) {
+  const ids=[],indices=Array.from({length:5},()=>[]),damage=indices.map(()=>Infinity);
+  const grid=new Map(),used=new Set(),bin=x=>Math.floor(x*.5);
+  const key=(x,y,z,id)=>x+128*y+16384*z+2097152*id;
+  for(let i=0;i<role.length;i++) {
+    const id=role[i];
+    if(id>4)continue;
+    damage[id]=Math.min(damage[id],gone[i]);
+    for(let j=i*3;j<i*3+3;j++){
+      const v=3*faces[j];
+      if(used.has(v))continue;
+      used.add(v);
+      const k=key(bin(rest[v]),bin(rest[v+1]),bin(rest[v+2]),id);
+      const points=grid.get(k);
+      if(points)points.push(v);else grid.set(k,[v]);
+    }
+  }
+  const seen=new Map(),near=[],weights=[];
+  if(source) {
+    const tris=source.mesh.geometry.index.array;
+    const closest=new Int32Array(4),distances=new Float64Array(4);
+    for(let i=0;i<tris.length;i+=3){
+      const id=source.ids[tris[i]];
+      if(id>4)continue;
+      for(let j=i;j<i+3;j++){
+        const v=tris[j],u=3*v;
+        if(!seen.has(v)){
+          const x=source.rest[u],y=source.rest[u+1],z=source.rest[u+2];
+          seen.set(v,ids.length);ids.push(v);
+          const k=key(bin(x),bin(y),bin(z),id);
+          closest.fill(0); distances.fill(4);
+          for(let dz=-1;dz<=1;dz++)for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+            const points=grid.get(k+dx+128*dy+16384*dz);
+            if(!points)continue;
+            for(const r of points){
+              const d=(x-rest[r])**2+(y-rest[r+1])**2+(z-rest[r+2])**2;
+              if(d>=distances[3] || (id===2 && x*rest[r]<0))continue;
+              let s=3;
+              while(s>0 && d<distances[s-1]){distances[s]=distances[s-1];closest[s]=closest[s-1];s--;}
+              distances[s]=d;closest[s]=r;
+            }
+          }
+          let sum=0;
+          for(let k=0;k<4;k++)sum+=distances[k]<4 ? 1/(distances[k]+.035) : 0;
+          for(let k=0;k<4;k++){
+            near.push(closest[k]);weights.push(distances[k]<4 ? 1/(distances[k]+.035)/sum : 0);
+          }
+        }
+        indices[id].push(seen.get(v));
+      }
+    }
+  }
+  return {ids,indices,damage,near:new Uint32Array(near),weights:new Float32Array(weights)};
+}
+
+// The original solve omitted the scroll wheel. Its visual deformation is
+// constrained against the recorded surfaces by tools/fit_wheel.cpp. Transfer
+// that motion to every tread and axle vertex with trilinear interpolation.
+function wheelCage(xyz,start,end,field) {
+  const addresses=new Int32Array((end-start)*8),factors=new Float32Array(addresses.length);
+  for(let i=start;i<end;i++){
+    const x=(xyz[3*i]+12)/4,y=(xyz[3*i+1]-18)/4,z=(xyz[3*i+2]-6)/4;
+    for(let dz=0;dz<2;dz++)for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){
+      const a=Math.floor(x)+dx,b=Math.floor(y)+dy,c=Math.floor(z)+dz;
+      const k=(i-start)*8+dx+2*dy+4*dz;
+      addresses[k]=3*(a+b*8+c*64);
+      factors[k]=(1-Math.abs(x-a))*(1-Math.abs(y-b))*(1-Math.abs(z-c))*.001;
+    }
+  }
+  return (p,pose)=>{
+    if(!field)return;
+    const begin=Math.floor(pose)*1536,f=pose-Math.floor(pose);
+    for(let i=start;i<end;i++){
+      const k=i*3;
+      let x=xyz[k],y=xyz[k+1],z=xyz[k+2];
+      for(let j=(i-start)*8;j<(i-start+1)*8;j++){
+        const q=begin+addresses[j],w=factors[j];
+        x+=(1-f)*w*field[q];y+=(1-f)*w*field[q+1];z+=(1-f)*w*field[q+2];
+        if(f){x+=f*w*field[q+1536];y+=f*w*field[q+1537];z+=f*w*field[q+1538];}
+      }
+      p[k]=x;p[k+1]=y;p[k+2]=z;
+    }
+  };
+}
+
+// A solver represents structural parts only. Keep every original wheel
+// triangle, including the axle and tread, on its own deformation field.
+// Fracture faces get distinct vertices so their normals and highlights never
+// leak into the unbroken face sharing the same physical node.
+function crushSurface(source,rest,faces,role,born,gone,field) {
+  const binding=detailBinding(source,rest,faces,role,gone);
+  const n=rest.length/3;
+  const split=faces.slice();
+  const cut=[];
+  for(let i=0;i<role.length;i++)if(role[i]&128){
+    for(let j=i*3;j<i*3+3;j++){
+      split[j]=n+cut.length;
+      cut.push(faces[j]);
+    }
+  }
+  const extra=[],wheel=[],start=n+cut.length;
+
+  if(source){
+    const map=new Map(),tris=source.mesh.geometry.index.array;
+    for(let i=0;i<tris.length;i+=3){
+      if(source.ids[tris[i]]!==6)continue;
+      for(let j=i;j<i+3;j++){
+        const id=tris[j];
+        if(!map.has(id)){
+          map.set(id,start+wheel.length);
+          wheel.push(id);
+
+        }
+        extra.push(map.get(id));
+      }
+    }
+  }
+  const first=start+wheel.length;
+  const extended=new Float32Array(3*(first+binding.ids.length));
+  extended.set(rest);
+  for(let j=0;j<cut.length;j++)extended.set(rest.subarray(3*cut[j],3*cut[j]+3),3*(n+j));
+  for(let j=0;j<wheel.length;j++)extended.set(source.rest.subarray(3*wheel[j],3*wheel[j]+3),3*(start+j));
+  for(let j=0;j<binding.ids.length;j++){
+    const v=binding.ids[j]*3;
+    extended.set(source.rest.subarray(v,v+3),3*(first+j));
+  }
+  const byRole=binding.indices.map(a=>Uint32Array.from(a,x=>x+first));
+  const index=new Uint32Array(faces.length+extra.length+byRole.reduce((s,q)=>s+q.length,0));
+  const model=surface(extended,index);
+  const geom=model.mesh.geometry,point=new Float32Array(rest.length);
+  let size=0;
+  for(let i=0;i<role.length;i++)if(!born[i])for(let j=i*3;j<i*3+3;j++)index[size++]=split[j];
+  geom.setDrawRange(0,size);
+  updateNormals(geom);
+  const normals=geom.attributes.normal.array;
+  const orient=source && scanNormals(source,rest,faces,role,normals.slice(0,rest.length));
+  const detail=source?.mesh.geometry.attributes, wheelNormals=new Float32Array(wheel.length*3);
+  for(let i=0;i<wheel.length;i++){
+    const k=wheel[i]*3;
+    geom.attributes.restPoint.array.set(detail.restPoint.array.subarray(k,k+3),3*(start+i));
+    if(detail.normal)wheelNormals.set(detail.normal.array.subarray(k,k+3),3*i);
+  }
+  const deformWheel=wheelCage(extended,start,first,field);
+  const wheelIndex=new Uint32Array(extra);
+  const originalNormals=new Float32Array(binding.ids.length*3);
+  for(let j=0;j<binding.ids.length;j++){
+    const v=binding.ids[j],k=first+j;
+    model.ids[k]=source.ids[v];
+    model.colors.set(parts[source.ids[v]],3*k);
+    if(detail.normal)originalNormals.set(detail.normal.array.subarray(3*v,3*v+3),3*j);
+  }
+  const intact=new Uint8Array(5);
+  function beginFrame(frame,heatmap,onset) {
+    for(let i=0;i<5;i++)intact[i]=!heatmap && frame<binding.damage[i] && (frame<onset || i===2) && byRole[i].length>0;
+  }
+  function finishFrame(end,test,pose,heatmap,initial) {
+    const p=model.point;
+    p.set(point);
+    for(let j=0;j<cut.length;j++){
+      const k=3*(n+j),v=3*cut[j];
+      p[k]=p[v];p[k+1]=p[v+1];p[k+2]=p[v+2];
+    }
+    const {ids,near,weights}=binding;
+    if(!heatmap && ids.length){
+      const height=test.key==='press' ? toolFrame(test,pose)[3] : Infinity;
+      for(let i=0;i<ids.length;i++){
+        if(!intact[model.ids[first+i]])continue;
+        const k=(first+i)*3;
+        let x=extended[k],y=extended[k+1],z=extended[k+2];
+        for(let c=4*i;c<4*i+4;c++){
+          const j=near[c],w=weights[c];
+          x+=w*(point[j]-initial[j]);
+          y+=w*(point[j+1]-initial[j+1]);
+          z+=w*(point[j+2]-initial[j+2]);
+        }
+        p[k]=x;p[k+1]=y;p[k+2]=Math.max(.001,Math.min(z,height-.002));
+      }
+      for(let i=0;i<5;i++)if(intact[i]) {
+        index.set(byRole[i],end);
+        end+=byRole[i].length;
+      }
+    }
+    if(wheel.length){
+      deformWheel(p,pose);
+      for(let j=start;j<first;j++){
+        const k=j*3;
+        model.colors.set(heatmap ? excluded : parts[6],k);
+        model.ids[j]=heatmap ? -1 : 6;
+      }
+      index.set(wheelIndex,end);
+      end+=wheelIndex.length;
+    }
+    geom.index.needsUpdate=true;
+    geom.setDrawRange(0,end);
+    model.update();
+    orient?.(normals);
+    if(detail?.normal){
+      normals.set(wheelNormals,start*3);
+      // Vertex splits, button edges and the tiny wheel grooves are present
+      // on the scan, but absent from the volume used to calculate stress.
+      if(!heatmap)normals.set(originalNormals,first*3);
+    }
+  }
+  return {model,point,index,split,finishFrame,beginFrame,intact};
+}
+
+export async function loadCrush(test, base, signal, source) {
   const {vertices:n, triangles:t, frames, split, coarse} = test;
-  const read = await reader(base, test.data, signal);
+  const [read,wheel] = await Promise.all([
+    reader(base,test.data,signal),
+    source && test.wheel ? reader(base,test.wheel,signal) : null,
+  ]);
+  const field=wheel?.(Int16Array,1536*frames.length);
   signal.throwIfAborted();
   const rest = Float32Array.from(read(Int16Array,n*3), x => x/400);
   const faces = read(Uint32Array,t*3);
@@ -241,9 +527,8 @@ export async function loadCrush(test, base, signal) {
     if (cursor!==corrections.length) throw new Error('Incomplete contact data.');
     offsets[frames.length]=cursor;
   }
-  const index = new Uint32Array(faces.length);
-  const model = surface(rest, index);
-  const {mesh, point, colors} = model;
+  const {model,point,index,split:visual,finishFrame,beginFrame,intact}=crushSurface(source,rest,faces,role,born,gone,field);
+  const {mesh, colors} = model;
   const cracks = [], pieces = [];
   const detached = new Uint16Array(n).fill(65535);
   const tracks = (test.pieces || []).map(piece => {
@@ -267,23 +552,36 @@ export async function loadCrush(test, base, signal) {
     }
     return {first,path,vertices};
   });
-  const active = new Uint8Array(n);
+  const active = new Uint8Array(model.ids.length);
+  let blend;
+  function restore(frame,out) {
+    const step = frame < split ? 0.001 : coarse;
+    for (let i=0, j=frame*n*3; i<out.length; i++, j++) {
+      const q = ((lo[j] | hi[j]<<8)<<16)>>16;
+      out[i] = rest[i]+q*step;
+    }
+    for(let j=offsets[frame]+1;j<offsets[frame+1];j+=2) {
+      out[corrections[j]]+=corrections[j+1]*.0001;
+    }
+  }
+  const initial=new Float32Array(point.length);
+  restore(0,initial);
   return {
     group:mesh, cracks, pieces, point, tracks,
-    draw(test, frame, scale, heatmap, highlight) {
-      const step = frame < split ? 0.001 : coarse;
-      for (let i=0, j=frame*n*3; i<point.length; i++, j++) {
-        const q = ((lo[j] | hi[j]<<8)<<16)>>16;
-        point[i] = rest[i]+q*step;
+    draw(test, pose, scale, heatmap, highlight) {
+      const frame=Math.floor(pose), f=pose-frame;
+      restore(frame,point);
+      if(f){
+        blend ||= new Float32Array(point.length);
+        restore(frame+1,blend);
+        for(let i=0;i<point.length;i++)point[i]+=f*(blend[i]-point[i]);
       }
-      for(let j=offsets[frame]+1;j<offsets[frame+1];j+=2) {
-        point[corrections[j]]+=corrections[j+1]*.0001;
-      }
+      beginFrame(frame,heatmap,test.onset);
       let end = 0;
       cracks.length = pieces.length = 0;
       active.fill(0);
       for (let i=0; i<t; i++) {
-        if (born[i] > frame || gone[i] <= frame) continue;
+        if (born[i] > frame || gone[i] <= frame || intact[role[i]]) continue;
         const moving = detached[faces[3*i]] <= frame;
         const interior = (role[i]&128) !== 0;
         const selection = moving ? pieces : interior ? cracks : null;
@@ -291,20 +589,19 @@ export async function loadCrush(test, base, signal) {
         const tint = highlight && moving ? loose : finish(highlight ? role[i] : role[i]&127);
         for (let k=3*i; k<3*i+3; k++) {
           const vertex = faces[k];
-          index[end++] = vertex;
+          const ref=visual[k];
+          index[end++] = ref;
           const rank = moving ? 3 : interior ? 2 : 1;
-          if (active[vertex] >= rank) continue;
-          active[vertex] = rank;
-          model.ids[vertex]=heatmap || (highlight && selection) ? -1 : role[i]&127;
-          colors.set(heatmap ? stress(fi[frame*n+vertex], 5) : tint, vertex*3);
+          if (active[ref] >= rank) continue;
+          active[ref] = rank;
+          model.ids[ref]=heatmap || (highlight && selection) ? -1 : role[i]&127;
+          colors.set(heatmap ? stress(f && fi[frame*n+vertex]!==255 ? (1-f)*fi[frame*n+vertex]+f*fi[(frame+1)*n+vertex] : fi[frame*n+vertex], 5) : tint, ref*3);
         }
       }
       for (const piece of tracks) {
         piece.visible = frame>=piece.first && piece.vertices.some(i=>active[i]);
       }
-      mesh.geometry.index.needsUpdate = true;
-      mesh.geometry.setDrawRange(0,end);
-      model.update();
+      finishFrame(end,test,pose,heatmap,initial);
     },
   };
 }

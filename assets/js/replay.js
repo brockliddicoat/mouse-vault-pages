@@ -1,10 +1,11 @@
+import { loadControls } from './load-control.js?v=mv51';
 import { h, fetchJSON, url } from './data.js';
-import { THREE } from './stage.js?v=mv50';
-import { loadPress, loadCrush } from './replay-mesh.js?v=mv50';
-import { makeRig, disposeTree } from './press-rig.js?v=mv50';
-import { PathView } from './path-view.js?v=mv50';
-import { LiveLight } from './live-light.js?v=mv50';
-import { FractureView } from './fracture-view.js?v=mv50';
+import { THREE } from './stage.js?v=mv51';
+import { loadPress, loadCrush } from './replay-mesh.js?v=mv51';
+import { makeRig, disposeTree } from './press-rig.js?v=mv51';
+import { PathView } from './path-view.js?v=mv51';
+import { LiveLight } from './live-light.js?v=mv51';
+import { FractureView } from './fracture-view.js?v=mv51';
 
 const names = {hump_pad:'Palm Press', hump_press:'Flat Press', grip_pistons:'Side Grip', press:'Crush', pistons:'Squeeze'};
 const button = (label, fn, style='') => h('button.btn'+style, {type:'button', onclick:fn}, label);
@@ -23,17 +24,25 @@ export class ReplayPanel {
     this.rigVisible = true;
     this.mode = 'Path Traced';
     this.live = new LiveLight(stage);
+    stage.canvas.addEventListener('webglcontextrestored',()=>{
+      if(this.shown && this.current && this.mode==='Path Traced'){
+        this.syncTrace();
+        this.stage.invalidate();
+      }
+    },{signal:this.life.signal});
     this.fractures = new FractureView(stage);
     this.highlight = true;
     this.xray = false;
     this.speed = 1;
+    this.targets = new Map();
+    this.stopMode = 'end';
     this.onVisibility = () => { if (document.hidden) this.pause(); };
     this.marker = h('span.failure-site', {'aria-hidden':'true', hidden:true});
     this.placeMarker = () => {
       const t = this.test;
       if (this.current && this.xray && this.highlight && t.frames) this.fractures.draw(this.current,this.value);
       else this.fractures.hide();
-      const atSite = t.frames ? this.value === t.onset : this.value === this.max && t.limit;
+      const atSite = t.frames ? this.pose === t.onset : this.value === this.max && t.limit;
       if (!this.current || !atSite) {
         this.marker.hidden = true;
         return;
@@ -52,12 +61,17 @@ export class ReplayPanel {
     this.tracedStress = render === 'path-stress';
     this.base = 'sim/replays/'+encodeURIComponent(replay)+'/';
     const signal = this.life.signal;
-    const run = this.run = await fetchJSON(this.base+'run.json?v=mv49', {signal});
+    const run = this.run = await fetchJSON(this.base+'run.json?v=mv51', {signal});
     if (run.geometry !== replay) throw new Error('The study uses a different model.');
     this.press = await loadPress(run, this.base, signal);
     signal.throwIfAborted();
     this.cases = [...run.cases, ...(run.crush || [])];
-    this.choices = this.cases.map(t => button(names[t.key], () => this.select(t), '.case-button'));
+    this.directions = run.crush?.length ? run.crush : run.cases;
+    this.choices = this.directions.map((t,i) => button(names[t.key], () => {
+      if (this.current && this.direction===i) return;
+      const cases=this.test?.frames ? this.run.crush : this.run.cases;
+      this.select(cases[i] || t);
+    }, '.case-button'));
     this.body = h('div.playback');
     this.host.replaceChildren(h('div.test-switch', {role:'group','aria-label':'Test'},this.choices),this.body);
     await this.select(this.cases.find(t => t.key === test) || run.crush?.[0] || this.cases[0]);
@@ -72,7 +86,8 @@ export class ReplayPanel {
     this.pending?.abort();
     const {signal} = this.pending = new AbortController();
     this.test = test;
-    this.choices.forEach((btn,i) => btn.setAttribute('aria-pressed', String(this.cases[i] === test)));
+    this.direction = (test.frames ? this.run.crush : this.run.cases).indexOf(test);
+    this.choices.forEach((btn,i) => btn.setAttribute('aria-pressed', String(this.direction === i)));
     if (this.current && this.current !== this.press) disposeTree(this.current.group);
     this.current = null;
     this.press.group.removeFromParent();
@@ -82,7 +97,7 @@ export class ReplayPanel {
     if (test.frames) {
       this.body.replaceChildren(h('p.panel-lede', {role:'status'},'Loading '+test.frames.length+' Frames…'));
       try {
-        const result = await loadCrush(test, this.base, signal);
+        const result = await loadCrush(test, this.base, signal,this.press.product);
         if (signal.aborted) return;
         this.current = result;
       } catch (error) {
@@ -117,16 +132,6 @@ export class ReplayPanel {
         this.clock[i] = this.clock[i-1]+duration;
       }
     } else for (let i=1;i<=this.max;i++) this.clock[i]=i*60;
-    const jumpTo = frame => {
-      this.pause();
-      this.draw(frame);
-      this.play();
-    };
-    this.chapters = crush ? [
-      button('Deformation',()=>jumpTo(0)),
-      button('Fracture',()=>jumpTo(t.onset)),
-      button('Debris',()=>jumpTo(this.debris)),
-    ] : [];
     const speed = h('select',{'aria-label':'Playback Speed',onchange:e=>{this.speed=Number(e.target.value);}},
       [.25,.5,1,2].map(v=>h('option',{value:v,selected:v===this.speed},v+'×')));
     this.frameBack = button('−',()=>{this.pause();this.draw(Math.max(0,this.value-1));});
@@ -166,9 +171,15 @@ export class ReplayPanel {
     markMode();
     const check = (label, initial, change) => h('label.sim-check',
       h('input', {type:'checkbox', checked:initial, onchange:e => change(e.target.checked)}),label);
+    const fitRig=button('Fit Press',()=>{
+      const box=new THREE.Box3().setFromObject(this.rig.root);
+      this.stage.fit(box,1.04);
+    },'.fit-press');
+    fitRig.hidden=!this.rigVisible;
     const rig = check('Test Rig', this.rigVisible, checked => {
       this.rig.root.visible = this.rigVisible = checked;
-      this.stage.shadow.visible = !checked;
+      fitRig.hidden=!checked;
+      this.stage.shadow.visible = !checked && this.mode!=='Path Traced';
       this.draw(this.value);
     });
     this.scale = crush ? 1 : t.scale;
@@ -186,10 +197,12 @@ export class ReplayPanel {
       this.scale = checked ? t.scale : 1;
       this.draw(this.value);
     });
-    const jump = button(crush ? 'First Crack' : t.limit ? 'At Limit' : 'End', () => {
+    const settings=loadControls(this);
+    const skip=crush ? button('Debris',()=>{
       this.pause();
-      this.draw(crush ? t.onset : this.max);
-    },'.btn-quiet');
+      this.draw(this.debris);
+      if(this.stopAt.at===this.max)this.play();
+    },'.btn-quiet') : null;
     const note = crush ? h('p.sim-caution','Contact-corrected replay. Motion after the first crack is illustrative.') :
       t.note ? h('p.sim-caution',t.note) : null;
     const grip = t.tools?.length === 2;
@@ -198,30 +211,31 @@ export class ReplayPanel {
       : t.limit ? h('p','The '+t.role+' reaches its estimated material limit at about '+force(t.limit)+(grip ? ' per side.' : '.')+
         (t.joint && t.joint < t.limit ? ' A modeled joint may give way sooner, around '+force(t.joint)+'.' : '')) : null;
     const method = crush ?
-      'A rigid '+(t.key === 'press' ? 'plate presses down on the shell' : 'pair of pistons squeezes the sides')+
+      'Before the first break, target loads interpolate between recorded samples. First Break shows the event force and travel with the first saved cracked frame. Later targets use the first saved frame at or above the requested load. A rigid '+(t.key === 'press' ? 'plate presses down on the shell' : 'pair of pistons squeezes the sides')+
         '. The solver removes failed elements. The original study omitted some contacts. To keep the parts separated, a second pass adjusts the displayed positions at each frame, including the starting fit. It can redirect debris substantially. This does not recalculate forces, stresses or the first crack. Energy estimates lose accuracy during crushing.' :
       'The solver scales displacement and stress linearly as the load rises. The replay stops before any fracture. The detailed model follows nearby points on the solved mesh. Untested parts stay still.';
     const link = this.onTest ?
       h('a',{href:url('mouse.html?id='+encodeURIComponent(this.run.id))},'View Model and Downloads') :
       h('a',{href:url('simulations.html?model='+encodeURIComponent(this.run.id)+'&test='+t.key)},'All Simulations');
     this.body.replaceChildren(...[
-      crush ? h('div.sim-chapters',{role:'group','aria-label':'Replay From'},this.chapters) : null,
+      settings,
       h('div.sim-reading', this.metric,this.caption),
-      h('div.sim-transport',this.start,this.range,jump),
+      h('div.sim-transport',this.start,this.range,skip),
       h('div.sim-timing', this.frameBack, this.frameInfo, this.frameNext, speed),
       h('div.sim-mode', {role:'group','aria-label':'Rendering'},views),
       this.legend,this.trace.status,
-      h('div.sim-options',rig,magnify,highlights,xray,stressToggle),
+      h('div.sim-options',rig,fitRig,magnify,highlights,xray,stressToggle),
       crush ? h('p.fragment-key',h('span','Fractures'),h('span','Loose Pieces')) : null,
-      h('section.sim-summary',h('h2',crush ? 'First Crack' : t.limit ? 'Linear Estimate' : 'Motion Only'),
+      h('section.sim-summary',h('h2',crush ? 'First Break' : t.limit ? 'Linear Estimate' : 'Motion Only'),
         note,summary, reviewedLoad ? h('p','Physical testing is needed to confirm these estimates.') : null,
         !crush && !this.press.detailed ? h('p','Showing the solver mesh because the detailed model is unavailable.') : null,
         h('details.disc',h('summary','How to Read This Test'),h('div.disc-body',
           h('p',method),
           (crush || t.limit) ? h('p','The red ring marks the predicted starting location on the undeformed shell. It can also mark a surface inside the model.') : null,
           reviewedLoad ? h('p','The stress view shows the solver mesh. Blue is low stress, red is the material limit and gray marks areas excluded from the calculation.') : null,
-          h('p','During playback, rays sample a 1 mm grid. Pause to trace the full mesh. Each pixel accumulates its own samples. The finishes are illustrative. The model omits batteries and board-mounted components.'),
-          crush ? h('p','Highlights mark exposed fracture faces and detached pieces. X-Ray Trails also shows hidden pieces and their recent paths through the shell. The wide press plate is shown transparent. Flight plays in slow motion.') : null,
+          h('p','In Path Traced mode, motion uses a 1 mm grid for indirect light. Pause to trace the full mesh. Surface finishes and wear are illustrative. Batteries and board-mounted components are omitted.'),
+          crush ? h('p','The intact scan follows the recorded motion. At failure, the fracture mesh shows the splits. Wheel motion is fitted for display and contributes no load. Highlights mark exposed fracture faces and detached pieces. X-Ray Trails also shows hidden pieces and their recent paths through the shell. Flight plays in slow motion.') : null,
+          t.key==='press' ? h('p','The glass plate shows the contact area. Its reflections and focused light approximate a beveled glass sheet. The solver treats the plate as rigid.') : null,
           crush ? h('p','The first crack starts '+t.location+'. The press and grip studies use different contact and material assumptions.') :
             h('p','Motion magnification affects only displacement on screen. Force and model dimensions stay unchanged.')))),
       h('div.sim-target', link)
@@ -236,34 +250,48 @@ export class ReplayPanel {
     const test = this.test;
     this.value = value;
     this.range.value = value;
-    const progress = test.frames ? value : value/100;
+    const atStop=value===this.stopAt.at;
+    const pose=this.pose=atStop ? this.stopAt.pose ?? value : value;
+    const progress=test.frames ? pose : pose/100;
+    const perSide=test.perSide ?? test.tools?.length===2;
+    let measured;
     if (test.frames) {
-      const [,travel] = test.frames[value];
-      const chapter = value < test.onset ? 0 : value < this.debris ? 1 : 2;
-      this.chapters.forEach((b,i)=>b.setAttribute('aria-pressed',String(chapter===i)));
       this.body.querySelector('.fragment-key').hidden = !this.highlight;
-      this.metric.textContent = Math.max(0,travel).toFixed(2)+' mm';
-      const loose = test.pieces.filter(p => p.first <= value).length;
-      this.caption.textContent = value === test.onset ? 'First Crack' : value < test.onset ? 'Press Travel' :
-        loose ? loose + (loose === 1 ? ' Loose Piece' : ' Loose Pieces') : 'Fracture';
-      this.frameInfo.textContent = 'Frame '+(value+1)+' of '+test.frames.length;
+      const i=Math.floor(pose),row=test.frames[i],f=pose-i;
+      // The event occurs between saved poses. Use its force and travel
+      // together, including when the user steps to this frame manually.
+      const event=pose===test.onset && test.breakN!=null &&
+        (!atStop || this.stopAt.load==null || this.stopAt.load===test.breakN);
+      const travel=event ? test.breakTravel : row[1]+(f ? f*(test.frames[i+1][1]-row[1]) : 0);
+      const load=event ? test.breakN : atStop && this.stopAt.load!=null ? this.stopAt.load : test.loads?.[i];
+      measured=load;
+      const loose = test.pieces.filter(p => p.first <= pose).length;
+      const label=pose===test.onset ? 'First Break' : loose ? loose+(loose===1 ? ' Loose Piece' : ' Loose Pieces') :
+        pose>test.onset ? 'Fracture' : '';
+      const units=perSide ? 'Per Side' : '';
+      const length=Math.max(0,travel).toFixed(2)+' mm';
+      this.metric.textContent=load==null ? length : load.toFixed(1)+' N';
+      this.caption.textContent=[units,load==null ? '' : length,label].filter(Boolean).join(', ');
+      this.frameInfo.textContent=f ? 'Interpolated' : 'Frame '+(value+1)+' of '+test.frames.length;
     } else {
+      measured=progress*(test.limit || 0);
       this.frameInfo.textContent = this.scale === 1 ? 'Actual Motion' : 'Motion ×'+this.scale;
-      this.metric.textContent = test.limit ? force(test.limit*progress) : value+'%';
-      this.caption.textContent = test.limit ? value+'% of Limit'+(test.tools.length === 2 ? ', per Side' : '') : 'Replay Progress';
+      this.metric.textContent = test.limit ? (test.limit*progress).toFixed(1)+' N' : value+'%';
+      this.caption.textContent = test.limit ? Math.round(pose)+'% of Limit'+(perSide ? ', Per Side' : '') : 'Replay Progress';
     }
     this.range.setAttribute('aria-valuetext',this.metric.textContent+', '+this.caption.textContent);
-    this.start.textContent = this.playing ? 'Pause' : value === this.max ? 'Replay' : 'Play';
+    this.start.textContent = this.playing ? 'Pause' : value >= this.stopAt.at ? 'Replay' : 'Play';
     this.frameBack.disabled = value === 0;
     this.frameNext.disabled = value === this.max;
     this.live.restoreSoftware();
     this.current.draw(test, progress, this.scale, this.stressVisible(),this.highlight);
-    this.rig.move(progress, this.scale);
+    this.rig.move(progress, this.scale,measured);
     this.syncTrace();
     this.stage.invalidate();
   }
 
   syncTrace() {
+    if(this.shown)this.stage.shadow.visible=!this.rigVisible && this.mode!=='Path Traced';
     if (!this.shown || this.mode !== 'Path Traced' || !this.current) {
       this.trace.stop();
       this.live.clear();
@@ -271,7 +299,7 @@ export class ReplayPanel {
       return;
     }
     this.live.update(this.root,this.current.group,this.rig.root,this.test,
-      this.test.frames ? this.value : this.value/100,this.scale);
+      this.test.frames ? this.pose : this.pose/100,this.scale);
     this.stage.host.dataset.trace = this.live.gpu ? 'webgl' : 'software';
     if (this.playing) {
       this.trace.stop();
@@ -280,9 +308,10 @@ export class ReplayPanel {
   }
 
   play() {
-    if (this.playing || !this.current || !this.shown) return;
+    if (this.playing || !this.current || !this.shown || this.start.disabled) return;
     this.playing = true;
-    if (this.value === this.max) this.value = 0;
+    const stop=this.stopAt.at;
+    if (this.value >= stop) this.value = 0;
     let elapsed = this.clock[this.value], last = performance.now();
     this.draw(this.value);
     const step = now => {
@@ -291,12 +320,12 @@ export class ReplayPanel {
       elapsed += Math.max(0, Math.min(250,now-last))*this.speed;
       last = now;
       let value = this.value;
-      while (value<this.max && this.clock[value+1]<=elapsed) {
+      while (value<stop && this.clock[value+1]<=elapsed) {
         value++;
         if (this.test.frames && (value===this.test.onset || value===this.peak || value===this.flight)) break;
       }
       if (value!==this.value) this.draw(value);
-      if (value===this.max) this.pause();
+      if (value===stop) this.pause();
       else this.animation = requestAnimationFrame(step);
     };
     this.animation = requestAnimationFrame(step);
@@ -306,7 +335,7 @@ export class ReplayPanel {
     if (!this.playing) return;
     cancelAnimationFrame(this.animation);
     this.playing = false;
-    this.start.textContent = this.value === this.max ? 'Replay' : 'Play';
+    this.start.textContent = this.value >= this.stopAt.at ? 'Replay' : 'Play';
     this.syncTrace();
     this.stage.invalidate();
   }
@@ -314,7 +343,8 @@ export class ReplayPanel {
   frame() {
     const {min,max} = this.press.bounds;
     const bounds = new THREE.Box3(new THREE.Vector3(min.x,-2,-max.y),new THREE.Vector3(max.x,max.z+13,-min.y));
-    this.stage.setBounds(bounds,{shadow:!this.rigVisible});
+    this.stage.playbackBounds=this.rig ? new THREE.Box3().setFromObject(this.rig.root).union(bounds) : bounds;
+    this.stage.setBounds(bounds,{shadow:!this.rigVisible && this.mode!=='Path Traced'});
     this.stage.setLight('studio');
     const crush = this.test.frames;
     this.stage.frame(crush ? new THREE.Vector3(-.86,.29,-.78).normalize() : direction(),crush ? 1.25 : 1.14);
@@ -333,6 +363,8 @@ export class ReplayPanel {
 
   hide() {
     this.shown = false;
+    this.stage.playbackBounds=null;
+    this.stage.automaticFit=null;
     this.stage.usePlaybackCanvas(false);
     this.pause();
     this.trace.stop();

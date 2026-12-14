@@ -2,7 +2,8 @@
 // Rasterize only on demand. Limit pixel and texture memory independently of mesh detail.
 import { Matrix3, Matrix4, Plane, FrontSide } from '../../vendor/three.module.js';
 
-import { coat } from './finishes.js?v=mv49';
+import { caustic } from './optics.js?v=mv51';
+import { coat } from './finishes.js?v=mv51';
 const stride = 8;
 const finish={};
 
@@ -43,10 +44,22 @@ export class CanvasView {
     camera.updateMatrixWorld();
     this.depth.fill(0);
     this.frame.data.fill(0);
+    // Draw the glass once, after all opaque parts. The ram and gauge
+    // must occlude it even when seen through the back of the machine.
+    let glass=null;
+    const opaque=[];
     scene.traverseVisible(mesh => {
       if (!mesh.isMesh || mesh.userData.groundShadow) return;
+      if(mesh.userData.cutaway)glass=mesh;
+      else opaque.push(mesh);
+    });
+    this.glassBottom=glass ? glass.matrixWorld.elements[13]-4 : -Infinity;
+    if(glass)opaque.push(glass);
+    for(const mesh of opaque) {
+      this.glass=mesh===glass;
+      this.world=mesh.matrixWorld.elements;
       const geometry = mesh.geometry;
-      if (!geometry.attributes.position?.count) return;
+      if (!geometry.attributes.position?.count) continue;
       const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       this.project(mesh, camera, materials[0]?.clippingPlanes?.[0]);
       if (Array.isArray(mesh.material)) {
@@ -56,7 +69,7 @@ export class CanvasView {
         const available = (geometry.index?.count ?? geometry.attributes.position.count) - start;
         this.draw(geometry, mesh.material, start, Math.min(count, available));
       }
-    });
+    }
     this.context.putImageData(this.frame, 0, 0);
   }
 
@@ -83,7 +96,8 @@ export class CanvasView {
         const inv = (nz < 0 ? -1 : 1) / (Math.sqrt(nx*nx + ny*ny + nz*nz) || 1);
         const diffuse = Math.max(0, (-.38*nx + .71*ny + .59*nz)*inv);
         shade = .39 + .56*diffuse + .078*nz*inv;
-        if(restPoint){
+        if(this.glass)vertices[k+7]=q*Math.max(0,nz*inv);
+        else if(restPoint){
           const half=Math.max(0,(-.212*nx+.398*ny+.892*nz)*inv);
           const edge=Math.max(0,1-nz*inv);
           const strip=Math.max(0,1-Math.abs(Math.abs(nx*inv)-.54)*8)*Math.max(0,ny*inv+.4);
@@ -103,6 +117,8 @@ export class CanvasView {
     const {width, height, data} = this.frame, depth = this.depth, v = this.vertices;
     const index = geometry.index?.array, tex = this.texture(material.map);
     const rest=geometry.attributes.restPoint?.array,ids=geometry.attributes.finishId?.array;
+    const positions=geometry.attributes.position.array, world=this.world;
+    const receives=Number.isFinite(this.glassBottom) && (ids || material.userData.finish===14);
     const colors = material.vertexColors && geometry.attributes.color?.array;
     const color = material.color.getHex(), r = color >> 16, g = color >> 8 & 255, b = color & 255;
     for (let i = start; i + 2 < start + count; i += 3) {
@@ -126,15 +142,30 @@ export class CanvasView {
           const p = y*width+x, q = l0*v[a0+2] + l1*v[a1+2] + l2*v[a2+2];
           if (q <= depth[p] || l0*v[a0+4]+l1*v[a1+4]+l2*v[a2+4] < 0) continue;
           if (material.depthWrite !== false) depth[p] = q;
-          const shade = (l0*v[a0+3] + l1*v[a1+3] + l2*v[a2+3])/q;
-          let red = r, green = g, blue = b;
+          let shade = (l0*v[a0+3] + l1*v[a1+3] + l2*v[a2+3])/q;
+          let red = r, green = g, blue = b, opacity=material.opacity;
+          if(this.glass){
+            const cosine=(l0*v[a0+7]+l1*v[a1+7]+l2*v[a2+7])/q;
+            const f=.041+.959*(1-cosine)**5;
+            opacity=Math.min(.94,.035+2*f/(1+f));
+          }else if(receives){
+            const i=3*a0/stride,j=3*a1/stride,k=3*a2/stride;
+            const a=l0*v[a0+2]/q,b=l1*v[a1+2]/q,c=l2*v[a2+2]/q;
+            const px=a*positions[i]+b*positions[j]+c*positions[k];
+            const py=a*positions[i+1]+b*positions[j+1]+c*positions[k+1];
+            const pz=a*positions[i+2]+b*positions[j+2]+c*positions[k+2];
+            const u=world[0]*px+world[4]*py+world[8]*pz+world[12];
+            const h=world[1]*px+world[5]*py+world[9]*pz+world[13];
+            const w=world[2]*px+world[6]*py+world[10]*pz+world[14];
+            shade*=Math.sqrt(.35+.65*caustic(u,w,this.glassBottom-h));
+          }
           if (colors) {
             const u = 3*a0/stride, v1 = 3*a1/stride, w = 3*a2/stride;
             red *= Math.sqrt(l0*colors[u]+l1*colors[v1]+l2*colors[w]);
             green *= Math.sqrt(l0*colors[u+1]+l1*colors[v1+1]+l2*colors[w+1]);
             blue *= Math.sqrt(l0*colors[u+2]+l1*colors[v1+2]+l2*colors[w+2]);
           }
-          if (rest && material.userData.finish!==undefined) {
+          if (rest && !this.glass && material.userData.finish!==undefined) {
             const i=a0/stride, j=a1/stride, k=a2/stride;
             const id=ids ? Math.round(l0*ids[i]+l1*ids[j]+l2*ids[k]) : material.userData.finish;
             if (id>=0) {
@@ -158,8 +189,7 @@ export class CanvasView {
             green = tex.data[pixel+1];
             blue = tex.data[pixel+2];
           }
-          if (material.transparent && material.opacity < 1 && data[4*p+3]) {
-            const opacity = material.opacity;
+          if (material.transparent && opacity < 1 && data[4*p+3]) {
             data[4*p] += (red*shade-data[4*p])*opacity;
             data[4*p+1] += (green*shade-data[4*p+1])*opacity;
             data[4*p+2] += (blue*shade-data[4*p+2])*opacity;
@@ -168,7 +198,7 @@ export class CanvasView {
           data[4*p] = red*shade;
           data[4*p+1] = green*shade;
           data[4*p+2] = blue*shade;
-          data[4*p+3] = material.transparent ? material.opacity*255 : 255;
+          data[4*p+3] = material.transparent ? opacity*255 : 255;
         }
       }
     }
