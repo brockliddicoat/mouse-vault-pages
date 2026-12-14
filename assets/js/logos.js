@@ -1,8 +1,9 @@
-import { applyTheme, copyText } from './site.js?v=mv43';
+import { applyTheme, copyText } from './site.js?v=mv44';
 
 const designs = ['click-lock', 'vault-dial', 'vault-door', 'keyhole', 'cursor-lock', 'safe-wheel'];
 const gallery = document.querySelector('.logo-grid');
-const wordmark = document.querySelector('.site-head .wordmark');
+const mark = document.querySelector('.site-head .wordmark .brand-icon');
+const defaultMark = mark.dataset.mark;
 const icon = document.querySelector('link[rel="icon"]');
 const url = new URL(location.href);
 const library = document.querySelector('#logo-library');
@@ -14,13 +15,8 @@ function drawMark(element) {
 
 function preview(id) {
   if (!designs.includes(id)) return;
-  wordmark.querySelector('.brand-icon')?.remove();
-  const mark = document.createElement('span');
-  mark.className = 'brand-icon';
   mark.dataset.mark = id;
-  mark.setAttribute('aria-hidden', 'true');
   drawMark(mark);
-  wordmark.prepend(mark);
   icon.href = source(id);
   if (!gallery) return;
   for (const button of gallery.querySelectorAll('[data-option]')) {
@@ -55,5 +51,5 @@ if (gallery) {
 }
 const id = url.searchParams.get('mark');
 if (gallery || designs.includes(id)) {
-  preview(designs.includes(id) ? id : designs[0]);
+  preview(designs.includes(id) ? id : defaultMark);
 }

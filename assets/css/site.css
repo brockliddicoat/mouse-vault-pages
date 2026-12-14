@@ -47,6 +47,7 @@ hr { border: 0; border-top: var(--hairline) solid var(--rule); margin: 0; }
   letter-spacing: -0.025em; text-decoration: none; white-space: nowrap; color: var(--ink);
 }
 .wordmark:hover { color: var(--ink); }
+.wordmark .brand-icon { --mark: url("../favicon.svg?v=mv44"); }
 .brand-icon {
   display: inline-block; flex: none; width: 1.12em; height: 1.12em; background: currentColor;
   -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat;
