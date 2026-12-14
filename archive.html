@@ -13,13 +13,13 @@
 <link rel="icon" href="assets/favicon.svg?v=mv45" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/tokens.css?v=mv45">
 <link rel="stylesheet" href="assets/css/site.css?v=mv45">
-<link rel="alternate" type="application/json" href="catalog.json" title="Mouse Model Catalogue">
+<link rel="alternate" type="application/json" href="archive.json" title="Archived Scans">
 <link rel="help" type="text/plain" href="llms.txt" title="Data Guide">
-<link rel="preload" href="catalog.json" as="fetch" crossorigin>
-<script type="module" src="assets/js/archive.js?v=mv45"></script>
+<link rel="preload" href="archive.json" as="fetch" crossorigin>
+<script type="module" src="assets/js/archive.js?v=mv46"></script>
 </head>
 <body class="page-home">
-<a class="skip" href="#results">Skip to the Mice</a>
+<a class="skip" href="#archived">Skip to the Mice</a>
 <header class="site-head">
   <div class="wrap">
     <a class="wordmark" href="index.html"><span class="brand-icon" data-mark="vault-door" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 64 64" focusable="false"><g fill="currentColor"><rect x="5" y="6" width="51" height="52" rx="12" fill="none" stroke="currentColor" stroke-width="5.5"/><rect x="53" y="15" width="9" height="12" rx="3"/><rect x="53" y="37" width="9" height="12" rx="3"/><path d="M29 13.584A13.5 13.5 0 0 0 17 27v10a13.5 13.5 0 0 0 27 0V27A13.5 13.5 0 0 0 32 13.584v7.35a2.8 2.8 0 0 1 1.3 2.366v4.9a2.8 2.8 0 1 1-5.6 0v-4.9a2.8 2.8 0 0 1 1.3-2.366Z"/></g></svg></span>Mouse Vault</a>
@@ -54,7 +54,7 @@
       <input type="search" id="q" placeholder="Search Archived Mice" autocomplete="off" spellcheck="false">
     </label>
     <div class="lib-meta"><p class="lib-count" id="count" role="status">Loading archive…</p></div>
-    <ul class="rows" id="archived"></ul>
+    <ul class="rows" id="archived" tabindex="-1"></ul>
     <p class="btn-row"><button class="btn" id="more" type="button" hidden>Show More</button></p>
   </div>
 </main>
