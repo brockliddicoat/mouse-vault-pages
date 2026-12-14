@@ -1,15 +1,18 @@
 // Shared triangle hierarchy for both paths. Only the fallback traces on the CPU.
-import { blue } from './sampling.js?v=mv49';
+import { blue } from './sampling.js?v=mv50';
 import { coat } from './finishes.js?v=mv49';
 let pos, normal, tint, metal, rough, indices, order, boxes, nodes;
-let reference, surface;
+let reference, surface, plate;
 const PI = Math.PI, finish={};
 let pixel, dimension;
-const offset=new Float64Array(16);
-const channels=[0,1,2,3,1644,1645,1646,1647,10548,10549,10550,10551,9224,9225,9226,9227];
+const offset=new Float64Array(12);
+// The two lighting streams are shifted on the same torus as the GLSL sampler.
+const streams=[0,27+6*64,13+41*64];
 function random(){
   const k=dimension++;
-  const a=(blue[(pixel+channels[k])&16383]+.5)/256+offset[k];
+  const shift=streams[k>>2];
+  const rank=((pixel+shift)&63)|(((pixel&4032)+(shift&4032))&4032);
+  const a=(blue[4*rank+(k&3)]+.5)/256+offset[k];
   return a-Math.floor(a);
 }
 const stack = new Int32Array(128);
@@ -50,16 +53,69 @@ function prepare(meshes) {
   // Store [minimum xyz, maximum xyz, left, right] or a leaf's negative offset and end.
   boxes = new Float32Array((2*triangles+1)*8);
   nodes=0;
+  // Bin the centroids and minimize the summed child box area times the
+  // number of faces. This keeps the broad rig plates and thin shell details
+  // from forcing most secondary rays through both halves of the tree.
+  const bins=8, cell=new Float64Array(bins*6), counts=new Uint32Array(bins);
+  const rightCost=new Float64Array(bins);
+  const bounds=new Float32Array(count*2);
+  for(let i=0;i<count;i+=3)for(let k=0;k<3;k++){
+    const a=pos[indices[i]+k],b=pos[indices[i+1]+k],c=pos[indices[i+2]+k];
+    bounds[2*i+k]=Math.min(a,b,c);
+    bounds[2*i+k+3]=Math.max(a,b,c);
+  }
+  function split(start,end,id) {
+    let best=Infinity,bestAxis=0,bestPivot;
+    for(let axis=0;axis<3;axis++) {
+      const origin=boxes[id+axis], span=boxes[id+3+axis]-origin;
+      if(span<1e-6)continue;
+      const scale=bins/span;
+      counts.fill(0);
+      for(let i=0;i<cell.length;i+=6){
+        cell[i]=cell[i+1]=cell[i+2]=Infinity;
+        cell[i+3]=cell[i+4]=cell[i+5]=-Infinity;
+      }
+      for(let i=start;i<end;i++){
+        const f=order[i],t=f*2;
+        const bin=Math.max(0,Math.min(bins-1,((centres[f+axis]-origin)*scale)|0));
+        const k=6*bin;
+        counts[bin]++;
+        for(let j=0;j<3;j++) {
+          cell[k+j]=Math.min(cell[k+j],bounds[t+j]);
+          cell[k+j+3]=Math.max(cell[k+j+3],bounds[t+j+3]);
+        }
+      }
+      for(const step of [-1,1]) {
+        let x=Infinity,y=Infinity,z=Infinity,u=-Infinity,v=-Infinity,w=-Infinity,n=0;
+        for(let b=step<0?bins-1:0;b>=0&&b<bins;b+=step){
+          const k=6*b;
+          n+=counts[b];
+          x=Math.min(x,cell[k]); y=Math.min(y,cell[k+1]); z=Math.min(z,cell[k+2]);
+          u=Math.max(u,cell[k+3]);v=Math.max(v,cell[k+4]);w=Math.max(w,cell[k+5]);
+          const area=(u-x)*(v-y)+(w-z)*(u-x+v-y);
+          if(step<0)rightCost[b]=n ? n*area : Infinity;
+          else if(n && b+1<bins && n*area+rightCost[b+1]<best) {
+            best=n*area+rightCost[b+1];
+            bestAxis=axis;
+            bestPivot=origin+(b+1)/scale;
+          }
+        }
+      }
+    }
+    let mid=start;
+    for(let j=start;j<end;j++){
+      const f=order[j];
+      if(centres[f+bestAxis]<bestPivot){order[j]=order[mid];order[mid++]=f;}
+    }
+    return mid===start||mid===end ? (start+end)>>1 : mid;
+  }
   function build(start,end,depth) {
     const id = nodes++*8;
     let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;
     for (let i=start;i<end;i++) {
-      const f=order[i];
-      for(let j=f;j<f+3;j++){
-        const k=indices[j], x=pos[k], y=pos[k+1], z=pos[k+2];
-        x0=Math.min(x0,x); y0=Math.min(y0,y); z0=Math.min(z0,z);
-        x1=Math.max(x1,x); y1=Math.max(y1,y); z1=Math.max(z1,z);
-      }
+      const k=order[i]*2;
+      x0=Math.min(x0,bounds[k]); y0=Math.min(y0,bounds[k+1]); z0=Math.min(z0,bounds[k+2]);
+      x1=Math.max(x1,bounds[k+3]); y1=Math.max(y1,bounds[k+4]); z1=Math.max(z1,bounds[k+5]);
     }
     boxes[id]=x0; boxes[id+1]=y0; boxes[id+2]=z0;
     boxes[id+3]=x1; boxes[id+4]=y1; boxes[id+5]=z1;
@@ -67,14 +123,7 @@ function prepare(meshes) {
       boxes[id+6]=-start-1; boxes[id+7]=end;
       return id;
     }
-    const axis = x1-x0>y1-y0 ? (x1-x0>z1-z0 ? 0 : 2) : (y1-y0>z1-z0 ? 1 : 2);
-    const pivot = (boxes[id+axis]+boxes[id+3+axis])*.5;
-    let mid=start;
-    for(let j=start;j<end;j++) {
-      const f=order[j];
-      if(centres[f+axis] < pivot) { order[j]=order[mid]; order[mid++]=f; }
-    }
-    if (mid===start || mid===end) mid=(start+end)>>1;
+    const mid=split(start,end,id);
     boxes[id+6]=build(start,mid,depth+1);
     boxes[id+7]=build(mid,end,depth+1);
     return id;
@@ -127,39 +176,40 @@ function intersect(x,y,z,dx,dy,dz,limit,shadow) {
   return found;
 }
 
-// Filter only across neighbouring samples with similar orientation, depth
-// and albedo. This reduces grain without averaging across the shell seams.
-function denoise(source, guide, w, h, radius) {
-  const tmp = new Float32Array(source.length);
-  const out = new Float32Array(source.length);
-  for (const horizontal of [true,false]) {
-    const input = horizontal ? source : tmp, output = horizontal ? tmp : out;
-    const step = horizontal ? 1 : w, size = horizontal ? w : h;
-    for (let i=0; i<w*h; i++) {
-      const line = horizontal ? i%w : Math.floor(i/w), g=i*5;
-      let red=0, green=0, blue=0, total=0;
-      for (let j=Math.max(-line,-radius); j<=Math.min(radius,size-1-line); j++) {
-        const p = i+j*step, q=p*5;
-        if (Math.abs(guide[g+4]-guide[q+4])>.025+.075*guide[g+4]) continue;
-        const nx=guide[g]-guide[q],ny=guide[g+1]-guide[q+1],nz=guide[g+2]-guide[q+2];
-        const depth=guide[g+3]-guide[q+3];
-        const weight = 1/(1+9*(nx*nx+ny*ny+nz*nz)+.15*depth*depth+2*j*j/(radius*radius));
-        red+=input[3*p]*weight; green+=input[3*p+1]*weight; blue+=input[3*p+2]*weight;
-        total+=weight;
-      }
-      output[3*i]=red/total; output[3*i+1]=green/total; output[3*i+2]=blue/total;
-    }
-  }
-  return out;
+function smooth(lo,hi,value) {
+  const t=Math.min(1,Math.max(0,(value-lo)/(hi-lo)));
+  return t*t*(3-2*t);
 }
 
-function sampleRay(x,y,z,dx,dy,dz,dark,acc,k,guide) {
+function throughPlate(x,y,z,dx,dy,dz,limit) {
+  const a=plate.min,b=plate.max;
+  const x0=(a[0]-x)/(dx||1e-16),x1=(b[0]-x)/(dx||1e-16);
+  const y0=(a[1]-y)/(dy||1e-16),y1=(b[1]-y)/(dy||1e-16);
+  const z0=(a[2]-z)/(dz||1e-16),z1=(b[2]-z)/(dz||1e-16);
+  const entry=Math.max(Math.min(x0,x1),Math.min(y0,y1),Math.min(z0,z1));
+  return entry>0 && entry<Math.min(limit,Math.max(x0,x1),Math.max(y0,y1),Math.max(z0,z1));
+}
+
+function sampleRay(x,y,z,dx,dy,dz,backdrop,acc,k) {
   let red=1,green=1,blue=1;
   for (let bounce=0;bounce<2;bounce++) {
-    if(!intersect(x,y,z,dx,dy,dz,5000,false)) {
-      const sky = bounce ? (.25+.38*Math.max(0,dy) + (dx<-.55 && dy>.08 && Math.abs(dz)<.43 ? 1.12 : 0)) :
-        (dark ? .011+.014*(dy+1) : .82+.09*dy);
-      acc[k]+=red*sky; acc[k+1]+=green*sky; acc[k+2]+=blue*sky;
+    const found=intersect(x,y,z,dx,dy,dz,5000,false);
+    if(!bounce && plate && throughPlate(x,y,z,dx,dy,dz,found ? hit.t : 5000)){
+      const {color,opacity}=plate;
+      for(let i=0;i<3;i++)acc[k+i]+=color[i]*opacity;
+      red=green=blue=1-opacity;
+    }
+    if(!found) {
+      if(!bounce){
+        acc[k]+=red*backdrop[0]; acc[k+1]+=green*backdrop[1]; acc[k+2]+=blue*backdrop[2];
+        return;
+      }
+      const sky=.25+.4*Math.max(0,dy);
+      const a=(1-smooth(.025,.1149,Math.abs(Math.abs(dx)-.84)))*smooth(-.3,.3,dy);
+      const b=(1-smooth(.05,.1399,Math.abs(dy-.59)))*smooth(.17,.8,dz);
+      acc[k]+=red*(sky+1.35*(a+.77*b));
+      acc[k+1]+=green*(sky+1.35*(.96*a+.87*b));
+      acc[k+2]+=blue*(sky+1.35*(.91*a+b));
       return;
     }
     const {face,t,u,v}=hit, w=1-u-v;
@@ -169,7 +219,13 @@ function sampleRay(x,y,z,dx,dy,dz,dark,acc,k,guide) {
     let nz=w*normal[a+2]+u*normal[b+2]+v*normal[c+2];
     const inv=(nx*dx+ny*dy+nz*dz>0 ? -1 : 1)/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
     nx*=inv; ny*=inv; nz*=inv;
-    x+=dx*t+nx*.009; y+=dy*t+ny*.009; z+=dz*t+nz*.009;
+    const ex=pos[b]-pos[a],ey=pos[b+1]-pos[a+1],ez=pos[b+2]-pos[a+2];
+    const fx=pos[c]-pos[a],fy=pos[c+1]-pos[a+1],fz=pos[c+2]-pos[a+2];
+    let gx=ey*fz-ez*fy,gy=ez*fx-ex*fz,gz=ex*fy-ey*fx;
+    const side=(gx*dx+gy*dy+gz*dz>0 ? -1 : 1)/Math.sqrt(gx*gx+gy*gy+gz*gz);
+    gx*=side;gy*=side;gz*=side;
+    if(nx*gx+ny*gy+nz*gz<.05){nx=gx;ny=gy;nz=gz;}
+    x+=dx*t+gx*.003; y+=dy*t+gy*.003; z+=dz*t+gz*.003;
     finish.metal=metal[a/3]; finish.rough=rough[a/3];
     finish.r=w*tint[a]+u*tint[b]+v*tint[c];
     finish.g=w*tint[a+1]+u*tint[b+1]+v*tint[c+1];
@@ -184,10 +240,6 @@ function sampleRay(x,y,z,dx,dy,dz,dark,acc,k,guide) {
       nx*=scale; ny*=scale; nz*=scale;
     }
     const {r:cr,g:cg,b:cb,rough:r,metal:m}=finish;
-    if (!bounce && guide) {
-      const g=k/3*5;
-      guide[g]=nx; guide[g+1]=ny; guide[g+2]=nz; guide[g+3]=t; guide[g+4]=cr+cg+cb;
-    }
     // Sample the large key. Evaluate the studio rim separately to keep
     // the highlights stable in the first few passes.
     let lx=-140+145*(random()-.5)-x;
@@ -196,36 +248,36 @@ function sampleRay(x,y,z,dx,dy,dz,dark,acc,k,guide) {
     const dist=Math.sqrt(lx*lx+ly*ly+lz*lz);
     lx/=dist; ly/=dist; lz/=dist;
     const cosine=nx*lx+ny*ly+nz*lz;
-    const facing=-(nx*dx+ny*dy+nz*dz);
+    const facing=Math.max(0,Math.min(1,-(nx*dx+ny*dy+nz*dz)));
     let diffuse=.115+.155*Math.max(0,nx*.78+ny*.59+nz*.21), highlight=0;
-    if(cosine>0 && !intersect(x,y,z,lx,ly,lz,dist,true)) {
-      diffuse+=cosine*1.04;
+    if(cosine>0 && gx*lx+gy*ly+gz*lz>0 && !intersect(x,y,z,lx,ly,lz,dist,true)) {
+      diffuse+=cosine*(1.04-.68*m);
       const hx=lx-dx,hy=ly-dy,hz=lz-dz;
       const h=Math.max(0,(nx*hx+ny*hy+nz*hz)/Math.sqrt(hx*hx+hy*hy+hz*hz));
-      highlight=Math.pow(h,Math.min(125,7/(r*r)))*(.082+.34*m);
+      highlight=Math.pow(h,Math.min(135,7/(r*r)))*(.082+.34*m);
     }
-    if(!bounce) {
-      const rx=dx+2*facing*nx,ry=dy+2*facing*ny,rz=dz+2*facing*nz;
-      const width=.04+r*.29;
-      const strip=Math.max(0,1-Math.abs(Math.abs(rx)-.84)/width)*Math.max(0,Math.min(1,ry*2+.55));
-      const rim=Math.max(0,1-Math.abs(ry-.59)/width)*Math.max(0,rz);
-      highlight+=(strip+rim)*(.056+.17*m)+.036*Math.pow(1-facing,4);
-    }
-    diffuse*=1-m*.72;
-    acc[k]+=red*(cr*diffuse+highlight);
-    acc[k+1]+=green*(cg*diffuse+highlight);
-    acc[k+2]+=blue*(cb*diffuse+highlight);
+    const rx=dx+2*facing*nx,ry=dy+2*facing*ny,rz=dz+2*facing*nz;
+    const width=.015+r*.29;
+    const strip=(1-smooth(.025,width+.025,Math.abs(Math.abs(rx)-.84)))*smooth(-.3,.3,ry);
+    const rim=(1-smooth(.05,width+.05,Math.abs(ry-.59)))*smooth(.17,.8,rz);
+    const power=.054+.16*m;
+    highlight+=.038*Math.pow(1-facing,4);
+    acc[k]+=red*(cr*diffuse+highlight+(strip+.77*rim)*power);
+    acc[k+1]+=green*(cg*diffuse+highlight+(.96*strip+.87*rim)*power);
+    acc[k+2]+=blue*(cb*diffuse+highlight+(.91*strip+rim)*power);
     if(bounce) return;
     // Random unit vector plus the normal samples a cosine-weighted hemisphere.
-    const az=2*PI*random(), s=2*random()-1, length=Math.sqrt(1-s*s);
-    const bx=length*Math.cos(az), by=s, bz=length*Math.sin(az);
+    const s=2*random()-1, az=2*PI*random(), length=Math.sqrt(1-s*s);
+    const bx=length*Math.cos(az), by=length*Math.sin(az), bz=s;
     if(m>.26) {
       dx+=2*facing*nx+r*r*bx; dy+=2*facing*ny+r*r*by; dz+=2*facing*nz+r*r*bz;
-      red=green=blue=.16+.45*m;
+      red=green=blue=red*(.16+.45*m);
     } else {
       dx=nx+bx; dy=ny+by; dz=nz+bz;
       red*=cr*.72; green*=cg*.72; blue*=cb*.72;
     }
+    const below=dx*gx+dy*gy+dz*gz;
+    if(below<0){dx-=2*below*gx;dy-=2*below*gy;dz-=2*below*gz;}
     const norm=1/(Math.sqrt(dx*dx+dy*dy+dz*dz)||1);
     dx*=norm; dy*=norm; dz*=norm;
   }
@@ -261,64 +313,74 @@ function upload() {
     }
     vertices[v+3]=rough[i/3]; vertices[v+7]=metal[i/3]; vertices[v+11]=surface[i/3];
   }
-  self.postMessage({tree,faces,vertices,nodes},[tree.buffer,faces.buffer,vertices.buffer]);
+  self.postMessage({tree,faces,vertices,nodes,plate},[tree.buffer,faces.buffer,vertices.buffer]);
 }
 
-let revision;
-self.onmessage = ({data})=>{
+// Distribute alternating scanlines across workers. Each pixel has its own
+// linear radiance sum. A new camera or replay revision starts with empty sums.
+let revision, view;
+self.onmessage=({data})=>{
+  if (data.revision!==revision) view=null;
   revision=data.revision;
-  if(data.meshes) {
+  if (data.meshes) {
+    plate=data.plate;
     prepare(data.meshes);
-    if(data.gpu)upload();
-    data.meshes=null;
+    if (data.gpu) upload();
+    return;
   }
-  if(data.rect)refine(data);
+  if (data.rect) {
+    const {width,height,lane,lanes}=data;
+    const rows=Math.ceil((height-lane)/lanes);
+    view={...data,rows,acc:new Float32Array(width*rows*3),sample:0};
+  }
+  if(view && (data.rect || data.next))refine(view);
 };
 
-async function refine(data) {
-  const dx0=data.seed&63, dy0=(data.seed>>>6)&63;
-  let tick=performance.now();
-  const {rect:m,focus,aspect,width,dark,fov}=data;
+// Convert only the current pixel to the same sRGB curve used by WebGL.
+function display(linear) {
+  const v=linear/(1+.22*linear);
+  return 255*(v<=.0031308 ? v*12.92 : 1.055*Math.pow(v,1/2.4)-.055);
+}
+const rotation=[.754877666,.569840296,.430159704,.245122334,
+  .81917251,.67104361,.54970048,.45029952,.569840296,.754877666,.618033988,.414213562];
+
+async function refine(job) {
+  const {rect:m,aspect,width:w,height:h,backdrop,fov,rows,lane,lanes,acc}=job;
+  const dx0=job.seed&63, dy0=(job.seed>>>6)&63;
   const tan=Math.tan(fov*PI/360);
-  for(const preview of width>680 ? [true,false] : [false]) {
-    const w=preview ? Math.min(512,width) : width;
-    const h=Math.max(1,Math.round(w/aspect));
-    const acc=new Float32Array(w*h*3), guide=new Float32Array(w*h*5);
-    const passes=preview ? 1 : 16;
-    for(let sample=1;sample<=passes;sample++) {
-      for(let i=0;i<16;i++)offset[i]=((sample-1)*[.81917251,.67104361,.54970048,.45029952][i%4])%1;
-      for(let y=0,k=0;y<h;y++){
-        if((y&7)===0 && performance.now()-tick>50){
-          await new Promise(resolve=>setTimeout(resolve,0));
-          if (revision!==data.revision) return;
-          tick=performance.now();
-        }
-        for(let x=0;x<w;x++,k+=3) {
-          pixel=4*((x+dx0&63)+64*(y+dy0&63));
-          dimension=0;
-          const px=((x+random())/w*2-1)*tan*aspect;
-          const py=(1-2*(y+random())/h)*tan;
-          const angle=random()*PI*2, rad=Math.sqrt(random())*.36;
-          const a=rad*Math.cos(angle),b=rad*Math.sin(angle);
-          const ox=m[0]*a+m[4]*b,oy=m[1]*a+m[5]*b,oz=m[2]*a+m[6]*b;
-          const dx=px*m[0]+py*m[4]-m[8]-ox/focus;
-          const dy=px*m[1]+py*m[5]-m[9]-oy/focus;
-          const dz=px*m[2]+py*m[6]-m[10]-oz/focus;
-          const inv=1/Math.sqrt(dx*dx+dy*dy+dz*dz);
-          sampleRay(m[12]+ox,m[13]+oy,m[14]+oz,dx*inv,dy*inv,dz*inv,dark,acc,k,sample===1 ? guide : null);
-        }
+  let tick=performance.now();
+  const target=Math.min(job.limit,job.sample+(job.sample<4 ? 1 : 4));
+  for(;job.sample<target;job.sample++){
+    const sample=job.sample;
+    for(let i=0;i<rotation.length;i++)offset[i]=(sample*rotation[i])%1;
+    for(let y=lane,k=0;y<h;y+=lanes){
+      if(performance.now()-tick>24){
+        await new Promise(resolve=>setTimeout(resolve,0));
+        if(view!==job)return;
+        tick=performance.now();
       }
-      if(sample>4 && sample%4) continue;
-      const filtered=denoise(acc,guide,w,h,sample<3 ? 3 : sample<6 ? 2 : 1);
-      const pixels=new Uint8ClampedArray(w*h*4);
-      for(let i=0,k=0;i<acc.length;i+=3,k+=4) {
-        for(let j=0;j<3;j++) {
-          const linear=filtered[i+j]/sample;
-          pixels[k+j]=255*Math.pow(linear/(1+.26*linear),1/2.2);
-        }
-        pixels[k+3]=255;
+      const row=64*((h-1-y+dy0)&63);
+      for(let x=0;x<w;x++,k+=3) {
+        pixel=((x+dx0)&63)+row;
+        dimension=0;
+        // Pinhole camera. Only sample positions inside this pixel vary.
+        const px=((x+(sample ? random() : .5))/w*2-1)*tan*aspect;
+        const py=(1-(y+(sample ? 1-random() : .5))/h*2)*tan;
+        dimension=4;
+        const dx=px*m[0]+py*m[4]-m[8];
+        const dy=px*m[1]+py*m[5]-m[9];
+        const dz=px*m[2]+py*m[6]-m[10];
+        const inv=1/Math.sqrt(dx*dx+dy*dy+dz*dz);
+        sampleRay(m[12],m[13],m[14],dx*inv,dy*inv,dz*inv,backdrop,acc,k);
       }
-      self.postMessage({revision,pixels,w,h,sample,done:!preview && sample===passes},[pixels.buffer]);
     }
   }
-};
+  const pixels=new Uint8ClampedArray(w*rows*4);
+  for(let j=0,k=0;j<acc.length;j+=3,k+=4) {
+    pixels[k]=display(acc[j]/target);
+    pixels[k+1]=display(acc[j+1]/target);
+    pixels[k+2]=display(acc[j+2]/target);
+    pixels[k+3]=255;
+  }
+  self.postMessage({revision:job.revision,pixels,lane,sample:target},[pixels.buffer]);
+}

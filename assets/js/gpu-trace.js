@@ -1,12 +1,11 @@
 // Progressive full-triangle paths for WebGL 2. No readbacks or CPU pixel copies.
 // A threaded BVH is uploaded once per pose. Orbiting only resets accumulation.
-import { THREE } from './stage.js?v=mv49';
-import { blueGLSL, blueTile } from './sampling.js?v=mv49';
+import { THREE } from './stage.js?v=mv50';
+import { blueGLSL, blueTile } from './sampling.js?v=mv50';
 import { finishGLSL } from './finishes.js?v=mv49';
 
 const vertexShader=`
-  varying vec2 screen;
-  void main(){ screen=uv; gl_Position=vec4(position.xy,0.,1.); }
+  void main(){ gl_Position=vec4(position.xy,0.,1.); }
 `;
 const fragmentShader=`
   precision highp float;
@@ -16,7 +15,8 @@ const fragmentShader=`
   uniform vec2 size;
   uniform mat4 pose;
   uniform float tanFov, aspect;
-  uniform bool dark;
+  uniform vec3 backdrop,plateMin,plateMax;
+  uniform vec4 plate;
   ${blueGLSL}
   ${finishGLSL}
   vec4 fetch4(highp sampler2D t,int i) {
@@ -27,8 +27,7 @@ const fragmentShader=`
     vec3 inverseDir=1./(d+vec3(1.e-12));
     int cursor=0;
     h.t=limit;
-    for(int it=0;it<4096;it++) {
-      if(cursor>=count)break;
+    while(cursor<count) {
       vec4 a=fetch4(nodesTex,2*cursor);
       vec4 b=fetch4(nodesTex,2*cursor+1);
       vec3 lo=(a.xyz-o)*inverseDir,hi=(b.xyz-o)*inverseDir;
@@ -69,15 +68,25 @@ const fragmentShader=`
       h.weights.y*fetch4(verticesTex,h.ids.y+slot)+h.weights.z*fetch4(verticesTex,h.ids.z+slot);
   }
   vec3 path() {
-    vec4 jitter=sample4(ivec2(0));
-    vec2 projected=((gl_FragCoord.xy+jitter.xy-.5)/size*2.-1.)*vec2(aspect,1.)*tanFov;
+    vec2 jitter=passIndex==0. ? vec2(0.) : sample4(ivec2(0)).xy-.5;
+    vec2 projected=((gl_FragCoord.xy+jitter)/size*2.-1.)*vec2(aspect,1.)*tanFov;
     vec3 o=pose[3].xyz;
     vec3 d=normalize(mat3(pose)*vec3(projected,-1.));
     vec3 radiance=vec3(0.),weight=vec3(1.);
     for(int bounce=0;bounce<2;bounce++){
       Hit hit;
-      if(!trace(o,d,5000.,false,hit)){
-        vec3 sky=bounce==0 ? vec3(dark ? .012+.012*(d.y+1.) : .81+.085*d.y) :
+      bool found=trace(o,d,5000.,false,hit);
+      if(bounce==0 && plate.a>0.) {
+        vec3 x=(plateMin-o)/(d+vec3(1.e-12)), y=(plateMax-o)/(d+vec3(1.e-12));
+        vec3 lo=min(x,y),hi=max(x,y);
+        float entry=max(lo.x,max(lo.y,lo.z));
+        if(entry>0. && entry<min(hit.t,min(hi.x,min(hi.y,hi.z)))){
+          radiance=plate.rgb*plate.a;
+          weight*=1.-plate.a;
+        }
+      }
+      if(!found){
+        vec3 sky=bounce==0 ? backdrop :
           vec3(.25+.4*max(0.,d.y))+ribbon(vec3(d.x,-d.z,d.y),.31)*1.35;
         radiance+=weight*sky;
         break;
@@ -86,7 +95,12 @@ const fragmentShader=`
       float m=material.w,r=atHit(hit,0).w;
       vec3 n=normalize(material.xyz+vec3(1.e-10)),albedo=tint.rgb;
       if(dot(n,d)>0.) n=-n;
-      o+=hit.t*d+n*.012;
+      // Offset away from the actual triangle, including along sharp seams.
+      vec3 a=fetch4(verticesTex,hit.ids.x).xyz;
+      vec3 face=normalize(cross(fetch4(verticesTex,hit.ids.y).xyz-a,fetch4(verticesTex,hit.ids.z).xyz-a));
+      if(dot(face,d)>0.)face=-face;
+      if(dot(material.xyz,material.xyz)<1.e-12 || dot(face,n)<.05)n=face;
+      o+=hit.t*d+face*.003;
       if(bounce==0){
         vec3 slope=coat(atHit(hit,3).xyz,int(floor(tint.w+.5)),albedo,r,m);
         n=normalize(n+vec3(slope.x,slope.z,-slope.y));
@@ -94,7 +108,7 @@ const fragmentShader=`
       vec4 uv=sample4(bounce==0 ? ivec2(27,6) : ivec2(13,41));
       vec3 light=vec3(-140.,235.,-145.)+vec3(145.*(uv.x-.5),0.,154.*(uv.y-.5));
       vec3 delta=light-o,l=normalize(delta);
-      float cosine=max(0.,dot(l,n));
+      float cosine=dot(l,face)>0. ? max(0.,dot(l,n)) : 0.;
       float facing=clamp(-dot(d,n),0.,1.);
       vec3 refl=reflect(d,n);
       vec3 value=albedo*(.115+.155*max(0.,dot(n,vec3(.78,.59,.21))));
@@ -111,34 +125,27 @@ const fragmentShader=`
       vec3 scatter=vec3(sqrt(1.-z*z)*vec2(cos(angle),sin(angle)),z);
       bool specular=m>.26;
       d=normalize((specular ? refl : n)+(specular ? r*r : 1.)*scatter);
+      if(dot(d,face)<0.) d=reflect(d,face);
       weight*=specular ? vec3(.16+.45*m) : albedo*.72;
     }
     return radiance;
   }
   void main(){
     vec3 sampleColor=path();
-    vec3 previous=texelFetch(historyTex,ivec2(gl_FragCoord.xy),0).rgb;
-    gl_FragColor=vec4(mix(previous,sampleColor,1./(passIndex+1.)),1.);
+    if(passIndex>0.) {
+      vec3 previous=texelFetch(historyTex,ivec2(gl_FragCoord.xy),0).rgb;
+      sampleColor=previous+(sampleColor-previous)/(passIndex+1.);
+    }
+    gl_FragColor=vec4(sampleColor,1.);
   }
 `;
 
+// Exactly one source texel per screen pixel. The only averaging takes
+// place between independent paths through this pixel of the same view.
 const display=`
-  varying vec2 screen;
-  uniform sampler2D light;
-  uniform vec2 px;
-  uniform float strength;
+  uniform highp sampler2D light;
   void main(){
-    vec3 c=texture2D(light,screen).rgb;
-    vec3 sum=c;
-    float total=1.;
-    for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) {
-      if(i==0 && j==0)continue;
-      vec3 other=texture2D(light,screen+vec2(i,j)*px).rgb;
-      vec3 delta=other-c;
-      float w=strength/(1.+dot(delta,delta)*270.);
-      sum+=w*other;total+=w;
-    }
-    c=sum/total;
+    vec3 c=texelFetch(light,ivec2(gl_FragCoord.xy),0).rgb;
     gl_FragColor=vec4(c/(1.+.22*c),1.);
     #include <colorspace_fragment>
   }
@@ -157,46 +164,43 @@ function texture(data) {
 export class GpuTrace {
   constructor(stage,data) {
     this.renderer=stage.renderer;
-    const {tree,faces,vertices,nodes}=data;
+    const {tree,faces,vertices,nodes,plate}=data;
     if(Math.ceil(vertices.length/4096)>this.renderer.capabilities.maxTextureSize)throw Error('Mesh exceeds graphics limits');
     this.maps=[texture(tree),texture(faces),texture(vertices),blueTile(THREE)];
     this.uniforms={
       nodesTex:{value:this.maps[0]},facesTex:{value:this.maps[1]},verticesTex:{value:this.maps[2]},
+      plateMin:{value:new THREE.Vector3(...(plate?.min || []))},
+      plateMax:{value:new THREE.Vector3(...(plate?.max || []))},
+      plate:{value:plate ? new THREE.Vector4(...plate.color,plate.opacity) : new THREE.Vector4(0,0,0,0)},
       ranks:{value:this.maps[3]},count:{value:nodes},historyTex:{value:null},passIndex:{value:0},
       size:{value:new THREE.Vector2()},tileOffset:{value:new THREE.Vector2()},pose:{value:new THREE.Matrix4()},
-      tanFov:{value:0},aspect:{value:1},dark:{value:false},
+      tanFov:{value:0},aspect:{value:1},backdrop:{value:new THREE.Vector3()},
     };
     const options={vertexShader,depthWrite:false,depthTest:false,toneMapped:false};
     this.path=new THREE.ShaderMaterial({...options,uniforms:this.uniforms,fragmentShader});
     this.show=new THREE.ShaderMaterial({...options,fragmentShader:display,
-      uniforms:{light:{value:null},px:{value:new THREE.Vector2()},strength:{value:1}}});
+      uniforms:{light:{value:null}}});
     this.camera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
     this.screen=new THREE.Mesh(new THREE.PlaneGeometry(2,2),this.path);
     this.screen.frustumCulled=false;
     this.buffers=[0,1].map(()=>new THREE.WebGLRenderTarget(1,1,{
       type:THREE.HalfFloatType,depthBuffer:false,stencilBuffer:false,
+      minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,generateMipmaps:false,
     }));
   }
-  reset({rect,fov,aspect,dark,seed,width}) {
+  reset({rect,fov,aspect,backdrop,seed,width,height}) {
     this.cancel();
     const u=this.uniforms;
     u.tileOffset.value.set(seed&63,(seed>>>6)&63);
     u.pose.value.fromArray(rect);
     u.tanFov.value=Math.tan(fov*Math.PI/360);
     u.aspect.value=aspect;
-    u.dark.value=dark;
-    this.width=width;
-    this.resize(Math.min(width,600));
+    u.backdrop.value.fromArray(backdrop);
+    for(const target of this.buffers)target.setSize(width,height);
+    u.size.value.set(width,height);
     this.budget=49152;
-    this.preview=true;
-  }
-  resize(w){
-    const h=Math.max(1,Math.round(w/this.uniforms.aspect.value));
-    for(const target of this.buffers)target.setSize(w,h);
-    this.uniforms.size.value.set(w,h);
-    this.show.uniforms.px.value.set(1/w,1/h);
-    this.sample=0;
     this.row=0;
+    this.slowFrames=0;
   }
   draw(){
     const renderer=this.renderer;
@@ -206,13 +210,11 @@ export class GpuTrace {
       if(result===gl.TIMEOUT_EXPIRED)return false;
       gl.deleteSync(this.sync);this.sync=null;
       const elapsed=performance.now()-this.submitted;
-      if(result===gl.WAIT_FAILED || elapsed>450 && !document.hidden)throw Error('Slow graphics driver');
-      if(elapsed>48)this.budget=Math.max(16384,this.budget>>1);
+      // A shader compile or a suspended tab can cause one long interval.
+      this.slowFrames=elapsed>450 && !document.hidden ? this.slowFrames+1 : 0;
+      if(result===gl.WAIT_FAILED || this.slowFrames>=2)throw Error('Slow graphics driver');
+      if(elapsed>48)this.budget=Math.max(4096,this.budget>>1);
       else if(elapsed<23)this.budget=Math.min(1048576,this.budget*2);
-    }
-    if(this.preview && this.sample){
-      this.preview=false;
-      this.resize(this.width);
     }
     const [previous,next]=this.buffers;
     this.uniforms.historyTex.value=previous.texture;
@@ -232,7 +234,6 @@ export class GpuTrace {
       this.sample++;
       this.buffers.reverse();
       this.show.uniforms.light.value=next.texture;
-      this.show.uniforms.strength.value=1.6/this.sample;
       this.present();
     }
     // Let busy GPUs catch up between passes. An orbit should never wait

@@ -23,6 +23,10 @@ export const blueGLSL=`
   vec4 sample4(ivec2 stream) {
     ivec2 uv=(ivec2(gl_FragCoord.xy)+ivec2(tileOffset)+stream)&ivec2(63);
     vec4 value=(texelFetch(ranks,uv,0)*255.+.5)/256.;
-    return fract(value+vec4(.81917251,.67104361,.54970048,.45029952)*passIndex);
+    // Independent time sequences for subpixel coverage and lighting.
+    vec4 cycle=stream.x==0 ? vec4(.754877666,.569840296,.430159704,.245122334) :
+      stream.x==27 ? vec4(.81917251,.67104361,.54970048,.45029952) :
+      vec4(.569840296,.754877666,.618033988,.414213562);
+    return fract(value+cycle*passIndex);
   }
 `;

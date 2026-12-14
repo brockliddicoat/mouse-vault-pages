@@ -1,4 +1,4 @@
-import { CanvasView } from './canvas-view.js?v=mv49';
+import { CanvasView } from './canvas-view.js?v=mv50';
 // The 3D stage: one canvas, one camera, studio lights that travel with the camera,
 // free orbit, and drawing only when something changed.
 // "The model is lit like a studio object: matte light-grey material on the paper background,
@@ -102,7 +102,12 @@ export class Stage {
 
     this._resize = new ResizeObserver(() => this.resize());
     this._resize.observe(host);
-    this.resize();
+    const watchDensity = () => {
+      // Moving between displays can change pixel density without changing CSS size.
+      matchMedia('(resolution: ' + window.devicePixelRatio + 'dppx)').addEventListener('change',watchDensity,{once:true});
+      this.resize();
+    };
+    watchDensity();
   }
 
   #cameraLight(intensity, position) {
@@ -199,9 +204,11 @@ export class Stage {
   }
 
   resize() {
-    const rect = this.host.getBoundingClientRect();
-    const width = Math.max(1, Math.round(rect.width));
-    const height = Math.max(1, Math.round(rect.height));
+    // The canvas fills the content area. Borders are outside its pixels.
+    const width = Math.max(1, this.host.clientWidth);
+    const height = Math.max(1, this.host.clientHeight);
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    if (this.renderer.isWebGLRenderer && ratio !== this.renderer.getPixelRatio()) this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(width, height, false);
     this.playbackCanvas?.setSize(width,height);
     this.camera.aspect = width / height;

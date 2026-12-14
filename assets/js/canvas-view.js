@@ -15,7 +15,7 @@ export class CanvasView {
   }
 
   setSize(w, h) {
-    const scale = Math.min(devicePixelRatio, 1.5, Math.sqrt(1100000 / (w * h)));
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
     const width = Math.max(1, Math.round(w * scale)), height = Math.max(1, Math.round(h * scale));
     if (this.frame && width === this.canvas.width && height === this.canvas.height) return;
     this.canvas.width = width;

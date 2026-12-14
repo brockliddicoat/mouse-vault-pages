@@ -2,9 +2,9 @@
 // paths through a 1 mm volume of the current mesh, including newly exposed faces.
 // Unlike a screen-space probe this also sees the underside and hidden parts.
 // Once motion stops the worker can refine the same view against the triangles.
-import { blue, blueGLSL, blueTile, viewSeed } from './sampling.js?v=mv49';
+import { blue, blueGLSL, blueTile, viewSeed } from './sampling.js?v=mv50';
 import { finishGLSL } from './finishes.js?v=mv49';
-import { THREE } from './stage.js?v=mv49';
+import { THREE } from './stage.js?v=mv50';
 
 const NX = 128, NY = 160, NZ = 64, PLANE = NX*NY;
 const vertex = `
@@ -45,10 +45,7 @@ const fragment = `
   ${blueGLSL}
   ${finishGLSL}
   vec3 sky(vec3 d) {
-    float a = clamp(d.z*.55+.48,0.,1.);
-    vec3 studio = mix(vec3(.14,.155,.19),vec3(.96,.98,1.),a);
-    float strip = smoothstep(.86,.94,abs(d.x)) * smoothstep(-.35,.1,d.z);
-    return studio + vec3(1.4)*strip;
+    return vec3(.25+.4*max(0.,d.z))+ribbon(d,.31)*1.35;
   }
 
   // Steps are in physical millimetres. Test the bed analytically so it stays
@@ -84,32 +81,31 @@ const fragment = `
     vec3 eye = vec3(cameraPosition.x,-cameraPosition.z,cameraPosition.y);
     vec3 v = normalize(eye-hit);
     if(dot(v,n)<0.) n=-n;
-    vec4 lens=sample4(ivec2(0));
+    vec4 lens=sample4(ivec2(27,6));
     vec3 baseColor=reflectance;
     float gloss=roughness, m=metal;
     vec3 grain=coat(coord,int(floor(kind+.5)),baseColor,gloss,m);
     n=normalize(n+grain);
+    // Match the stationary camera's studio lights, material response and
+    // output curve. Only the secondary intersection test uses the grid.
     vec3 origin=hit+n*1.32;
-    vec3 light=normalize(vec3(-110.+(lens.x-.5)*54.,145.+(lens.y-.5)*72.,214.)-hit);
+    vec3 light=normalize(vec3(-140.+145.*(lens.x-.5),145.-154.*(lens.y-.5),235.)-hit);
     float lambert=max(0.,dot(n,light));
-    float visibility=(lambert<=0. || castRay(origin,light)>0.) ? .24 : 1.;
-    float shine = pow(max(0.,dot(n,normalize(light+v))),mix(92.,9.,gloss));
-    vec3 direct=(baseColor*lambert*1.12+vec3(shine*(.085+.52*m)))*visibility;
-    float a=6.2831853*lens.z, z=2.*lens.w-1.;
-    vec3 u=vec3(sqrt(max(0.,1.-z*z))*vec2(cos(a),sin(a)),z);
-    // Cosine-weighted diffuse bounce or a rough specular bounce for steel.
-    vec3 bounce=normalize(n+u);
+    float visibility=(lambert<=0. || castRay(origin,light)>0.) ? .0 : 1.;
+    float shine=pow(max(0.,dot(n,normalize(light+v))),min(135.,7./(gloss*gloss)));
+    vec3 direct=baseColor*(.115+.155*max(0.,dot(n,vec3(.78,-.21,.59))));
+    direct+=(baseColor*lambert*(1.04-.68*m)+vec3(shine*(.082+.34*m)))*visibility;
+    float a=6.2831853*lens.w,z=2.*lens.z-1.;
+    float r=sqrt(max(0.,1.-z*z));
+    vec3 u=vec3(r*cos(a),-z,r*sin(a));
     vec3 mirror=reflect(-v,n);
-    if (m>.25) bounce=normalize(mirror+gloss*gloss*u);
+    vec3 bounce=normalize(m>.26 ? mirror+gloss*gloss*u : n+u);
     float albedo=castRay(origin,bounce);
     vec3 incoming=albedo>0. ? vec3(albedo*.65) : sky(bounce);
-    incoming=mix(sky(mirror)*.65,incoming,.56);
-    vec3 indirect=baseColor*incoming;
-    vec3 rim=vec3(pow(1.-max(0.,dot(n,v)),4.)*.085);
-    vec3 shaded=baseColor*.20+direct+indirect*.26+rim;
-    shaded=mix(shaded, incoming*(.50+m*.17)+direct*.32+rim,m);
-    shaded+=ribbon(mirror,gloss)*(.052+.18*m);
-    gl_FragColor=vec4(shaded,1.);
+    vec3 indirect=(m>.26 ? vec3(.16+.45*m) : baseColor*.72)*incoming;
+    vec3 shaded=direct+indirect+ribbon(mirror,gloss)*(.054+.16*m);
+    shaded+=vec3(.038*pow(1.-clamp(dot(n,v),0.,1.),4.));
+    gl_FragColor=vec4(shaded/(1.+.22*shaded),1.);
     #include <colorspace_fragment>
   }
 `;

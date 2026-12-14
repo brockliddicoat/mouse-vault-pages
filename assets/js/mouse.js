@@ -235,7 +235,7 @@ async function startStage(model, side) {
   text.textContent = `Loading Model, ${fmt.megabytes(model.bytes)}`;
   let modules;
   try {
-    modules = await Promise.all([import('./stage.js?v=mv49'), import('./viewer.js?v=mv49')]);
+    modules = await Promise.all([import('./stage.js?v=mv50'), import('./viewer.js?v=mv50')]);
     const [{ Stage, THREE, tokenColor }, { ModelView }] = modules;
     state.three = THREE;
     state.stage = new Stage(host);
@@ -275,7 +275,7 @@ async function splitParts() {
   const lede = $('#parts-lede');
   lede.textContent = 'Loading Parts…';
   try {
-    const { candidatesFrom } = await import('./viewer.js?v=mv49');
+    const { candidatesFrom } = await import('./viewer.js?v=mv50');
     const names = (state.agentFiles?.files || []).map(([name]) => name).filter((name) => /^parts-\d+\.json(?:\.gz)?$/.test(name)).slice(0, 4);
     const files = await Promise.all(names.map((name) => fetchOptional(`agent/${state.model.id}/${name}`)));
     state.parts = await state.view.buildParts(state.detail, state.shell, candidatesFrom(files));
@@ -524,7 +524,7 @@ async function openStress() {
     state.stressStatus = 'loading';
     host.replaceChildren(h('p.panel-lede', 'Looking for a Stress Test of This Model…'));
     try {
-      const { findSimulation, StressPanel } = await import('./stress.js?v=mv49');
+      const { findSimulation, StressPanel } = await import('./stress.js?v=mv50');
       const found = await findSimulation(state.model);
       // Trial notes and demo links do not depend on decoding a large mesh.
       if (found) await stageReady;
@@ -532,7 +532,7 @@ async function openStress() {
         state.stressStatus = 'none';
         renderNoStress(host, !!found);
       } else {
-        const Panel = found.replay ? (await import('./replay.js?v=mv49')).ReplayPanel : StressPanel;
+        const Panel = found.replay ? (await import('./replay.js?v=mv50')).ReplayPanel : StressPanel;
         const panel = new Panel({ stage: state.stage, host, overlay: $('#stage-overlay'), legendHost: $('#stage-legend') });
         await panel.open(found);
         state.stress = panel;

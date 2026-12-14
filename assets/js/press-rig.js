@@ -1,5 +1,5 @@
 // Parametric fixtures. The moving contact faces follow the study in millimetres.
-import { THREE } from './stage.js?v=mv49';
+import { THREE } from './stage.js?v=mv50';
 
 export function disposeTree(group) {
   group?.removeFromParent();
@@ -79,6 +79,8 @@ export function makeRig(test) {
         // Keep the footprint, thickness and contact height of the recorded
         // platen, but let the user see the shell through its centre.
         const plate=box(tool,['#a9c8df',.05,.18],80,140,8,0,0,4);
+        // Treat the cutaway as one transparent boundary during refinement.
+        plate.userData.cutaway=true;
         plate.material.transparent=true;
         plate.material.opacity=.16;
         plate.material.depthWrite=false;

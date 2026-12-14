@@ -1,6 +1,6 @@
 // Recorded surfaces use millimetres, with the nose along +Y and height along +Z.
 // A single parent transform takes this coordinate system into the viewer.
-import { THREE } from './stage.js?v=mv49';
+import { THREE } from './stage.js?v=mv50';
 import { url, loadCatalog } from './data.js';
 import { materialFor, palette } from './finishes.js?v=mv49';
 import { bareBoard } from './bare-board.js?v=mv49';

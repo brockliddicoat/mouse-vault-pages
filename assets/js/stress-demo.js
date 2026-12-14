@@ -10,7 +10,7 @@ fetchOptional('sim/index.json?v=mv49').then(index => {
 
 const text = $('#stage-text');
 try {
-  const [{ Stage }, { StressPanel, loadSimulation }] = await Promise.all([import('./stage.js?v=mv49'), import('./stress.js?v=mv49')]);
+  const [{ Stage }, { StressPanel, loadSimulation }] = await Promise.all([import('./stage.js?v=mv50'), import('./stress.js?v=mv50')]);
   const stage = new Stage($('#stage'));
   $('#reset-view').addEventListener('click', () => stage.frame());
   const panel = new StressPanel({ stage, host: $('#panel-stress'), overlay: $('#stage-overlay'), legendHost: $('#stage-legend') });

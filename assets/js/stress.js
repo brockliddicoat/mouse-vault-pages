@@ -5,7 +5,7 @@
 //   sim/<catalogue id>/manifest.json + little-endian binary arrays next to it.
 // The arithmetic lives in stress-math.js; this file is loading, drawing and wording.
 
-import { THREE, tokenColor, threeQuarter } from './stage.js?v=mv49';
+import { THREE, tokenColor, threeQuarter } from './stage.js?v=mv50';
 import { url, fetchJSON, fetchOptional, fmt, h } from './data.js';
 import { labelText, readMaterialLibrary, simPartName, materialGroupWord, clean } from './plain.js?v=mv49';
 import { niceCeil, peaksByPart, peakMagnitude, evaluate, atForce, totalMass, exaggeration, ramp } from './stress-math.js';
