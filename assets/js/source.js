@@ -1,4 +1,4 @@
-import { copyText } from './site.js?v=mv42';
+import { copyText } from './site.js?v=mv43';
 import { url, $ } from './data.js';
 
 const index = $('#report-index');

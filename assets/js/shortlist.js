@@ -7,8 +7,8 @@
 //              and exported files keep working:
 //              { schemaVersion: 1, updatedAt, items: [{ id, modelId, viewerId, name, brand, note, focus, addedAt, updatedAt, rank }] }
 
-import { productName } from './plain.js?v=mv42';
-import { toast, saveBlob } from './site.js?v=mv42';
+import { productName } from './plain.js?v=mv43';
+import { toast, saveBlob } from './site.js?v=mv43';
 import { fetchJSON, fetchOptional, url, fmt, h, $, foldWords, matchWords } from './data.js';
 
 const KEY = 'mouse-vault-priorities-v1';
@@ -123,7 +123,7 @@ function subline(model) {
     // "No model yet" already says what an old scan would add
     if (!(haveOf(model) === 'none' && code === 'hs')) parts.push(words);
   }
-  return parts.join(' / ');
+  return parts.join(', ');
 }
 
 function drawModels() {
@@ -201,8 +201,8 @@ function drawQueue() {
 
 function summaryText(item) {
   const tests = FOCUS.filter(([key]) => !Array.isArray(item.focus) || item.focus.includes(key)).map(([, words]) => words);
-  const lead = `${productName(item.brand)} / ${tests.length ? `Tests / ${tests.join(', ')}` : 'No Test Chosen'}`;
-  return item.note ? `${lead} / “${item.note.length > 80 ? `${item.note.slice(0, 80)}…` : item.note}”` : lead;
+  const lead = `${productName(item.brand)}, ${tests.length ? `Tests Include ${tests.join(', ')}` : 'No Test Chosen'}`;
+  return item.note ? `${lead}, “${item.note.length > 80 ? `${item.note.slice(0, 80)}…` : item.note}”` : lead;
 }
 
 function draw() {

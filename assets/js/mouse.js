@@ -2,8 +2,8 @@
 // URL: mouse.html?id=<catalogue id>#<tab>
 
 import { loadCatalog, findModel, fetchOptional, url, fmt, h, $, $$, metric } from './data.js';
-import { kindOf, displayName, productName, labelText, boardWords, screwWords, roleWord, ROLE_ORDER, clean, words, shellEvidenceLine } from './plain.js?v=mv42';
-import { copyText, saveBlob, toast } from './site.js?v=mv42';
+import { kindOf, displayName, productName, labelText, boardWords, screwWords, roleWord, ROLE_ORDER, clean, words, shellEvidenceLine } from './plain.js?v=mv43';
+import { copyText, saveBlob, toast } from './site.js?v=mv43';
 
 const TABS = ['view', 'stress', 'files', 'about', 'ai'];
 const AUTO_SPLIT_LIMIT = 900_000; // triangles; larger models are split into parts only when asked
@@ -101,7 +101,7 @@ function bindDownload(link, file, model = state.model) {
       } else {
         const { wholeSTL } = await import('./stl.js');
         blob = await wholeSTL(model, model === state.model ? state.view?.stlSources : null, fraction => {
-          label.textContent = 'Preparing STL / ' + Math.floor(fraction * 100) + '%';
+          label.textContent = 'Preparing STL, ' + Math.floor(fraction * 100) + '%';
         });
         if (blob.size !== file.bytes) throw new Error('Incomplete STL');
       }
@@ -128,11 +128,11 @@ function showSources(current, options) {
     host.textContent = 'Other sources could not load. Reload to try again.';
     return;
   }
-  const stats = m => fmt.int(m.triangles) + ' Triangles / ' + fmt.one(m.lengthMm) + ' mm';
+  const stats = m => fmt.int(m.triangles) + ' Triangles, ' + fmt.one(m.lengthMm) + ' mm';
   const row = m => {
     const name = sourceName(m);
     const variant = m.findMyMouse?.configuration || displayName(m).qualifier;
-    const label = variant && !variant.startsWith('official') ? name + ' / ' + labelText(productName(variant)) : name;
+    const label = variant && !variant.startsWith('official') ? name + ', ' + labelText(productName(variant)) : name;
     const button = bindDownload(h('a.btn', {
       'aria-label': 'Download ' + m.download.format + ' from ' + label + ' for ' + m.name,
     }, 'Download ' + m.download.format), m.download, m);
@@ -154,7 +154,7 @@ function fillHeader(model) {
   const { name, qualifier } = displayName(model);
   const kind = kindOf(model);
   const title = [productName(model.brand || ''), name].filter(Boolean).join(' ');
-  document.title = title + ' / Mouse Vault';
+  document.title = title + ', Mouse Vault';
   $('meta[name="description"]')?.setAttribute('content', title + ' 3D model. ' + kind.sentence);
   $('#m-name').textContent = title;
   $('#m-brand').textContent = model.source ? sourceName(model) : '';
@@ -164,7 +164,7 @@ function fillHeader(model) {
   const label = 'Download ' + file.format;
   const detail = file.container ? 'ZIP' : 'mm';
   $('#download-label').textContent = label;
-  $('#download-size').textContent = detail + ' / ' + fmt.megabytes(file.bytes);
+  $('#download-size').textContent = detail + ', ' + fmt.megabytes(file.bytes);
   button.setAttribute('aria-label', label + ' for ' + model.name + ', ' + detail + ', ' + fmt.megabytes(file.bytes));
   button.title = file.container ? 'Original STEP Assembly with the Keychron Licence' : 'Whole Model in Millimetres';
   button.hidden = false;
@@ -173,7 +173,7 @@ function fillHeader(model) {
     : kind.sentence;
   $('#m-lede').textContent = `${qualifier ? `${qualifier.replace(/^./, (c) => c.toUpperCase())}. ` : ''}${contents}`;
   if (model.sourceGeometryType === 'solid_shape_model') $('#m-lede').textContent = 'Exterior shape supplied by the manufacturer.';
-  if (model.originalUrl) $('#m-lede').textContent = 'Printable exterior by Scout339 / CC BY-SA 4.0. ' + (model.shapeReference ? 'Sora V1 shape reference.' : '');
+  if (model.originalUrl) $('#m-lede').textContent = 'Printable exterior by Scout339, CC BY-SA 4.0. ' + (model.shapeReference ? 'Sora V1 shape reference.' : '');
   $('#m-metrics').replaceChildren(
     metric('Length', fmt.one(model.lengthMm), 'mm'),
     metric('Width', fmt.one(model.widthMm), 'mm'),
@@ -183,12 +183,12 @@ function fillHeader(model) {
 }
 
 function problem(title, text) {
-  document.title = 'Not Found / Mouse Vault';
+  document.title = 'Not Found, Mouse Vault';
   $('#m-brand').textContent = '';
   $('#m-name').textContent = title;
   $('#m-lede').textContent = text;
   $('#stage').hidden = true;
-  $('#details').replaceChildren(h('p', h('a.btn', { href: url('index.html') }, 'Go to the Library')));
+  $('#details').replaceChildren(h('p', h('a.btn', { href: url('index.html') }, 'Browse Models')));
 }
 
 // ---------- 3D ----------
@@ -202,10 +202,10 @@ async function startStage(model, side) {
     image.src = url(model.thumb);
     image.hidden = false;
   }
-  text.textContent = `Loading Model / ${fmt.megabytes(model.bytes)}`;
+  text.textContent = `Loading Model, ${fmt.megabytes(model.bytes)}`;
   let modules;
   try {
-    modules = await Promise.all([import('./stage.js?v=mv42'), import('./viewer.js?v=mv42')]);
+    modules = await Promise.all([import('./stage.js?v=mv43'), import('./viewer.js?v=mv43')]);
     const [{ Stage, THREE, tokenColor }, { ModelView }] = modules;
     state.three = THREE;
     state.stage = new Stage(host);
@@ -244,7 +244,7 @@ async function splitParts() {
   const lede = $('#parts-lede');
   lede.textContent = 'Loading Parts…';
   try {
-    const { candidatesFrom } = await import('./viewer.js?v=mv42');
+    const { candidatesFrom } = await import('./viewer.js?v=mv43');
     const names = (state.agentFiles?.files || []).map(([name]) => name).filter((name) => /^parts-\d+\.json(?:\.gz)?$/.test(name)).slice(0, 4);
     const files = await Promise.all(names.map((name) => fetchOptional(`agent/${state.model.id}/${name}`)));
     state.parts = await state.view.buildParts(state.detail, state.shell, candidatesFrom(files));
@@ -362,7 +362,7 @@ function partRow(part) {
     row.classList.toggle('is-hidden', !box.checked);
   });
   const size = part.size ? [part.size.x, part.size.y, part.size.z].sort((a, b) => b - a).map((value) => fmt.one(value)).join(' × ') : '';
-  const extra = h('small.part-extra', { hidden: true }, [size ? `${size} mm` : '', `${fmt.int(part.triangles)} Triangles`, clean(part.detail || '')].filter(Boolean).join(' / '));
+  const extra = h('small.part-extra', { hidden: true }, [size ? `${size} mm` : '', `${fmt.int(part.triangles)} Triangles`, clean(part.detail || '')].filter(Boolean).join(', '));
   const main = h('button.part-main', { type: 'button', 'aria-pressed': 'false', onclick: () => selectPart(state.view.selectedId === part.id ? null : part.id) },
     h('span.part-name', labelText(part.name), part.sub ? h('small', labelText(part.sub)) : null),
     materialTag(part.material),
@@ -423,7 +423,7 @@ function renderParts(askFirst = false) {
     const role = members[0].role;
     const label = members[0].kind === 'component' ? roleWord(role, members.length) : `${entry.group}s`;
     return h('details.part-group',
-      h('summary', h('label.part-show', all), h('span', `${labelText(label)} / ${members.length}`), h('span.more', h('span.more-closed', 'Show Each'), h('span.more-open', 'Hide List'))),
+      h('summary', h('label.part-show', all), h('span', `${labelText(label)}, ${members.length}`), h('span.more', h('span.more-closed', 'Show Each'), h('span.more-open', 'Hide List'))),
       children,
     );
   }).flat());
@@ -454,7 +454,7 @@ function renderFacts() {
   const rows = [
     fact('Circuit Board', labelText(boardWords(model.pcbStatus))),
     fact('Screws', `${screwWords(model.screwStatus)}${entry?.fastenerCount ? ` (${entry.fastenerCount} in the File)` : ''}`),
-    fact('Battery', entry ? (entry.batteryCount ? 'Unconfirmed / ' + entry.batteryCount + (entry.batteryCount === 1 ? ' Possible Battery' : ' Possible Batteries') : 'None Identified') : 'Not Checked', !entry),
+    fact('Battery', entry ? (entry.batteryCount ? 'Unconfirmed, ' + entry.batteryCount + (entry.batteryCount === 1 ? ' Possible Battery' : ' Possible Batteries') : 'None Identified') : 'Not Checked', !entry),
     fact('Shell Material', shell ? [labelText(shell.what), shell.how ? h('span.row-sub', shell.how) : null] : 'Unknown', !shell),
     fact('Size', model.unitCalibration ? 'Approximate. The model was scaled to the published length because its units were unclear.' : 'Measured from the model in millimetres.'),
     fact('Detail', `${fmt.int(model.triangles)} Triangles`),
@@ -485,14 +485,17 @@ function renderFacts() {
 
 // ---------- Stress tab ----------
 async function openStress() {
+  // The initial tab is replayed after the catalogue entry arrives.
+  if (!state.model) return;
   const host = $('#panel-stress');
   if (state.stressStatus === 'idle') {
     state.stressStatus = 'loading';
     host.replaceChildren(h('p.panel-lede', 'Looking for a Stress Test of This Model…'));
     try {
-      const { findSimulation, StressPanel } = await import('./stress.js?v=mv42');
+      const { findSimulation, StressPanel } = await import('./stress.js?v=mv43');
       const found = await findSimulation(state.model);
-      await stageReady;
+      // Trial notes and demo links do not depend on decoding a large mesh.
+      if (found) await stageReady;
       if (!found || !state.stage) {
         state.stressStatus = 'none';
         renderNoStress(host, !!found);
@@ -527,13 +530,19 @@ function closeStress() {
 
 function renderNoStress(host, foundButNo3D) {
   const model = state.model;
-  const why = model.category === 'scan'
-    ? 'This exterior scan has no wall thickness to use in a stress test.'
-    : 'The parts need to be converted to solids before testing.';
+  const g2 = model.id === 'official-keychron-g2-step-assembly';
+  const why = g2
+    ? 'The G2 shell mesh failed validation before the solver ran. There is no strength estimate.'
+    : model.category === 'scan'
+      ? 'An exterior scan alone cannot tell us how thick the shell is.'
+      : 'No structural simulation results have been published for this model.';
   host.replaceChildren(h('section.block',
-    h('h2', foundButNo3D ? '3D View Unavailable' : 'No Stress Test Yet'),
+    h('h2', foundButNo3D ? '3D View Unavailable' : 'No Simulation Results Yet'),
     h('p.panel-lede', foundButNo3D ? 'The results for this model require a working 3D view.' : why),
-    h('p', h('a', { href: url('stress-demo.html') }, 'View a Sample Stress Test')),
+    h('div.btn-row',
+      g2 && !foundButNo3D ? h('a.btn.btn-primary', { href: url('trial.html') }, 'Keychron G2 Trial') : null,
+      h('a.btn', { href: url('stress-demo.html') }, 'Simulation Demo'),
+      h('a.btn.btn-quiet', { href: url('priorities.html') }, 'Testing Shortlist')),
   ));
 }
 
@@ -614,7 +623,7 @@ function renderAbout() {
       h('dl.facts',
         fact('Source', sourceLink),
         model.permissionBasis ? fact('Permission', clean(typeof model.permissionBasis === 'string' ? model.permissionBasis : JSON.stringify(model.permissionBasis))) : null,
-        fact('Rights', ['The 3D model belongs to its maker. It is shown here for study. ', h('a', { href: url('MODEL-NOTICES.txt') }, 'Model Notices'), ' / ', h('a', { href: url('sources.html') }, 'Sources and Licences')]),
+        fact('Rights', ['The 3D model belongs to its maker. It is shown here for study. ', h('a', { href: url('MODEL-NOTICES.txt') }, 'Model Notices'), ', ', h('a', { href: url('sources.html') }, 'Sources and Licences')]),
       ),
     ),
   ];
@@ -633,13 +642,13 @@ function renderAbout() {
   if (model.unitCalibration) jargon.push(h('p', `Size calibration: ${clean(typeof model.unitCalibration === 'string' ? model.unitCalibration : flatten(model.unitCalibration))}`));
   if (model.restoration) jargon.push(h('p', `Restoration: ${clean(typeof model.restoration === 'string' ? model.restoration : flatten(model.restoration))}`));
   if (state.detail?.structuralBoundary) jargon.push(h('p', clean(state.detail.structuralBoundary)));
-  jargon.push(h('p', `Catalogue ID / ${model.id} / 3D File ID / ${model.geometryId} / Category / ${model.category}`));
+  jargon.push(h('p', `Catalogue ID ${model.id}, 3D File ID ${model.geometryId}, Category ${model.category}`));
   blocks.push(h('section.block', h('details.disc', h('summary', 'Technical Details'), h('div.disc-body', jargon))));
   host.replaceChildren(...blocks);
 }
 
 const hostOf = (address) => { try { return new URL(address).hostname.replace(/^www\./, ''); } catch { return address; } };
-const flatten = (object) => Object.entries(object).map(([key, value]) => `${words(key)}: ${typeof value === 'object' && value !== null ? JSON.stringify(value) : value}`).join(' / ');
+const flatten = (object) => Object.entries(object).map(([key, value]) => `${words(key)}: ${typeof value === 'object' && value !== null ? JSON.stringify(value) : value}`).join(', ');
 
 // ---------- For AI tab ----------
 const AI_NAMES = [
@@ -650,7 +659,7 @@ const AI_NAMES = [
   [/^view-above-(\d+)\.json$/, (m) => `Drawing from above, ${m[1]}`],
   [/^view-left_side-(\d+)\.json$/, (m) => `Drawing from the left side, ${m[1]}`],
   [/^view-top_shell_underneath-(\d+)\.json$/, (m) => `Drawing of the top shell from underneath, ${m[1]}`],
-  [/^view-lengthwise_sections-(\d+)-(\d+)\.json$/, (m) => `Lengthwise Slices, ${m[1]} / ${m[2]}`],
+  [/^view-lengthwise_sections-(\d+)-(\d+)\.json$/, (m) => `Lengthwise Slices, ${m[1]} to ${m[2]}`],
   [/^depth-underside\.json$/, () => 'Height map of the underside'],
   [/^depth-pcb-top\.json$/, () => 'Height map of the circuit board top'],
   [/^depth-exterior-top\.json$/, () => 'Height map of the outside top'],
@@ -684,7 +693,7 @@ function renderAI() {
       h('ul.rows', files.map(([name, bytes]) => h('li', h('span', h('a', { href: url(`agent/${model.id}/${name}`) }, labelText(aiName(name))), h('span.row-sub.num', name)), h('span.row-end.num', fmt.megabytes(bytes))))),
     ) : null,
     h('section.block',
-      h('h2', 'Library Data'),
+      h('h2', 'Model Data'),
       h('ul.rows',
         h('li', h('span', h('a', { href: url('llms.txt') }, 'llms.txt'), h('span.row-sub', 'Guide to the catalogue and file formats.'))),
         h('li', h('span', h('a', { href: url('agent/index.md') }, 'Index of All Reports'), h('span.row-sub', 'One line per model, with links.'))),

@@ -32,13 +32,13 @@ export function kindOf(model) {
 /** One short line for cards and lists. */
 export function kindLine(model) {
   if (model.category === 'full') return 'Complete Assembly';
-  if (model.identifiedScrews) return `PCB / ${model.identifiedScrews} Screw${model.identifiedScrews === 1 ? '' : 's'}`;
+  if (model.identifiedScrews) return `PCB, ${model.identifiedScrews} Screw${model.identifiedScrews === 1 ? '' : 's'}`;
   return kindOf(model).key === 'board' ? 'Assembly with PCB' : kindOf(model).label;
 }
 
 // Normalize separators only for display. Source names can still use the original
 // delimiter to mark a variant, and downloads retain their original filenames.
-const separate = value => String(value ?? '').replace(/\s+[·•⋅]\s+/g, ' / ');
+const separate = value => String(value ?? '').replace(/\s+[·•⋅\/]\s+/g, ', ');
 
 // Labels from the assembly or material records can contain model codes, SI
 // symbols and mixed-case names. Leave their spelling and complete sentences alone.
@@ -50,7 +50,7 @@ export function labelText(value) {
   return text.replace(/\b[a-zA-Z][\w’']*/g, (word, offset) => {
     if (UNITS.has(word)) return word;
     if (offset && SMALL_WORDS.has(word) && offset + word.length !== text.length &&
-        !text.slice(0, offset).trimEnd().endsWith('/')) return word;
+        !text.slice(0, offset).trimEnd().endsWith(',')) return word;
     return word[0].toUpperCase() + word.slice(1);
   });
 }
@@ -77,7 +77,7 @@ export function displayName(model) {
   if (brand && name.toLowerCase().startsWith(brand.toLowerCase() + ' ') && name.length > brand.length + 1) {
     name = name.slice(brand.length + 1).trim();
   }
-  return { name: productName(name), qualifier: productName(rest.join(' / ').trim()) };
+  return { name: productName(name), qualifier: productName(rest.join(', ').trim()) };
 }
 
 // ---------- circuit board and screws ----------
@@ -188,7 +188,7 @@ const MATERIAL_WORDS = {
   'nylon-unresolved': 'Nylon',
   'plastic-unresolved': 'Plastic',
   'microcrystalline-composite-unresolved': 'Microcrystalline composite',
-  'abs-pc-unresolved': 'ABS / PC blend',
+  'abs-pc-unresolved': 'ABS and PC blend',
   unknown: null,
 };
 const FAMILY_WORDS = {

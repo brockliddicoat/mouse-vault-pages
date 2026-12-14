@@ -1,13 +1,12 @@
-import { applyTheme, copyText } from './site.js?v=mv42';
+import { applyTheme, copyText } from './site.js?v=mv43';
 
-const designs = ['profile', 'monogram', 'contour', 'pointer', 'layers', 'wordmark'];
+const designs = ['click-lock', 'vault-dial', 'vault-door', 'keyhole', 'cursor-lock', 'safe-wheel'];
 const gallery = document.querySelector('.logo-grid');
 const wordmark = document.querySelector('.site-head .wordmark');
 const icon = document.querySelector('link[rel="icon"]');
-const defaultIcon = icon.href;
 const url = new URL(location.href);
 const library = document.querySelector('#logo-library');
-const source = id => new URL('../marks/' + id + '.svg?v=mv42', import.meta.url).href;
+const source = id => new URL('../marks/' + id + '.svg?v=mv43', import.meta.url).href;
 
 function drawMark(element) {
   element.style.setProperty('--mark', 'url("' + source(element.dataset.mark) + '")');
@@ -16,15 +15,13 @@ function drawMark(element) {
 function preview(id) {
   if (!designs.includes(id)) return;
   wordmark.querySelector('.brand-icon')?.remove();
-  if (id !== 'wordmark') {
-    const mark = document.createElement('span');
-    mark.className = 'brand-icon';
-    mark.dataset.mark = id;
-    mark.setAttribute('aria-hidden', 'true');
-    drawMark(mark);
-    wordmark.prepend(mark);
-  }
-  icon.href = id === 'wordmark' ? defaultIcon : source(id);
+  const mark = document.createElement('span');
+  mark.className = 'brand-icon';
+  mark.dataset.mark = id;
+  mark.setAttribute('aria-hidden', 'true');
+  drawMark(mark);
+  wordmark.prepend(mark);
+  icon.href = source(id);
   if (!gallery) return;
   for (const button of gallery.querySelectorAll('[data-option]')) {
     button.setAttribute('aria-pressed', String(button.dataset.option === id));

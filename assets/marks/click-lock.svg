@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>svg{color:#1d1d1f}@media(prefers-color-scheme:dark){svg{color:#fff}}</style>
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="white"/>
+      <g fill="black"><path d="M30 21h4v10h-4Z"/><rect x="28" y="29" width="8" height="14" rx="4"/></g>
+    </mask>
+  </defs>
+  <g fill="currentColor" mask="url(#cut)">
+    <path d="M16 25v-6a16 16 0 1 1 32 0v6h-6.5v-6a9.5 9.5 0 0 0-19 0v6Z"/>
+    <path d="M21 22h22c7 0 11 4 11 11v7c0 14-9 22-22 22S10 54 10 40v-7c0-7 4-11 11-11Z"/>
+  </g>
+</svg>

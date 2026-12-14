@@ -2,9 +2,9 @@
 // three plain-words filters for what a file contains, and sorting by name, size or weight.
 // The page state lives in the address (?q=&brand=&show=&sort=&view=) so a view can be shared.
 
-import './site.js?v=mv42';
+import './site.js?v=mv43';
 import { loadCatalog, fetchOptional, url, fmt, h, $, foldWords, matchWords } from './data.js';
-import { KINDS, KIND_ORDER, kindOf, kindLine, displayName, productName, labelText } from './plain.js?v=mv42';
+import { KINDS, KIND_ORDER, kindOf, kindLine, displayName, productName, labelText } from './plain.js?v=mv43';
 
 const SORTS = {
   name: { label: 'Name A–Z' },
@@ -35,8 +35,8 @@ const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
 
 start().catch((error) => {
   console.error(error);
-  els.results.replaceChildren(h('div.empty', h('h2', 'The Library Could Not Be Loaded'), h('p', 'Check your connection and reload this page.'), h('p', h('a.btn', { href: url('catalog.json') }, 'Open the Model Index'))));
-  els.count.textContent = '';
+  els.results.replaceChildren(h('div.empty', h('h2', 'The Models Could Not Be Loaded'), h('p', 'Check your connection and reload this page.'), h('p', h('a.btn', { href: url('catalog.json') }, 'Open the Model Index'))));
+  els.count.textContent = 'Models';
 });
 
 async function start() {
@@ -71,7 +71,7 @@ async function start() {
   els.chips.replaceChildren(...[
     chip('', 'All', 'All Models'),
     ...KIND_ORDER.map((key) => chip(key, KINDS[key].label, KINDS[key].sentence)),
-    tested.size ? chip('tested', 'Stress Tests', 'Models with Stress Tests') : null,
+    tested.size ? chip('tested', 'Simulated', 'Models with Simulation Results') : null,
   ].filter(Boolean));
   if (state.show === 'tested' && !tested.size) state.show = '';
 
@@ -144,7 +144,7 @@ function apply(push = true) {
   els.results.replaceChildren(...(state.view === 'list' ? [listHead(), ...list.map(row)] : list.map(card)));
 }
 
-const link = (model) => url(`mouse.html?id=${encodeURIComponent(model.id)}`);
+const link = (model) => url('mouse.html?id=' + encodeURIComponent(model.id) + (state.show === 'tested' ? '#stress' : ''));
 const thumb = (model) => (model.thumb
   ? h('img', { src: url(model.thumb), alt: '', loading: 'lazy', decoding: 'async', width: '480', height: '360' })
   : h('span.no-thumb', 'No Picture Yet'));
@@ -154,7 +154,7 @@ const modelDetails = (model) => {
 };
 
 function detailLabels(details) {
-  return details.map((text, index) => h('span', index ? h('span.divider', ' / ') : null, text));
+  return details.map((text, index) => h('span', index ? h('span.divider', ', ') : null, text));
 }
 
 function card(model) {

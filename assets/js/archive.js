@@ -1,5 +1,5 @@
-import './site.js?v=mv42';
-import { productName } from './plain.js?v=mv42';
+import './site.js?v=mv43';
+import { productName } from './plain.js?v=mv43';
 import { fetchJSON, h, $, url, foldWords, matchWords, fmt } from './data.js';
 
 const query = $('#q'), list = $('#archived'), more = $('#more');
@@ -12,7 +12,7 @@ function showMore() {
   for (const m of matches.slice(start, start + 40)) {
     const link = url('mouse.html?id=' + encodeURIComponent(m.id));
     list.append(h('li', h('span', h('a', {href: link}, productName(m.name)),
-      h('span.row-sub', productName(m.source) + ' / ' + fmt.one(m.lengthMm) + ' mm')),
+      h('span.row-sub', productName(m.source) + ', ' + fmt.one(m.lengthMm) + ' mm')),
       h('span.row-end', 'STL')));
   }
   more.hidden = list.childElementCount >= matches.length;

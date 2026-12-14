@@ -3,28 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stress View Demo / Mouse Vault</title>
+<title>Structural Simulations, Mouse Vault</title>
 <meta name="description" content="Interactive stress simulation of an arch with sample data.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="icon" href="assets/favicon.svg?v=mv42" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css?v=mv42">
-<link rel="stylesheet" href="assets/css/site.css?v=mv42">
-<script type="module" src="assets/js/stress-demo.js?v=mv42"></script>
+<link rel="icon" href="assets/favicon.svg?v=mv43" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css?v=mv43">
+<link rel="stylesheet" href="assets/css/site.css?v=mv43">
+<script type="module" src="assets/js/stress-demo.js?v=mv43"></script>
 </head>
-<body class="page-mouse">
+<body class="page-mouse page-sim">
 <a class="skip" href="#details">Skip to the Controls</a>
 <header class="site-head">
   <div class="wrap">
     <a class="wordmark" href="index.html">Mouse Vault</a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <a class="nav-home" href="index.html">Library</a>
+      <a class="nav-home" href="index.html">Browse</a>
+      <a class="nav-sim" href="stress-demo.html" aria-current="page">Simulations</a>
       <a href="collections/printables-755158.html">CAD Shapes</a>
       <a href="archive.html">Scan Archive</a>
       <a href="sources.html">Sources</a>
       <a href="about.html">About</a>
     </nav>
+    <a class="sim-shortcut" href="stress-demo.html">Simulations</a>
     <details class="appearance">
       <summary title="Theme" aria-label="Theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></summary>
       <div class="theme-switch" role="group" aria-label="Theme">
@@ -39,10 +41,15 @@
 
 <main class="mouse" id="main">
   <div class="mouse-top wrap">
-    <a class="back" href="index.html">Library</a>
     <div class="mouse-title">
-      <h1>Stress Test Demo</h1>
-      <p class="lede">This example uses fictional values for an arch on a plate. The figures don’t describe a real mouse.</p>
+      <h1>Structural Simulations</h1>
+      <p class="lede">Try three loads on a sample arch. The force and stress values are fictional.</p>
+      <nav class="simulation-links" aria-label="Simulation Resources">
+        <a href="trial.html">Keychron G2 Trial</a>
+        <a href="priorities.html">Test Shortlist</a>
+        <a href="materials.html">Materials</a>
+        <a href="index.html?show=tested" id="tested-models" hidden>Simulated Models</a>
+      </nav>
     </div>
   </div>
 
@@ -51,11 +58,11 @@
       <span id="stage-text" role="status">Loading Demo…</span>
     </div>
     <div class="stage-overlay" id="stage-overlay"></div>
-    <div class="stage-badge"><span class="flag is-attention">Demo Data</span></div>
+    <div class="stage-badge"><span class="flag is-attention">Demo</span></div>
     <div class="stage-tools"><button class="btn" type="button" id="reset-view">Reset View</button></div>
     <div class="stage-status">
       <div id="stage-legend"></div>
-      <span class="kbd-hint only-wide">Drag to Rotate / Scroll to Zoom / Right-Drag to Pan</span>
+      <span class="kbd-hint only-wide">Drag to Rotate, Scroll to Zoom, Right-Drag to Pan</span>
     </div>
   </section>
 
@@ -71,13 +78,14 @@
   <div class="wrap">
     <div>
       <nav aria-label="More">
+        <a href="stress-demo.html">Structural Simulations</a>
         <a href="sources.html">Sources and Licences</a>
         <a href="materials.html">Shell Materials</a>
         <a href="priorities.html">Shortlist</a>
         <a href="archive.html">Scan Archive</a>
         <a href="llms.txt">Data Guide</a>
       </nav>
-      <p>Models belong to their creators. The site code is MIT licensed. <a href="MODEL-NOTICES.txt">Model Notices</a> / <a href="WEBSITE-LICENSE.txt">Website Licence</a></p>
+      <p>Models belong to their creators. The site code is MIT licensed. <a href="MODEL-NOTICES.txt">Model Notices</a>, <a href="WEBSITE-LICENSE.txt">Website Licence</a></p>
     </div>
   </div>
 </footer>

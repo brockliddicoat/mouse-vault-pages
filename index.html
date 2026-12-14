@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mouse Vault / 3D Mouse Library</title>
+<title>Mouse Vault</title>
 <meta name="description" content="Browse 3D mouse scans and assemblies by brand, dimensions and weight. Download individual STL and STEP files.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Mouse Vault">
@@ -12,13 +12,13 @@
 <!-- The previous site opened a mouse with index.html#<id>. Send those links to the mouse page. -->
 <script>(function(){try{var id=decodeURIComponent(location.hash.slice(1));if(id&&id!=='main'&&id!=='results')location.replace('mouse.html?id='+encodeURIComponent(id))}catch(e){}})()</script>
 <script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="icon" href="assets/favicon.svg?v=mv42" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css?v=mv42">
-<link rel="stylesheet" href="assets/css/site.css?v=mv42">
+<link rel="icon" href="assets/favicon.svg?v=mv43" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css?v=mv43">
+<link rel="stylesheet" href="assets/css/site.css?v=mv43">
 <link rel="alternate" type="application/json" href="catalog.json" title="Mouse Model Catalogue">
 <link rel="help" type="text/plain" href="llms.txt" title="Data Guide">
 <link rel="preload" href="catalog.json" as="fetch" crossorigin>
-<script type="module" src="assets/js/library.js?v=mv42"></script>
+<script type="module" src="assets/js/library.js?v=mv43"></script>
 </head>
 <body class="page-home">
 <a class="skip" href="#results">Skip to the Mice</a>
@@ -26,12 +26,14 @@
   <div class="wrap">
     <a class="wordmark" href="index.html">Mouse Vault</a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <a class="nav-home" href="index.html" aria-current="page">Library</a>
+      <a class="nav-home" href="index.html" aria-current="page">Browse</a>
+      <a class="nav-sim" href="stress-demo.html">Simulations</a>
       <a href="collections/printables-755158.html">CAD Shapes</a>
       <a href="archive.html">Scan Archive</a>
       <a href="sources.html">Sources</a>
       <a href="about.html">About</a>
     </nav>
+    <a class="sim-shortcut" href="stress-demo.html">Simulations</a>
     <details class="appearance">
       <summary title="Theme" aria-label="Theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></summary>
       <div class="theme-switch" role="group" aria-label="Theme">
@@ -49,8 +51,7 @@
     <form class="library" role="search" id="tools" onsubmit="return false">
       <div class="library-top">
         <div class="library-title">
-          <h1>Mouse Library</h1>
-          <span id="count" role="status"></span>
+          <h1><span id="count" role="status">Models</span></h1>
         </div>
         <label class="search">
           <span class="sr-only">Search Mice</span>
@@ -85,7 +86,7 @@
     <div class="grid" id="results" tabindex="-1"></div>
 
     <noscript>
-      <p class="note is-attention">The library needs JavaScript to search and sort. See <a href="catalog.json">the model index</a> for file links.</p>
+      <p class="note is-attention">Mouse Vault needs JavaScript for search and sorting. See <a href="catalog.json">the model index</a> for file links.</p>
     </noscript>
   </div>
 </main>
@@ -94,13 +95,14 @@
   <div class="wrap">
     <div>
       <nav aria-label="More">
+        <a href="stress-demo.html">Structural Simulations</a>
         <a href="sources.html">Sources and Licences</a>
         <a href="materials.html">Shell Materials</a>
         <a href="priorities.html">Shortlist</a>
         <a href="archive.html">Scan Archive</a>
         <a href="llms.txt">Data Guide</a>
       </nav>
-      <p>Models belong to their creators. The site code is MIT licensed. <a href="MODEL-NOTICES.txt">Model Notices</a> / <a href="WEBSITE-LICENSE.txt">Website Licence</a></p>
+      <p>Models belong to their creators. The site code is MIT licensed. <a href="MODEL-NOTICES.txt">Model Notices</a>, <a href="WEBSITE-LICENSE.txt">Website Licence</a></p>
     </div>
   </div>
 </footer>

@@ -5,9 +5,9 @@
 //   sim/<catalogue id>/manifest.json + little-endian binary arrays next to it.
 // The arithmetic lives in stress-math.js; this file is loading, drawing and wording.
 
-import { THREE, tokenColor, threeQuarter } from './stage.js?v=mv42';
+import { THREE, tokenColor, threeQuarter } from './stage.js?v=mv43';
 import { url, fetchJSON, fetchOptional, fmt, h } from './data.js';
-import { labelText, readMaterialLibrary, simPartName, materialGroupWord, clean } from './plain.js?v=mv42';
+import { labelText, readMaterialLibrary, simPartName, materialGroupWord, clean } from './plain.js?v=mv43';
 import { niceCeil, peaksByPart, peakMagnitude, evaluate, atForce, totalMass, exaggeration, ramp } from './stress-math.js';
 
 const G = 9.81; // N per kg, for "about 14 kg of push"
@@ -205,7 +205,7 @@ function flat(object) {
   const main = object.what || object.note || object.text || object.title;
   const rest = Object.entries(object).filter(([key]) => !['what', 'note', 'text', 'title'].includes(key))
     .map(([key, item]) => `${key.replaceAll('_', ' ')}: ${typeof item === 'object' && item !== null ? flat(item) : item}`);
-  return clean([main, ...rest].filter(Boolean).join(' / '));
+  return clean([main, ...rest].filter(Boolean).join(', '));
 }
 
 // ---------- the panel ----------
@@ -407,7 +407,8 @@ export class StressPanel {
     }
 
     // 1. load
-    this.caseChips = this.cases.map((entry) => h('button.chip.is-choice', { type: 'button', role: 'radio', 'aria-checked': 'false', dataset: { id: entry.id }, onclick: () => this.chooseCase(entry.id) }, labelText(clean(entry.title || entry.id))));
+    const demoLabels = manifest.demo ? { press_top: 'Top Press', push_side: 'Side Push', twist: 'Twist' } : {};
+    this.caseChips = this.cases.map((entry) => h('button.chip.is-choice', { type: 'button', role: 'radio', 'aria-checked': 'false', dataset: { id: entry.id }, onclick: () => this.chooseCase(entry.id) }, demoLabels[entry.id] || labelText(clean(entry.title || entry.id))));
     this.caseText = h('p.panel-lede');
     this.busy = h('p.small.muted', { 'aria-live': 'polite', hidden: true });
     this.host.append(h('section.block', h('h2', { id: 'stress-load' }, 'Load Case'), h('div.chips', { role: 'radiogroup', 'aria-labelledby': 'stress-load' }, this.caseChips), this.caseText, this.busy));
@@ -456,7 +457,7 @@ export class StressPanel {
     }
     this.host.append(h('section.block',
       h('h2', 'Materials'),
-      h('p.panel-lede', 'Each part starts with the material the test was run with. Change one and the page says honestly whether it can still answer.'),
+      h('p.panel-lede', 'Change a material to see how it affects the estimated failure load. Some changes require a new simulation.'),
       this.materialNote, this.materialRows, this.massLine, this.resetButton,
     ));
 
@@ -551,7 +552,7 @@ export class StressPanel {
         bits.push(Number.isFinite(material.E) ? `Stiffness ${fmt.int(material.E)} MPa` : 'Stiffness Not Known');
       } else bits.push('No Numbers on File for This Material');
       if (entryPart?.breakLoad) bits.push(`Reaches Its Strength at ${entryPart.approximate ? 'Roughly ' : ''}${newtons(entryPart.breakLoad)}`);
-      row._out.textContent = bits.join(' / ') + (usingOriginal && this.chosen[part.id] !== part.material ? ' (Original Material)' : '');
+      row._out.textContent = bits.join(', ') + (usingOriginal && this.chosen[part.id] !== part.material ? ' (Original Material)' : '');
       const first = index === shown.first;
       row.classList.toggle('is-first', first);
       const mass = Number.isFinite(part.mass_g) ? `${fmt.short(part.mass_g)} g as Tested` : '';
@@ -678,7 +679,7 @@ export class StressPanel {
       this.verdict.replaceChildren('Broken at This Force');
       this.verdictSub.textContent = `${firstPart} gives way at about ${newtons(breakLoad)}, and you are past that.${where}`;
     } else {
-      this.verdict.replaceChildren('Estimated Failure Load / ', h('span.num', fmt.about(breakLoad)), ' N');
+      this.verdict.replaceChildren('Estimated Failure Load, ', h('span.num', fmt.about(breakLoad)), ' N');
       this.verdictSub.textContent = `${firstPart} goes first.${where} That is about ${kilos(breakLoad)} of push, ${times(breakLoad / reference)} times the tested force.`;
     }
 
@@ -726,7 +727,7 @@ export class StressPanel {
       blocks.push(h('h3.label', 'Material Numbers Used'), h('dl.facts', materials.map((material) => h('div',
         h('dt', material.fullName || material.name),
         h('dd',
-          [Number.isFinite(material.E) ? `Stiffness ${fmt.int(material.E)} MPa` : null, Number.isFinite(material.strength) ? `strength ${fmt.sig3(material.strength)} MPa` : null, Number.isFinite(material.density) ? `${fmt.two(material.density)} g/cm³` : null, material.confidence ? `confidence: ${material.confidence}` : null].filter(Boolean).join(' / '),
+          [Number.isFinite(material.E) ? `Stiffness ${fmt.int(material.E)} MPa` : null, Number.isFinite(material.strength) ? `strength ${fmt.sig3(material.strength)} MPa` : null, Number.isFinite(material.density) ? `${fmt.two(material.density)} g/cm³` : null, material.confidence ? `confidence: ${material.confidence}` : null].filter(Boolean).join(', '),
           material.source ? h('span.row-sub', material.source) : null,
         ),
       ))));
