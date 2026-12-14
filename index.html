@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mouse Vault · 3D models of computer mice, inside and out</title>
+<meta name="description" content="A library of computer mice as 3D models. Turn one around, cut through it, see its parts and materials, and download the files.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Mouse Vault">
+<meta property="og:description" content="Computer mice as 3D models. Turn one around, cut through it, see what is inside, and download the files.">
+<meta property="og:type" content="website">
+<!-- The previous site opened a mouse with index.html#<id>. Send those links to the mouse page. -->
+<script>(function(){try{var id=decodeURIComponent(location.hash.slice(1));if(id&&id!=='main'&&id!=='results')location.replace('mouse.html?id='+encodeURIComponent(id))}catch(e){}})()</script>
+<script>try{var t=localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="alternate" type="application/json" href="catalog.json" title="Mouse model catalogue">
+<link rel="help" type="text/plain" href="llms.txt" title="Guide for AI tools">
+<link rel="preload" href="catalog.json" as="fetch" crossorigin>
+<script type="module" src="assets/js/library.js"></script>
+</head>
+<body class="page-home">
+<a class="skip" href="#results">Skip to the mice</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Mouse Vault</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-home" href="index.html" aria-current="page">Library</a>
+      <a href="collections/printables-755158.html">CAD forms</a>
+      <a href="sources.html">Sources</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Computer mice, inside and out</h1>
+      <p class="lede" id="lede">Computer mice as 3D models. Turn one around, cut through it, see what is inside, and download the files.</p>
+    </header>
+
+    <form class="lib-tools" role="search" id="tools" onsubmit="return false">
+      <label class="search">
+        <span class="sr-only">Search the library</span>
+        <input type="search" id="q" placeholder="Search by brand or name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      </label>
+      <div class="lib-selects">
+        <label class="field"><span class="label">Brand</span>
+          <select class="select" id="brand"><option value="">All brands</option></select>
+        </label>
+        <label class="field"><span class="label">Sort</span>
+          <select class="select" id="sort"><option value="name">Name, A to Z</option></select>
+        </label>
+      </div>
+      <div class="lib-chips">
+        <span class="label" id="chips-label">What is in the file</span>
+        <div class="chips" id="chips" role="group" aria-labelledby="chips-label"></div>
+      </div>
+    </form>
+
+    <div class="lib-meta">
+      <div><p class="lib-count" id="count" role="status">Loading the library…</p>
+        <a class="small" id="archive-search" href="archive.html">Search the scan archive</a>
+      </div>
+      <div class="lib-meta-end">
+        <button class="btn btn-quiet" type="button" id="clear" hidden>Clear filters</button>
+        <div class="segmented lib-view" id="view" role="group" aria-label="Layout">
+          <button type="button" data-view="grid" aria-pressed="true">Grid</button>
+          <button type="button" data-view="list" aria-pressed="false">List</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="results" tabindex="-1"></div>
+
+    <noscript>
+      <p class="note is-attention">The library needs JavaScript to search and sort. See <a href="catalog.json">the model index</a> for file links.</p>
+    </noscript>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <nav aria-label="More">
+        <a href="sources.html">Sources and licences</a>
+        <a href="materials.html">Shell materials</a>
+        <a href="priorities.html">Shortlist</a>
+        <a href="archive.html">Scan archive</a>
+        <a href="llms.txt">For AI tools</a>
+      </nav>
+      <p>The 3D models belong to their makers and are shown here for study. The website code is MIT licensed. <a href="MODEL-NOTICES.txt">Model notices</a> · <a href="WEBSITE-LICENSE.txt">Website licence</a></p>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Colour theme">
+      <span class="label">Theme</span>
+      <button type="button" data-theme="auto">Auto</button>
+      <button type="button" data-theme="light">Light</button>
+      <button type="button" data-theme="dark">Dark</button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keychron G2 trial · Mouse Vault</title>
+<meta name="description" content="A first attempt to prepare the Keychron G2 for a stress test. It was stopped before solving: no stress or strength result exists.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="help" type="text/plain" href="llms.txt" title="Guide for AI tools">
+<script type="module" src="assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Mouse Vault</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-home" href="index.html">Library</a>
+      <a href="collections/printables-755158.html">CAD forms</a>
+      <a href="sources.html">Sources</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="label">Structural trial</span>
+      <h1>Keychron G2 mesh trial</h1>
+      <p class="lede">The most detailed CAD-backed assembly in this library is the starting point: 35 analytic solids and 2,300,080 viewing triangles. This first trial checks whether its upper shell can become a valid structural mesh before any load result is trusted.</p>
+    </header>
+
+    <section class="section two-col">
+      <h2>Outcome</h2>
+      <div class="stack-lg">
+        <div class="note is-bad" role="status">
+          <p><strong>Rejected before solving.</strong></p>
+          <p>Intersecting boundary facets prevent a valid volume mesh. No stress, deflection, reaction or breaking-strength result exists.</p>
+        </div>
+        <figure class="fig">
+          <img src="trial/g2-abs-cycles-web.jpg" width="1280" height="960" loading="lazy" alt="The full Keychron G2 assembly in a plain grey finish, seen from a three-quarter angle">
+          <figcaption>Blender Cycles inspection render. Unchanged 2,300,080-triangle geometry; 4,096 maximum samples, adaptive sampling and denoising. A neutral study finish, not a reproduction of every production material and not a deformation plot.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>What passed</h2>
+      <dl class="facts">
+        <div><dt>Original analytic shell</dt><dd>Valid BRep</dd></div>
+        <div><dt>Surface nodes</dt><dd class="num">84,553</dd></div>
+        <div><dt>Surface triangles</dt><dd class="num">169,214</dd></div>
+        <div><dt>Boundary or non-manifold edges</dt><dd class="num">0</dd></div>
+        <div><dt>Watertight</dt><dd>Yes</dd></div>
+        <div><dt>Volume difference from CAD</dt><dd class="num">−0.1625%</dd></div>
+        <div><dt>Silent hole filling</dt><dd>None</dd></div>
+      </dl>
+    </section>
+
+    <section class="section two-col">
+      <h2>What failed</h2>
+      <div class="stack-lg">
+        <div class="prose">
+          <p>TetGen rejected intersecting surface facets and reported 33 skipped input triangles. Independent Gmsh and Netgen routes also failed to produce an acceptable volume mesh.</p>
+          <p>The rejected triangles were not removed to force a result. A watertight surface can still intersect itself; that is enough to invalidate a structural volume mesh.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Accepted volume elements</dt><dd class="num">0</dd></div>
+          <div><dt>CalculiX solve</dt><dd>Not run</dd></div>
+          <div><dt>Structural conclusions</dt><dd>None</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>Materials, with provenance</h2>
+      <div class="prose">
+        <p><a href="https://github.com/Keychron/Keychron-Keyboards-Hardware-Design/tree/main/Mice/G2" rel="noopener">Keychron’s official G2 design documentation</a> identifies an ABS body and a 600 mAh battery. The production ABS grade is not specified.</p>
+        <p>The planned elastic screening uses E = 2,300 MPa and ν = 0.35 as explicit reference assumptions. No plasticity, damage or failure law was assigned. The PCB substrate defaults to FR4; the inferred screws default to steel. Battery stiffness is excluded.</p>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>Three retained screw proxies</h2>
+      <div class="prose">
+        <p>Three missing screws were placed only where measured PCB holes and shell bosses share an axis. Each has a local PCB bearing region and a local boss-engagement region.</p>
+        <p>These are inferred smooth proxies, not recovered production screws. Their joint recipe is inactive in the solver until meshing and contacts are valid. Support beneath the PCB is local rib and post support, not a continuous bearing annulus. Torque, preload, friction, thread pull-out and boss stripping remain unresolved.</p>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>Planned loads, not results</h2>
+      <div class="prose">
+        <ul>
+          <li>1 N distributed downward over the peak-hump patch.</li>
+          <li>Opposing 1 N inward loads at the grip regions.</li>
+          <li>A lower-rim fixture for this shell-only screening, not a substitute for a fully connected mouse assembly.</li>
+        </ul>
+        <p>These are bending and grip-compression cases. Predicting a breaking load additionally requires production material properties, realistic joints and contacts, and mesh-convergence checks. A tensile coupon strength alone is not a mouse’s hump or grip strength.</p>
+        <p>Next mechanical step: resolve and verify the CAD-to-mesh boundary intersections, then repeat meshing, load and reaction checks, and convergence before reporting displacement or stress.</p>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>Files and links</h2>
+      <div class="stack-lg">
+        <ul class="rows">
+          <li><span><a href="trial/summary.json" download>Trial record</a><span class="row-sub">Every number on this page, as JSON.</span></span><span class="row-end">JSON</span></li>
+          <li><span><a href="mouse.html?id=official-keychron-g2-step-assembly">Open the Keychron G2 model</a><span class="row-sub">The full assembly, with the three inferred screws.</span></span></li>
+          <li><span><a href="materials.html">Shell materials</a><span class="row-sub">Material research for every mouse.</span></span></li>
+        </ul>
+        <p class="small muted">Original CAD and full-resolution viewing geometry remain unchanged. The full-size render, Blender scene, joint definitions, failed meshing evidence and sorted model package are retained in the local workspace.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <nav aria-label="More">
+        <a href="sources.html">Sources and licences</a>
+        <a href="materials.html">Shell materials</a>
+        <a href="priorities.html">Shortlist</a>
+        <a href="archive.html">Scan archive</a>
+        <a href="llms.txt">For AI tools</a>
+      </nav>
+      <p>The 3D models belong to their makers and are shown here for study. The website code is MIT licensed. <a href="MODEL-NOTICES.txt">Model notices</a> · <a href="WEBSITE-LICENSE.txt">Website licence</a></p>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Colour theme">
+      <span class="label">Theme</span>
+      <button type="button" data-theme="auto">Auto</button>
+      <button type="button" data-theme="light">Light</button>
+      <button type="button" data-theme="dark">Dark</button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

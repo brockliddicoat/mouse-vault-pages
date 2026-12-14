@@ -1,0 +1,122 @@
+[
+  {
+    "id": "official-keychron-bm22-step-assembly",
+    "sha256": "cfc72da6eb08443796819c69ba1418b14edd46dc639a6ad4322163c421090ca7",
+    "bytes": 15913264,
+    "source": "http://www.keychron.co:34568/keychron-github-assets/Keychron-Keyboards-Hardware-Design/Mice/BM22/BM22-20260730.stp",
+    "sourcePage": "https://raw.githubusercontent.com/Keychron/Keychron-Keyboards-Hardware-Design/2136ddd4153dd35a431f10e7bbd8c6170627cedb/Mice/BM22/README.md",
+    "fileName": "BM22-20260730.stp",
+    "archiveSha256": "c4a20fc880ea10ae28d64a9b833253371979b75d419c00bea8df7118fa5d5247",
+    "archiveBytes": 4099384
+  },
+  {
+    "id": "official-keychron-bm24-step-assembly",
+    "sha256": "e431bf2d6f42ba2f8da2b5af91f6d7302e6e4da5ccb00e93f97d273e06483d79",
+    "bytes": 20441685,
+    "source": "http://www.keychron.co:34568/keychron-github-assets/Keychron-Keyboards-Hardware-Design/Mice/BM24/BM24-20241212.stp",
+    "sourcePage": "https://raw.githubusercontent.com/Keychron/Keychron-Keyboards-Hardware-Design/2136ddd4153dd35a431f10e7bbd8c6170627cedb/Mice/BM24/README.md",
+    "fileName": "BM24-20241212.stp",
+    "archiveSha256": "8a317d734159d4471e64fa9792111c4a5d6a4f8329db884c2e532664b2390e92",
+    "archiveBytes": 4956115
+  },
+  {
+    "id": "official-keychron-bm25-step-assembly",
+    "sha256": "7c8dafd2aafa9bfa56cd82919fcb1dc72a8d1822a1eac7cea1c947d314da6a0f",
+    "bytes": 12859873,
+    "source": "http://www.keychron.co:34568/keychron-github-assets/Keychron-Keyboards-Hardware-Design/Mice/BM25/BM25.stp",
+    "sourcePage": "https://raw.githubusercontent.com/Keychron/Keychron-Keyboards-Hardware-Design/2136ddd4153dd35a431f10e7bbd8c6170627cedb/Mice/BM25/README.md",
+    "fileName": "BM25.stp",
+    "archiveSha256": "c3871cff054ea512e3cbe5b9ebeaa139fada3f1e2d58da8991a1b1b6dc51450c",
+    "archiveBytes": 2984948
+  },
+  {
+    "id": "official-keychron-bm27-step-assembly",
+    "sha256": "62d48b73ad6b5adca896f9471c198e098857207a35d5390f264ad761bba70fa1",
+    "bytes": 13345661,
+    "source": "http://www.keychron.co:34568/keychron-github-assets/Keychron-Keyboards-Hardware-Design/Mice/BM27/BM27-20251022.stp",
+    "sourcePage": "https://raw.githubusercontent.com/Keychron/Keychron-Keyboards-Hardware-Design/2136ddd4153dd35a431f10e7bbd8c6170627cedb/Mice/BM27/README.md",
+    "fileName": "BM27-20251022.stp",
+    "archiveSha256": "2be6c463ffae1be1178d66db3281ae200dc59509fff0d0db5612a02c539f81df",
+    "archiveBytes": 3102364
+  },
+  {
+    "id": "official-keychron-g1-step-assembly",
+    "sha256": "b29e9a9e5104342c3c169fec923a0de5cc75828ddbf3f019df4a33a405a2551f",
+    "bytes": 31416053,
+    "source": "http://www.keychron.co:34568/keychron-github-assets/Keychron-Keyboards-Hardware-Design/Mice/G1/G1-20240226.stp",
+    "sourcePage": "https://raw.githubusercontent.com/Keychron/Keychron-Keyboards-Hardware-Design/2136ddd4153dd35a431f10e7bbd8c6170627cedb/Mice/G1/README.md",
+    "fileName": "G1-20240226.stp",
+    "archiveSha256": "566dc3b2eb4eba5d5b97ce0a9aff23940a6c7cd58b7d0f4e49ea595fc5a4584c",
+    "archiveBytes": 6273034
+  },
+  {
+    "id": "official-keychron-g2-step-assembly",
+    "sha256": "127866be6a8a0aa2743d187945acace5a46cf6c6db348278b4e903398548a491",
+    "bytes": 25538936,
+    "source": "http://www.keychron.co:34568/keychron-github-assets/Keychron-Keyboards-Hardware-Design/Mice/G2/G2-20240604.stp",
+    "sourcePage": "https://raw.githubusercontent.com/Keychron/Keychron-Keyboards-Hardware-Design/2136ddd4153dd35a431f10e7bbd8c6170627cedb/Mice/G2/README.md",
+    "fileName": "G2-20240604.stp",
+    "archiveSha256": "346f6d8775f941d99d207f3fe458d23ab7a6976f533b4e141b148c97edae4bca",
+    "archiveBytes": 5624597
+  },
+  {
+    "id": "official-keychron-g3-carbon-fiber-step-assembly",
+    "sha256": "116c87dc0f52f2031713ac2c5612c24ddd392b1490f5ee40e5767b9a868600ab",
+    "bytes": 34143816,
+    "source": "http://www.keychron.co:34568/keychron-github-assets/Keychron-Keyboards-Hardware-Design/Mice/G3/G3_Carbon_Fiber-20260320.stp",
+    "sourcePage": "https://raw.githubusercontent.com/Keychron/Keychron-Keyboards-Hardware-Design/2136ddd4153dd35a431f10e7bbd8c6170627cedb/Mice/G3/README.md",
+    "fileName": "G3_Carbon_Fiber-20260320.stp",
+    "archiveSha256": "adc99034d8c999936ecfd6a41d642c9c4a0cc01fac2d84371c7663ba1687e029",
+    "archiveBytes": 7969220
+  },
+  {
+    "id": "official-keychron-g3-step-assembly",
+    "sha256": "ec80eb929c7d7478547267a90257080d3da8e8ae083e4cf7fb0432daf3cfc2b0",
+    "bytes": 23448283,
+    "source": "http://www.keychron.co:34568/keychron-github-assets/Keychron-Keyboards-Hardware-Design/Mice/G3/G3-20260320.stp",
+    "sourcePage": "https://raw.githubusercontent.com/Keychron/Keychron-Keyboards-Hardware-Design/2136ddd4153dd35a431f10e7bbd8c6170627cedb/Mice/G3/README.md",
+    "fileName": "G3-20260320.stp",
+    "archiveSha256": "a16ff4b25fbd0dc296eb4b1b6eca47c669f61b406e795a44769a10e312f182ed",
+    "archiveBytes": 5461971
+  },
+  {
+    "id": "official-keychron-g5-step-assembly",
+    "sha256": "962d7ddbd1ae41907f4a5664b6582f065117c710640c400e82b82909ffd01cd9",
+    "bytes": 66166057,
+    "source": "http://www.keychron.co:34568/keychron-github-assets/Keychron-Keyboards-Hardware-Design/Mice/G5/G5-20260729.stp",
+    "sourcePage": "https://raw.githubusercontent.com/Keychron/Keychron-Keyboards-Hardware-Design/2136ddd4153dd35a431f10e7bbd8c6170627cedb/Mice/G5/README.md",
+    "fileName": "G5-20260729.stp",
+    "archiveSha256": "e120a5f1adb12e04baae966376698a701bf2006d0969177f9f1d3e0189ecfe3a",
+    "archiveBytes": 16067678
+  },
+  {
+    "id": "official-keychron-g9-he-step-assembly",
+    "sha256": "4e001cd4f1135d60afa3a8ef63d979fc7ed6a54ae94d052e32c3f929a450e34f",
+    "bytes": 14120406,
+    "source": "http://www.keychron.co:34568/keychron-github-assets/Keychron-Keyboards-Hardware-Design/Mice/G9%20HE/Keychron_G9_HE_Mouse-20260918.stp",
+    "sourcePage": "https://raw.githubusercontent.com/Keychron/Keychron-Keyboards-Hardware-Design/2136ddd4153dd35a431f10e7bbd8c6170627cedb/Mice/G9%20HE/README.md",
+    "fileName": "Keychron_G9_HE_Mouse-20260918.stp",
+    "archiveSha256": "4a4cafc99d83cecb50a96ab8752e46a461f9bce6b8d684286405b82dc88fb08a",
+    "archiveBytes": 3254076
+  },
+  {
+    "id": "official-keychron-m4-step-assembly",
+    "sha256": "39fda34f6f139f757ead54d356b6320bfa41fa31f3a8bd823ee5e9432b4bdd75",
+    "bytes": 21107000,
+    "source": "http://www.keychron.co:34568/keychron-github-assets/Keychron-Keyboards-Hardware-Design/Mice/M4/M4-20230707.stp",
+    "sourcePage": "https://raw.githubusercontent.com/Keychron/Keychron-Keyboards-Hardware-Design/2136ddd4153dd35a431f10e7bbd8c6170627cedb/Mice/M4/README.md",
+    "fileName": "M4-20230707.stp",
+    "archiveSha256": "9f679e0c3a8304263f32917515377cc43199d7d45ca31ebaa604db15b6427f2c",
+    "archiveBytes": 4845561
+  },
+  {
+    "id": "official-keychron-nape-pro-step-assembly",
+    "sha256": "290486cc816ab3d0827a7091b8594917d01390d6869dbe28a3092a196101e1d4",
+    "bytes": 16225587,
+    "source": "http://www.keychron.co:34568/keychron-github-assets/Keychron-Keyboards-Hardware-Design/Mice/Nape%20Pro/Nape-Pro-20260203.stp",
+    "sourcePage": "https://raw.githubusercontent.com/Keychron/Keychron-Keyboards-Hardware-Design/2136ddd4153dd35a431f10e7bbd8c6170627cedb/Mice/Nape%20Pro/README.md",
+    "fileName": "Nape-Pro-20260203.stp",
+    "archiveSha256": "1006103e1cb0b1376384ea7a49160e1ccf19686ab8fc0ff73c1f2633b242daa0",
+    "archiveBytes": 3411400
+  }
+]

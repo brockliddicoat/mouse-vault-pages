@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brockliddicoat.github.io/mouse-vault-pages/sitemap.xml

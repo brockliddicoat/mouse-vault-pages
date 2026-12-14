@@ -1,0 +1,576 @@
+{
+ "schema": 1,
+ "note": "Listed product weight in grams, matched by exact EloShapes handle = catalogue id. Not measured by the vault. Entries without a match have no weight.",
+ "source": {
+  "name": "EloShapes listing",
+  "url": "https://www.eloshapes.com/",
+  "field": "mouse__weight",
+  "builtOn": "2026-12-07"
+ },
+ "models": {
+  "asus-rog-gladius-iv-ace": {
+   "weightG": 56
+  },
+  "asus-rog-harpe-ace": {
+   "weightG": 54
+  },
+  "asus-rog-harpe-ace-extreme": {
+   "weightG": 47
+  },
+  "asus-rog-harpe-ace-mini": {
+   "weightG": 49
+  },
+  "asus-rog-spatha": {
+   "weightG": 168
+  },
+  "asus-rog-spatha-x": {
+   "weightG": 168
+  },
+  "asus-rog-spatha-x-65k": {
+   "weightG": 125
+  },
+  "corsair-sabre-v3-pro-purevector": {
+   "weightG": 37
+  },
+  "corsair-sabre-v3-pro-purevector-cf": {
+   "weightG": 48
+  },
+  "corsair-sabre-v3-pro-purevector-cf-ergo": {
+   "weightG": 54
+  },
+  "corsair-sabre-v3-pro-purevector-ergo": {
+   "weightG": 41
+  },
+  "corsair-sabre-v3-pro-purevector-mg": {
+   "weightG": 49
+  },
+  "corsair-sabre-v3-pro-purevector-mg-ergo": {
+   "weightG": 55
+  },
+  "pwnage-stormbreaker-max": {
+   "weightG": 43
+  },
+  "pwnage-vanta": {
+   "weightG": 49
+  },
+  "pulsar-pro-series-susanto-x-2-0-large": {
+   "weightG": 53
+  },
+  "pulsar-x2f-crazylight": {
+   "weightG": 29
+  },
+  "wlmouse-beast-g-max": {
+   "weightG": 41
+  },
+  "wlmouse-beast-g-medium": {
+   "weightG": 38
+  },
+  "wlmouse-beast-g-mini": {
+   "weightG": 35
+  },
+  "wlmouse-beast-x-v2-max": {
+   "weightG": 48
+  },
+  "wlmouse-beast-x-v2-med": {
+   "weightG": 45
+  },
+  "wlmouse-beast-x-v2-mini": {
+   "weightG": 41
+  },
+  "wlmouse-huan-m": {
+   "weightG": 50
+  },
+  "aim1-vela": {
+   "weightG": 45
+  },
+  "akko-framer-max": {
+   "weightG": 59
+  },
+  "akko-framer-ultra": {
+   "weightG": 59
+  },
+  "arbiter-studio-akitsu-medium": {
+   "weightG": 40
+  },
+  "attack-shark-f1-air": {
+   "weightG": 39
+  },
+  "attack-shark-g3": {
+   "weightG": 59
+  },
+  "attack-shark-g3-pro": {
+   "weightG": 59
+  },
+  "attack-shark-mega-b2": {
+   "weightG": 63
+  },
+  "attack-shark-r1": {
+   "weightG": 59
+  },
+  "attack-shark-r11-ultra": {
+   "weightG": 49
+  },
+  "attack-shark-r5-turbo": {
+   "weightG": 43
+  },
+  "attack-shark-r5-ultra": {
+   "weightG": 39
+  },
+  "attack-shark-rs3-ultra": {
+   "weightG": 63
+  },
+  "attack-shark-rs6-ultra": {
+   "weightG": 63
+  },
+  "attack-shark-v2-air": {
+   "weightG": 52
+  },
+  "attack-shark-v3": {
+   "weightG": 65
+  },
+  "attack-shark-v5": {
+   "weightG": 53
+  },
+  "attack-shark-v6": {
+   "weightG": 65
+  },
+  "attack-shark-v8": {
+   "weightG": 59
+  },
+  "attack-shark-x1": {
+   "weightG": 53
+  },
+  "attack-shark-x11": {
+   "weightG": 63
+  },
+  "attack-shark-x11-pro-v2": {
+   "weightG": 66
+  },
+  "attack-shark-x11-se": {
+   "weightG": 59
+  },
+  "attack-shark-x11-ultra": {
+   "weightG": 59
+  },
+  "attack-shark-x3": {
+   "weightG": 49
+  },
+  "attack-shark-x3-max": {
+   "weightG": 49
+  },
+  "attack-shark-x3-pro": {
+   "weightG": 59
+  },
+  "attack-shark-x6": {
+   "weightG": 49
+  },
+  "attack-shark-x8-plus": {
+   "weightG": 55
+  },
+  "attack-shark-x8-pro": {
+   "weightG": 55
+  },
+  "attack-shark-x8-se": {
+   "weightG": 55
+  },
+  "attack-shark-x8-ultimate": {
+   "weightG": 55
+  },
+  "attack-shark-x8-ultra": {
+   "weightG": 55
+  },
+  "aula-kunlun-l5": {
+   "weightG": 59
+  },
+  "aula-kunlun-x5": {
+   "weightG": 65
+  },
+  "be-quiet-dark-perk-sym": {
+   "weightG": 55
+  },
+  "darmoshark-m3-xs": {
+   "weightG": 45
+  },
+  "darmoshark-m3-xs-pro": {
+   "weightG": 45
+  },
+  "darmoshark-m3s": {
+   "weightG": 54
+  },
+  "darmoshark-m3s-max": {
+   "weightG": 52
+  },
+  "darmoshark-m3s-pro": {
+   "weightG": 54
+  },
+  "darmoshark-m5": {
+   "weightG": 38
+  },
+  "darmoshark-m5-air": {
+   "weightG": 31
+  },
+  "darmoshark-m5-air-v2": {
+   "weightG": 30
+  },
+  "darmoshark-m5-pro": {
+   "weightG": 38
+  },
+  "darmoshark-m5-v2": {
+   "weightG": 36
+  },
+  "fantech-aria-e": {
+   "weightG": 59
+  },
+  "fantech-aria-ii": {
+   "weightG": 53
+  },
+  "fantech-aria-ii-pro": {
+   "weightG": 53
+  },
+  "fantech-helios-ii-pro": {
+   "weightG": 55
+  },
+  "fantech-helios-ii-pro-s": {
+   "weightG": 55
+  },
+  "fantech-tanto": {
+   "weightG": 58
+  },
+  "fantech-tanto-e": {
+   "weightG": 57
+  },
+  "fantech-tanto-pro": {
+   "weightG": 58
+  },
+  "fantech-tanto-s": {
+   "weightG": 58
+  },
+  "fantech-yari-e": {
+   "weightG": 58
+  },
+  "fantech-yari-pro": {
+   "weightG": 58
+  },
+  "finemax-noah": {
+   "weightG": 48
+  },
+  "flick-edge": {
+   "weightG": 52
+  },
+  "flick-fire": {
+   "weightG": 58
+  },
+  "g-wolves-fenrir-asym-8k": {
+   "weightG": 20.3
+  },
+  "g-wolves-fenrir-max-8k": {
+   "weightG": 22.4
+  },
+  "g-wolves-fenrir-pro-8k": {
+   "weightG": 18.6
+  },
+  "g-wolves-hsk-plus": {
+   "weightG": 38
+  },
+  "g-wolves-hsk-plus-4k": {
+   "weightG": 38
+  },
+  "g-wolves-hsk-plus-lite": {
+   "weightG": 38
+  },
+  "g-wolves-hsk-pro-4k": {
+   "weightG": 29
+  },
+  "g-wolves-hsk-pro-ace": {
+   "weightG": 25
+  },
+  "g-wolves-hsk-pro-v2-8k": {
+   "weightG": 26.8
+  },
+  "g-wolves-ht-s2-8k": {
+   "weightG": 33
+  },
+  "g-wolves-ht-s2-pro-8k": {
+   "weightG": 28.4
+  },
+  "g-wolves-htm-plus-8k": {
+   "weightG": 33.4
+  },
+  "g-wolves-htr-pro-8k": {
+   "weightG": 24
+  },
+  "g-wolves-hts-plus": {
+   "weightG": 48
+  },
+  "g-wolves-hts-plus-4k": {
+   "weightG": 49
+  },
+  "g-wolves-hts-plus-8k": {
+   "weightG": 46
+  },
+  "g-wolves-hts-plus-pro": {
+   "weightG": 27.7
+  },
+  "g-wolves-hts-ultra-8k": {
+   "weightG": 29.5
+  },
+  "g-wolves-htx-mini-8k": {
+   "weightG": 27
+  },
+  "g-wolves-htx-mini-asym": {
+   "weightG": 25.8
+  },
+  "g-wolves-htx-ultra-8k": {
+   "weightG": 32.1
+  },
+  "g-wolves-lycan-8k": {
+   "weightG": 28.8
+  },
+  "g-wolves-vuk": {
+   "weightG": 34.5
+  },
+  "g-wolves-warg": {
+   "weightG": 28.9
+  },
+  "ipi-float": {
+   "weightG": 42
+  },
+  "ipi-qi-pro": {
+   "weightG": 50
+  },
+  "jamesdonkey-rsr5": {
+   "weightG": 55
+  },
+  "jamesdonkey-rsr5s": {
+   "weightG": 55
+  },
+  "jamesdonkey-rsr7": {
+   "weightG": 46
+  },
+  "jamesdonkey-rsr7-ultra": {
+   "weightG": 43
+  },
+  "jamesdonkey-rsr7s": {
+   "weightG": 45
+  },
+  "keychron-bm25": {
+   "weightG": 79
+  },
+  "keychron-bm22": {
+   "weightG": 76
+  },
+  "keychron-bm24": {
+   "weightG": 81
+  },
+  "keychron-bm27": {
+   "weightG": 99
+  },
+  "keychron-g10-he": {
+   "weightG": 48
+  },
+  "keychron-g3": {
+   "weightG": 44
+  },
+  "keychron-g3-cf": {
+   "weightG": 44
+  },
+  "keychron-g3-he": {
+   "weightG": 47
+  },
+  "keychron-g4": {
+   "weightG": 55
+  },
+  "keychron-g5": {
+   "weightG": 43
+  },
+  "keychron-g6-he": {
+   "weightG": 46
+  },
+  "keychron-g9-he": {
+   "weightG": 42
+  },
+  "keychron-lemokey-g1": {
+   "weightG": 55
+  },
+  "keychron-lemokey-g2": {
+   "weightG": 52
+  },
+  "keychron-m1-wired": {
+   "weightG": 68
+  },
+  "keychron-m1-wireless": {
+   "weightG": 79
+  },
+  "keychron-m2": {
+   "weightG": 53
+  },
+  "keychron-m2-4k": {
+   "weightG": 53
+  },
+  "keychron-m2-8k": {
+   "weightG": 53
+  },
+  "keychron-m2-mini": {
+   "weightG": 50
+  },
+  "keychron-m3": {
+   "weightG": 79
+  },
+  "keychron-m3-4k": {
+   "weightG": 79
+  },
+  "keychron-m3-8k": {
+   "weightG": 79
+  },
+  "keychron-m3-lite": {
+   "weightG": 79
+  },
+  "keychron-m3-mini": {
+   "weightG": 55
+  },
+  "keychron-m3-mini-4k": {
+   "weightG": 55
+  },
+  "keychron-m3-mini-4k-metal-edition": {
+   "weightG": 64
+  },
+  "keychron-m3-mini-8k": {
+   "weightG": 55
+  },
+  "keychron-m4": {
+   "weightG": 35
+  },
+  "keychron-m4-4k": {
+   "weightG": 35
+  },
+  "keychron-m4-8k": {
+   "weightG": 35
+  },
+  "keychron-m5": {
+   "weightG": 95
+  },
+  "keychron-m5-lite": {
+   "weightG": 95
+  },
+  "keychron-m6": {
+   "weightG": 78
+  },
+  "keychron-m6-4k": {
+   "weightG": 78
+  },
+  "keychron-m6-8k": {
+   "weightG": 86
+  },
+  "keychron-m6-lite": {
+   "weightG": 86
+  },
+  "keychron-m7": {
+   "weightG": 66
+  },
+  "keychron-m7-8k": {
+   "weightG": 66
+  },
+  "kysona-jupiter-x-ultra": {
+   "weightG": 57
+  },
+  "mambasnake-m2": {
+   "weightG": 41
+  },
+  "mambasnake-m3": {
+   "weightG": 39
+  },
+  "mambasnake-m5-ultra": {
+   "weightG": 39
+  },
+  "ninjutso-sora-v3": {
+   "weightG": 40
+  },
+  "noir-e1": {
+   "weightG": 56
+  },
+  "noir-m2-nex": {
+   "weightG": 63
+  },
+  "noir-s1": {
+   "weightG": 56
+  },
+  "novelkeys-nk-m1": {
+   "weightG": 43
+  },
+  "press-play-iris-v2-nearlink": {
+   "weightG": 50
+  },
+  "press-play-nova-ergo-v2": {
+   "weightG": 58
+  },
+  "ragnok-ergostrike7": {
+   "weightG": 180
+  },
+  "solakaka-e9": {
+   "weightG": 97
+  },
+  "solakaka-e9-pro": {
+   "weightG": 97
+  },
+  "sylical-helix": {
+   "weightG": 39
+  },
+  "tecware-ex2": {
+   "weightG": 63
+  },
+  "vortex-series-ignix-f1": {
+   "weightG": 53
+  },
+  "vortex-series-ignix-f1-pro": {
+   "weightG": 53
+  },
+  "vortex-series-ignix-f1-xtreme": {
+   "weightG": 56
+  },
+  "vortex-series-ignix-f3": {
+   "weightG": 39
+  },
+  "vortex-series-ignix-f3-pro": {
+   "weightG": 39
+  },
+  "vortex-series-ignix-f3-xtreme": {
+   "weightG": 45
+  },
+  "vortex-series-ignix-f5": {
+   "weightG": 49
+  },
+  "vortex-series-ignix-f5-pro": {
+   "weightG": 49
+  },
+  "vortex-series-ignix-f5-xtreme": {
+   "weightG": 51
+  },
+  "vortex-series-ignix-f7": {
+   "weightG": 55
+  },
+  "vortex-series-ignix-f7-pro": {
+   "weightG": 55
+  },
+  "vortex-series-ignix-f7-xtreme": {
+   "weightG": 56
+  },
+  "vortex-series-ignix-r1": {
+   "weightG": 63
+  },
+  "vortex-series-ignix-r1-pro": {
+   "weightG": 63
+  },
+  "vortex-series-moxanic-lumi-g1": {
+   "weightG": 60
+  },
+  "vortex-series-moxanic-lumi-g5": {
+   "weightG": 65
+  },
+  "zeromouse-blade": {
+   "weightG": 22
+  },
+  "crdrako-ko-one": {
+   "weightG": 35
+  }
+ }
+}

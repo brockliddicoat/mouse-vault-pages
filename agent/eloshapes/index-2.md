@@ -1,0 +1,314 @@
+Generated: 2026-11-16T20:09:11.647655+00:00
+
+# Complete EloShapes website import — 742 models
+
+All **742 EloShapes model entries** from the original saved website are accounted for, across **329 distinct geometry files**. The 556-entry scan category alone is not the full EloShapes import.
+
+| Original geometry classification | Entries | Current location |
+|---|---:|---|
+| Exterior scan | 556 | AI-only exterior archive |
+| Housings / parts | 104 | Main catalog, partially complete |
+| Modeled internals / PCB | 82 | Main catalog, almost complete |
+| **Total** | **742** | **All linked below** |
+
+This is an AI navigation index; it does not add entries to human browsing. Names can share geometry files. Historical named-variant mappings are preserved and are not independently verified. Follow each report for measurements, numeric views, provenance and actual triangle coordinates.
+
+Coverage is the first website import at source revision `427a84076d33f092cbd327e1db8db4ac79bea4a5`. That importer excluded the minor brands folder. This comparison does not establish the contents of the separate original-download archive or the current upstream EloShapes collection.
+
+[JSON catalog](catalog.json) · [Reconciliation](reconciliation.json) · [Changes](CHANGELOG.md) · [Main agent index](../index.md)
+
+- `pulsar-x2-v3-mini` | Pulsar X2 v3 Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x2-v3-mini.md
+- `pulsar-x2-wired` | Pulsar X2 Wired | Pulsar | exterior scan | ../../agent/scans/pulsar-x2-wired.md
+- `pulsar-x2a` | Pulsar X2A | Pulsar | exterior scan | ../../agent/scans/pulsar-x2a.md
+- `pulsar-x2a-es` | Pulsar X2A eS | Pulsar | exterior scan | ../../agent/scans/pulsar-x2a-es.md
+- `pulsar-x2a-mini` | Pulsar X2A Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x2a-mini.md
+- `pulsar-x2a-v3` | Pulsar X2A v3 | Pulsar | exterior scan | ../../agent/scans/pulsar-x2a-v3.md
+- `pulsar-x2a-v3-es-mini` | Pulsar X2A v3 eS Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x2a-v3-es-mini.md
+- `pulsar-x2a-wired` | Pulsar X2A Wired | Pulsar | exterior scan | ../../agent/scans/pulsar-x2a-wired.md
+- `pulsar-x2f` | Pulsar X2F | Pulsar | exterior scan | ../../agent/scans/pulsar-x2f.md
+- `pulsar-x2f-crazylight` | Pulsar X2F CrazyLight | Pulsar | housings / parts | ../../agent/pulsar-x2f-crazylight.md
+- `pulsar-x2h` | Pulsar X2H | Pulsar | exterior scan | ../../agent/scans/pulsar-x2h.md
+- `pulsar-x2h-crazylight-medium` | Pulsar X2H CrazyLight Medium | Pulsar | exterior scan | ../../agent/scans/pulsar-x2h-crazylight-medium.md
+- `pulsar-x2h-crazylight-mini` | Pulsar X2H CrazyLight Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x2h-crazylight-mini.md
+- `pulsar-x2h-es` | Pulsar X2H eS | Pulsar | exterior scan | ../../agent/scans/pulsar-x2h-es.md
+- `pulsar-x2h-mini` | Pulsar X2H Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x2h-mini.md
+- `pulsar-x2h-v3` | Pulsar X2H v3 | Pulsar | exterior scan | ../../agent/scans/pulsar-x2h-v3.md
+- `pulsar-x2h-v3-es` | Pulsar X2H v3 eS | Pulsar | exterior scan | ../../agent/scans/pulsar-x2h-v3-es.md
+- `pulsar-x2h-v3-es-mini` | Pulsar X2H v3 eS Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x2h-v3-es-mini.md
+- `pulsar-x2h-v3-mini` | Pulsar X2H v3 Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x2h-v3-mini.md
+- `pulsar-x2h-wired` | Pulsar X2H Wired | Pulsar | exterior scan | ../../agent/scans/pulsar-x2h-wired.md
+- `pulsar-x2n-crazylight-medium` | Pulsar X2N CrazyLight Medium | Pulsar | exterior scan | ../../agent/scans/pulsar-x2n-crazylight-medium.md
+- `pulsar-x2n-crazylight-mini` | Pulsar X2N CrazyLight Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x2n-crazylight-mini.md
+- `pulsar-x3` | Pulsar X3 | Pulsar | exterior scan | ../../agent/scans/pulsar-x3.md
+- `pulsar-x3-crazylight-medium` | Pulsar X3 CrazyLight Medium | Pulsar | exterior scan | ../../agent/scans/pulsar-x3-crazylight-medium.md
+- `pulsar-x3-crazylight-mini` | Pulsar X3 CrazyLight Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x3-crazylight-mini.md
+- `pulsar-x3-lhd` | Pulsar X3 LHD | Pulsar | exterior scan | ../../agent/scans/pulsar-x3-lhd.md
+- `pulsar-x3-lhd-crazylight-mini` | Pulsar X3 LHD CrazyLight Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x3-lhd-crazylight-mini.md
+- `pulsar-x3-lhd-mini` | Pulsar X3 LHD Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x3-lhd-mini.md
+- `pulsar-x3-mini` | Pulsar X3 Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x3-mini.md
+- `pulsar-xlite-crazylight-medium` | Pulsar Xlite CrazyLight Medium | Pulsar | exterior scan | ../../agent/scans/pulsar-xlite-crazylight-medium.md
+- `pulsar-xlite-crazylight-mini` | Pulsar Xlite CrazyLight Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-xlite-crazylight-mini.md
+- `pulsar-xlite-v3-medium` | Pulsar Xlite v3 Medium | Pulsar | exterior scan | ../../agent/scans/pulsar-xlite-v3-medium.md
+- `pulsar-xlite-v3-mini` | Pulsar Xlite v3 Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-xlite-v3-mini.md
+- `pulsar-xlite-v4-es-mini` | Pulsar Xlite v4 eS Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-xlite-v4-es-mini.md
+- `pulsar-xlite-v4-medium` | Pulsar Xlite v4 Medium | Pulsar | exterior scan | ../../agent/scans/pulsar-xlite-v4-medium.md
+- `pulsar-xlite-v4-mini` | Pulsar Xlite v4 Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-xlite-v4-mini.md
+- `pulsar-xlite-wired` | Pulsar Xlite Wired | Pulsar | exterior scan | ../../agent/scans/pulsar-xlite-wired.md
+- `pulsar-zywoo-the-chosen-mouse-medium` | Pulsar ZywOo The Chosen Mouse - Medium | Pulsar | exterior scan | ../../agent/scans/pulsar-zywoo-the-chosen-mouse-medium.md
+- `pulsar-zywoo-the-chosen-mouse-mini` | Pulsar ZywOo The Chosen Mouse - Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-zywoo-the-chosen-mouse-mini.md
+- `pulsar-zywoo-the-chosen-mouse-gen-2-medium` | Pulsar ZywOo The Chosen Mouse Gen.2 - Medium | Pulsar | exterior scan | ../../agent/scans/pulsar-zywoo-the-chosen-mouse-gen-2-medium.md
+- `pulsar-zywoo-the-chosen-mouse-gen-2-mini` | Pulsar ZywOo The Chosen Mouse Gen.2 - Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-zywoo-the-chosen-mouse-gen-2-mini.md
+- `pulsar-zywoo-the-chosen-mouse-gen-3-medium` | Pulsar ZywOo The Chosen Mouse Gen.3 - Medium | Pulsar | exterior scan | ../../agent/scans/pulsar-zywoo-the-chosen-mouse-gen-3-medium.md
+- `pulsar-zywoo-the-chosen-mouse-gen-3-mini` | Pulsar ZywOo The Chosen Mouse Gen.3 - Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-zywoo-the-chosen-mouse-gen-3-mini.md
+- `pwnage-stormbreaker` | Pwnage StormBreaker | Pwnage | exterior scan | ../../agent/scans/pwnage-stormbreaker.md
+- `pwnage-stormbreaker-max` | Pwnage StormBreaker Max CF | Pwnage | modeled internals / PCB | ../../agent/pwnage-stormbreaker-max.md
+- `pwnage-stormbreaker-v2` | Pwnage StormBreaker V2 | Pwnage | exterior scan | ../../agent/scans/pwnage-stormbreaker-v2.md
+- `pwnage-stormbreaker-v3` | Pwnage StormBreaker V3 | Pwnage | exterior scan | ../../agent/scans/pwnage-stormbreaker-v3.md
+- `pwnage-symm-3` | Pwnage Symm 3 | Pwnage | exterior scan | ../../agent/scans/pwnage-symm-3.md
+- `pwnage-trinity-cf` | Pwnage Trinity CF | Pwnage | exterior scan | ../../agent/scans/pwnage-trinity-cf.md
+- `pwnage-vanta` | Pwnage VANTA | Pwnage | modeled internals / PCB | ../../agent/pwnage-vanta.md
+- `ragnok-ergostrike7` | Ragnok ErgoStrike7 | Ragnok | housings / parts | ../../agent/ragnok-ergostrike7.md
+- `rapoo-vt0-air-max` | Rapoo VT0 Air Max | Rapoo | exterior scan | ../../agent/scans/rapoo-vt0-air-max.md
+- `rapoo-vt0-gen-2` | Rapoo VT0 Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt0-gen-2.md
+- `rapoo-vt0-max-gen-2` | Rapoo VT0 Max Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt0-max-gen-2.md
+- `rapoo-vt0-max-master` | Rapoo VT0 Max Master | Rapoo | exterior scan | ../../agent/scans/rapoo-vt0-max-master.md
+- `rapoo-vt1air-max` | Rapoo VT1 Air Max | Rapoo | exterior scan | ../../agent/scans/rapoo-vt1air-max.md
+- `rapoo-vt1-gen-2` | Rapoo VT1 Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt1-gen-2.md
+- `rapoo-vt1-max-gen-2` | Rapoo VT1 Max Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt1-max-gen-2.md
+- `rapoo-vt1pro` | Rapoo VT1 Pro | Rapoo | exterior scan | ../../agent/scans/rapoo-vt1pro.md
+- `rapoo-vt1pro-max` | Rapoo VT1 Pro Max | Rapoo | exterior scan | ../../agent/scans/rapoo-vt1pro-max.md
+- `rapoo-vt2-air-max-v2` | Rapoo VT2 Air Max V2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt2-air-max-v2.md
+- `rapoo-vt2-gen-2` | Rapoo VT2 Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt2-gen-2.md
+- `rapoo-vt2-max-gen-3` | Rapoo VT2 Max Gen 3 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt2-max-gen-3.md
+- `rapoo-vt2-max-gen-2` | Rapoo VT2 Max Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt2-max-gen-2.md
+- `rapoo-vt2-max-master-v2` | Rapoo VT2 Max Master V2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt2-max-master-v2.md
+- `rapoo-vt2-max-v2` | Rapoo VT2 Max V2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt2-max-v2.md
+- `rapoo-vt2-v2` | Rapoo VT2 V2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt2-v2.md
+- `rapoo-vt3-gen-2` | Rapoo VT3 Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt3-gen-2.md
+- `rapoo-vt3-max-gen-3` | Rapoo VT3 Max Gen 3 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt3-max-gen-3.md
+- `rapoo-vt3-max-gen-2` | Rapoo VT3 Max Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt3-max-gen-2.md
+- `rapoo-vt3-v2` | Rapoo VT3 V2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt3-v2.md
+- `rapoo-vt3s-air-max` | Rapoo VT3s Air Max | Rapoo | exterior scan | ../../agent/scans/rapoo-vt3s-air-max.md
+- `rapoo-vt3s-gen-2` | Rapoo VT3S Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt3s-gen-2.md
+- `rapoo-vt3s-max-gen-2` | Rapoo VT3S Max Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt3s-max-gen-2.md
+- `rapoo-vt3s-max-master` | Rapoo VT3S Max Master | Rapoo | exterior scan | ../../agent/scans/rapoo-vt3s-max-master.md
+- `rapoo-vt3s-v2` | Rapoo VT3s V2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt3s-v2.md
+- `rapoo-vt6` | Rapoo VT6 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt6.md
+- `rapoo-vt6-max` | Rapoo VT6 Max | Rapoo | exterior scan | ../../agent/scans/rapoo-vt6-max.md
+- `rapoo-vt7-gen-2` | Rapoo VT7 Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt7-gen-2.md
+- `rapoo-vt7-max-gen-3` | Rapoo VT7 Max Gen 3 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt7-max-gen-3.md
+- `rapoo-vt7-max-gen-2` | Rapoo VT7 Max Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt7-max-gen-2.md
+- `rapoo-vt7-v2` | Rapoo VT7 V2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt7-v2.md
+- `rapoo-vt9-gen-2` | Rapoo VT9 Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt9-gen-2.md
+- `rapoo-vt9-max-gen-2` | Rapoo VT9 Max Gen-2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt9-max-gen-2.md
+- `rapoo-vt9-v2` | Rapoo VT9 V2 | Rapoo | exterior scan | ../../agent/scans/rapoo-vt9-v2.md
+- `rawm-er21` | RAWM ER21 | RAWM | exterior scan | ../../agent/scans/rawm-er21.md
+- `rawm-er21-pro` | RAWM ER21 Pro | RAWM | exterior scan | ../../agent/scans/rawm-er21-pro.md
+- `rawm-es21` | RAWM ES21 | RAWM | exterior scan | ../../agent/scans/rawm-es21.md
+- `rawm-es21-m` | RAWM ES21 M | RAWM | exterior scan | ../../agent/scans/rawm-es21-m.md
+- `rawm-es21-pro` | RAWM ES21 Pro | RAWM | exterior scan | ../../agent/scans/rawm-es21-pro.md
+- `rawm-leviathan-v4` | RAWM Leviathan V4 | RAWM | exterior scan | ../../agent/scans/rawm-leviathan-v4.md
+- `rawm-leviathan-v4-gt` | RAWM Leviathan V4 GT | RAWM | exterior scan | ../../agent/scans/rawm-leviathan-v4-gt.md
+- `rawm-sa-mh01` | RAWM MH01 | RAWM | exterior scan | ../../agent/scans/rawm-sa-mh01.md
+- `rawm-sa-mh01-pro` | RAWM MH01 Pro | RAWM | exterior scan | ../../agent/scans/rawm-sa-mh01-pro.md
+- `rawm-sa-sh01` | RAWM SH01 | RAWM | exterior scan | ../../agent/scans/rawm-sa-sh01.md
+- `rawm-sa-sh01-pro` | RAWM SH01 Pro | RAWM | exterior scan | ../../agent/scans/rawm-sa-sh01-pro.md
+- `razer-basilisk-ultimate` | Razer Basilisk Ultimate | Razer | exterior scan | ../../agent/scans/razer-basilisk-ultimate.md
+- `razer-basilisk-v2` | Razer Basilisk V2 | Razer | exterior scan | ../../agent/scans/razer-basilisk-v2.md
+- `razer-basilisk-v3` | Razer Basilisk V3 | Razer | exterior scan | ../../agent/scans/razer-basilisk-v3.md
+- `razer-basilisk-v3-35k` | Razer Basilisk V3 35K | Razer | exterior scan | ../../agent/scans/razer-basilisk-v3-35k.md
+- `razer-basilisk-v3-pro` | Razer Basilisk V3 Pro | Razer | exterior scan | ../../agent/scans/razer-basilisk-v3-pro.md
+- `razer-basilisk-v3-pro-35k` | Razer Basilisk V3 Pro 35K | Razer | exterior scan | ../../agent/scans/razer-basilisk-v3-pro-35k.md
+- `razer-basilisk-v3-x-hyperspeed` | Razer Basilisk V3 X HyperSpeed | Razer | exterior scan | ../../agent/scans/razer-basilisk-v3-x-hyperspeed.md
+- `razer-basilisk-x-hyperspeed` | Razer Basilisk X HyperSpeed | Razer | exterior scan | ../../agent/scans/razer-basilisk-x-hyperspeed.md
+- `razer-cobra` | Razer Cobra | Razer | exterior scan | ../../agent/scans/razer-cobra.md
+- `razer-cobra-hyperspeed` | Razer Cobra HyperSpeed | Razer | exterior scan | ../../agent/scans/razer-cobra-hyperspeed.md
+- `razer-cobra-pro` | Razer Cobra Pro | Razer | exterior scan | ../../agent/scans/razer-cobra-pro.md
+- `razer-deathadder-chroma` | Razer DeathAdder Chroma | Razer | exterior scan | ../../agent/scans/razer-deathadder-chroma.md
+- `razer-deathadder-elite` | Razer DeathAdder Elite | Razer | exterior scan | ../../agent/scans/razer-deathadder-elite.md
+- `razer-deathadder-essential` | Razer DeathAdder Essential | Razer | exterior scan | ../../agent/scans/razer-deathadder-essential.md
+- `razer-deathadder-expert` | Razer DeathAdder Expert | Razer | exterior scan | ../../agent/scans/razer-deathadder-expert.md
+- `razer-deathadder-v2` | Razer DeathAdder V2 | Razer | exterior scan | ../../agent/scans/razer-deathadder-v2.md
+- `razer-deathadder-v2-pro` | Razer DeathAdder V2 Pro | Razer | exterior scan | ../../agent/scans/razer-deathadder-v2-pro.md
+- `razer-deathadder-v2-x-hyperspeed` | Razer DeathAdder V2 X HyperSpeed | Razer | exterior scan | ../../agent/scans/razer-deathadder-v2-x-hyperspeed.md
+- `razer-deathadder-v3` | Razer DeathAdder V3 | Razer | exterior scan | ../../agent/scans/razer-deathadder-v3.md
+- `razer-deathadder-v3-pro` | Razer DeathAdder V3 Pro | Razer | exterior scan | ../../agent/scans/razer-deathadder-v3-pro.md
+- `razer-deathadder-v4-pro` | Razer DeathAdder V4 Pro | Razer | exterior scan | ../../agent/scans/razer-deathadder-v4-pro.md
+- `razer-naga-pro` | Razer Naga Pro | Razer | exterior scan | ../../agent/scans/razer-naga-pro.md
+- `razer-naga-trinity` | Razer Naga Trinity | Razer | exterior scan | ../../agent/scans/razer-naga-trinity.md
+- `razer-naga-v2-hyperspeed` | Razer Naga V2 HyperSpeed | Razer | exterior scan | ../../agent/scans/razer-naga-v2-hyperspeed.md
+- `razer-naga-v2-pro` | Razer Naga V2 Pro | Razer | exterior scan | ../../agent/scans/razer-naga-v2-pro.md
+- `razer-naga-v3-pro` | Razer Naga V3 Pro | Razer | exterior scan | ../../agent/scans/razer-naga-v3-pro.md
+- `razer-naga-x` | Razer Naga X | Razer | exterior scan | ../../agent/scans/razer-naga-x.md
+- `razer-pro-click-v2` | Razer Pro Click V2 | Razer | exterior scan | ../../agent/scans/razer-pro-click-v2.md
+- `razer-pro-click-v2-vertical` | Razer Pro Click V2 Vertical | Razer | exterior scan | ../../agent/scans/razer-pro-click-v2-vertical.md
+- `razer-viper-mini` | Razer Viper Mini | Razer | exterior scan | ../../agent/scans/razer-viper-mini.md
+- `razer-viper-v3-hyperspeed` | Razer Viper V3 HyperSpeed | Razer | exterior scan | ../../agent/scans/razer-viper-v3-hyperspeed.md
+- `razer-viper-v3-pro` | Razer Viper V3 Pro | Razer | exterior scan | ../../agent/scans/razer-viper-v3-pro.md
+- `razer-viper-v3-pro-se` | Razer Viper V3 Pro SE | Razer | exterior scan | ../../agent/scans/razer-viper-v3-pro-se.md
+- `razer-viper-v4-pro` | Razer Viper V4 Pro | Razer | exterior scan | ../../agent/scans/razer-viper-v4-pro.md
+- `royal-kludge-m3` | RK Royal Kludge M3 | RK Royal Kludge | exterior scan | ../../agent/scans/royal-kludge-m3.md
+- `royal-kludge-m30` | RK Royal Kludge M30 | RK Royal Kludge | exterior scan | ../../agent/scans/royal-kludge-m30.md
+- `royal-kludge-m30-pro` | RK Royal Kludge M30 Pro | RK Royal Kludge | exterior scan | ../../agent/scans/royal-kludge-m30-pro.md
+- `royal-kludge-mg5` | RK Royal Kludge MG5 | RK Royal Kludge | exterior scan | ../../agent/scans/royal-kludge-mg5.md
+- `royal-kludge-mg6-pro` | RK Royal Kludge MG6 Pro | RK Royal Kludge | exterior scan | ../../agent/scans/royal-kludge-mg6-pro.md
+- `scyrox-v12l` | Scyrox V12L | Scyrox | exterior scan | ../../agent/scans/scyrox-v12l.md
+- `scyrox-v12m` | Scyrox V12M | Scyrox | exterior scan | ../../agent/scans/scyrox-v12m.md
+- `scyrox-v6` | Scyrox V6 | Scyrox | exterior scan | ../../agent/scans/scyrox-v6.md
+- `scyrox-v6s` | Scyrox V6S | Scyrox | exterior scan | ../../agent/scans/scyrox-v6s.md
+- `scyrox-v8` | Scyrox V8 | Scyrox | exterior scan | ../../agent/scans/scyrox-v8.md
+- `scyrox-v8s` | Scyrox V8S | Scyrox | exterior scan | ../../agent/scans/scyrox-v8s.md
+- `solakaka-e9` | SOLAKAKA E9 | SOLAKAKA | modeled internals / PCB | ../../agent/solakaka-e9.md
+- `solakaka-e9-pro` | SOLAKAKA E9 Pro | SOLAKAKA | modeled internals / PCB | ../../agent/solakaka-e9-pro.md
+- `steelseries-rival-pro` | SteelSeries Rival Pro | SteelSeries | exterior scan | ../../agent/scans/steelseries-rival-pro.md
+- `steelseries-rival-pro-mini` | SteelSeries Rival Pro Mini | SteelSeries | exterior scan | ../../agent/scans/steelseries-rival-pro-mini.md
+- `steelseries-sensei-pro` | SteelSeries Sensei Pro | SteelSeries | exterior scan | ../../agent/scans/steelseries-sensei-pro.md
+- `steelseries-sensei-pro-mini` | SteelSeries Sensei Pro Mini | SteelSeries | exterior scan | ../../agent/scans/steelseries-sensei-pro-mini.md
+- `strayfe-m55-pro-8k` | strayfe M55 Pro 8k | strayfe | exterior scan | ../../agent/scans/strayfe-m55-pro-8k.md
+- `sven-rx-g970w` | SVEN RX G970W | SVEN | exterior scan | ../../agent/scans/sven-rx-g970w.md
+- `swiftpoint-z3` | Swiftpoint Z3 | Swiftpoint | exterior scan | ../../agent/scans/swiftpoint-z3.md
+- `sylical-helix` | SyLical HELIX | SyLical | housings / parts | ../../agent/sylical-helix.md
+- `tecware-ex2` | Tecware EX2 | Tecware | housings / parts | ../../agent/tecware-ex2.md
+- `teevolution-terra` | Teevolution Terra | Teevolution | exterior scan | ../../agent/scans/teevolution-terra.md
+- `unius-black-lotus` | UNIUS Black Lotus | UNIUS | exterior scan | ../../agent/scans/unius-black-lotus.md
+- `vancer-groove` | Vancer Groove | Vancer | exterior scan | ../../agent/scans/vancer-groove.md
+- `vancer-thrash` | Vancer Thrash | Vancer | exterior scan | ../../agent/scans/vancer-thrash.md
+- `vancer-x-arbiter-akitsu` | Vancer x Arbiter Studio AKITSU | Vancer | exterior scan | ../../agent/scans/vancer-x-arbiter-akitsu.md
+- `varo-v1-superlight` | VARO V1 Superlight | VARO | exterior scan | ../../agent/scans/varo-v1-superlight.md
+- `vaxee-e1-wireless-4k` | VAXEE E1 Wireless 4K | VAXEE | exterior scan | ../../agent/scans/vaxee-e1-wireless-4k.md
+- `vaxee-np-01-ergo` | VAXEE NP-01 Ergo | VAXEE | exterior scan | ../../agent/scans/vaxee-np-01-ergo.md
+- `vaxee-np-01s-v3` | VAXEE NP-01S V3 | VAXEE | exterior scan | ../../agent/scans/vaxee-np-01s-v3.md
+- `vaxee-outset-ax` | VAXEE OUTSET AX | VAXEE | exterior scan | ../../agent/scans/vaxee-outset-ax.md
+- `vaxee-outset-ax-wireless` | VAXEE OUTSET AX Wireless | VAXEE | exterior scan | ../../agent/scans/vaxee-outset-ax-wireless.md
+- `vaxee-outset-ax-wireless-4k` | VAXEE OUTSET AX Wireless 4K | VAXEE | exterior scan | ../../agent/scans/vaxee-outset-ax-wireless-4k.md
+- `vaxee-xe` | VAXEE XE | VAXEE | exterior scan | ../../agent/scans/vaxee-xe.md
+- `vaxee-xe-v2` | VAXEE XE v2 | VAXEE | exterior scan | ../../agent/scans/vaxee-xe-v2.md
+- `vaxee-xe-wireless` | VAXEE XE Wireless | VAXEE | exterior scan | ../../agent/scans/vaxee-xe-wireless.md
+- `vaxee-xe-wireless-4k` | VAXEE XE Wireless 4K | VAXEE | exterior scan | ../../agent/scans/vaxee-xe-wireless-4k.md
+- `vaxee-xe-s-wireless-4k` | VAXEE XE-S Wireless 4K | VAXEE | exterior scan | ../../agent/scans/vaxee-xe-s-wireless-4k.md
+- `vaxee-zygen-np-01` | VAXEE ZYGEN NP-01 | VAXEE | exterior scan | ../../agent/scans/vaxee-zygen-np-01.md
+- `vaxee-zygen-np-01-wireless-4k` | VAXEE ZYGEN NP-01 Wireless 4K | VAXEE | exterior scan | ../../agent/scans/vaxee-zygen-np-01-wireless-4k.md
+- `vaxee-zygen-np-01s` | VAXEE ZYGEN NP-01S | VAXEE | exterior scan | ../../agent/scans/vaxee-zygen-np-01s.md
+- `vaxee-zygen-np-01s-v2-wireless` | VAXEE ZYGEN NP-01S v2 | VAXEE | exterior scan | ../../agent/scans/vaxee-zygen-np-01s-v2-wireless.md
+- `vaxee-zygen-np-01s-wireless` | VAXEE ZYGEN NP-01S Wireless | VAXEE | exterior scan | ../../agent/scans/vaxee-zygen-np-01s-wireless.md
+- `vaxee-zygen-np-01s-wireless-4k` | VAXEE ZYGEN NP-01S Wireless 4K | VAXEE | exterior scan | ../../agent/scans/vaxee-zygen-np-01s-wireless-4k.md
+- `vgn-dragonfly-3-master` | VGN Dragonfly 3 Master | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-3-master.md
+- `vgn-dragonfly-3-master-gt` | VGN Dragonfly 3 Master GT | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-3-master-gt.md
+- `vgn-dragonfly-3-master-plus` | VGN Dragonfly 3 Master+ | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-3-master-plus.md
+- `vgn-dragonfly-3-pro` | VGN Dragonfly 3 Pro | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-3-pro.md
+- `vgn-dragonfly-3-pro-max` | VGN Dragonfly 3 Pro Max | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-3-pro-max.md
+- `vgn-dragonfly-3-se` | VGN Dragonfly 3 SE | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-3-se.md
+- `vgn-dragonfly-3-turbo` | VGN Dragonfly 3 Turbo | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-3-turbo.md
+- `vgn-dragonfly-3-turbo-plus` | VGN Dragonfly 3 Turbo+ | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-3-turbo-plus.md
+- `vgn-dragonfly-f2-master` | VGN Dragonfly F2 Master | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-f2-master.md
+- `vgn-dragonfly-f2-master-gt` | VGN Dragonfly F2 Master GT | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-f2-master-gt.md
+- `vgn-dragonfly-f2-master-plus` | VGN Dragonfly F2 Master+ | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-f2-master-plus.md
+- `vgn-dragonfly-f2-pro-max` | VGN Dragonfly F2 Pro Max | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-f2-pro-max.md
+- `vgn-dragonfly-f2-turbo` | VGN Dragonfly F2 Turbo | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-f2-turbo.md
+- `vgn-dragonfly-f2-turbo-plus` | VGN Dragonfly F2 Turbo+ | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-f2-turbo-plus.md
+- `vgn-dragonfly-f2-ultra` | VGN Dragonfly F2 Ultra | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-f2-ultra.md
+- `vgn-dragonfly-king` | VGN Dragonfly King | VGN | exterior scan | ../../agent/scans/vgn-dragonfly-king.md
+- `vgn-y2-master` | VGN Y2 Master | VGN | exterior scan | ../../agent/scans/vgn-y2-master.md
+- `vgn-y2-master-plus` | VGN Y2 Master+ | VGN | exterior scan | ../../agent/scans/vgn-y2-master-plus.md
+- `vgn-y2-pro` | VGN Y2 Pro | VGN | exterior scan | ../../agent/scans/vgn-y2-pro.md
+- `vgn-y2-pro-max` | VGN Y2 Pro Max | VGN | exterior scan | ../../agent/scans/vgn-y2-pro-max.md
+- `vgn-y2-ultra` | VGN Y2 Ultra | VGN | exterior scan | ../../agent/scans/vgn-y2-ultra.md
+- `vgn-y2-v2-master-gt` | VGN Y2 V2 Master GT | VGN | exterior scan | ../../agent/scans/vgn-y2-v2-master-gt.md
+- `vgn-y2-v2-plus` | VGN Y2 V2 Plus | VGN | exterior scan | ../../agent/scans/vgn-y2-v2-plus.md
+- `vgn-y2-v2-pro` | VGN Y2 V2 Pro | VGN | exterior scan | ../../agent/scans/vgn-y2-v2-pro.md
+- `vgn-y2-v2-pro-max` | VGN Y2 V2 Pro Max | VGN | exterior scan | ../../agent/scans/vgn-y2-v2-pro-max.md
+- `vortex-series-ignix-f1` | VortexSeries IGNIX F1 | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-f1.md
+- `vortex-series-ignix-f1-pro` | VortexSeries IGNIX F1 Pro | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-f1-pro.md
+- `vortex-series-ignix-f1-xtreme` | VortexSeries IGNIX F1 Xtreme | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-f1-xtreme.md
+- `vortex-series-ignix-f3` | VortexSeries IGNIX F3 | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-f3.md
+- `vortex-series-ignix-f3-pro` | VortexSeries IGNIX F3 Pro | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-f3-pro.md
+- `vortex-series-ignix-f3-xtreme` | VortexSeries IGNIX F3 Xtreme | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-f3-xtreme.md
+- `vortex-series-ignix-f5` | VortexSeries IGNIX F5 | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-f5.md
+- `vortex-series-ignix-f5-pro` | VortexSeries IGNIX F5 Pro | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-f5-pro.md
+- `vortex-series-ignix-f5-xtreme` | VortexSeries IGNIX F5 Xtreme | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-f5-xtreme.md
+- `vortex-series-ignix-f7` | VortexSeries IGNIX F7 | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-f7.md
+- `vortex-series-ignix-f7-pro` | VortexSeries IGNIX F7 Pro | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-f7-pro.md
+- `vortex-series-ignix-f7-xtreme` | VortexSeries IGNIX F7 Xtreme | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-f7-xtreme.md
+- `vortex-series-ignix-r1` | VortexSeries IGNIX R1 | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-r1.md
+- `vortex-series-ignix-r1-pro` | VortexSeries IGNIX R1 Pro | VortexSeries | housings / parts | ../../agent/vortex-series-ignix-r1-pro.md
+- `vortex-series-moxanic-lumi-g1` | VortexSeries Moxanic LUMI G1 | VortexSeries | housings / parts | ../../agent/vortex-series-moxanic-lumi-g1.md
+- `vortex-series-moxanic-lumi-g5` | VortexSeries Moxanic LUMI G5 | VortexSeries | housings / parts | ../../agent/vortex-series-moxanic-lumi-g5.md
+- `vxe-mad-r` | VXE MAD R | VXE | exterior scan | ../../agent/scans/vxe-mad-r.md
+- `vxe-mad-r-major` | VXE MAD R Major | VXE | exterior scan | ../../agent/scans/vxe-mad-r-major.md
+- `vxe-r1` | VXE R1 | VXE | exterior scan | ../../agent/scans/vxe-r1.md
+- `vxe-r1-nearlink` | VXE R1 Nearlink | VXE | exterior scan | ../../agent/scans/vxe-r1-nearlink.md
+- `vxe-r1-pro` | VXE R1 Pro | VXE | exterior scan | ../../agent/scans/vxe-r1-pro.md
+- `vxe-r1-pro-max` | VXE R1 Pro Max | VXE | exterior scan | ../../agent/scans/vxe-r1-pro-max.md
+- `vxe-r1-s` | VXE R1 S | VXE | exterior scan | ../../agent/scans/vxe-r1-s.md
+- `vxe-r1-se` | VXE R1 SE | VXE | exterior scan | ../../agent/scans/vxe-r1-se.md
+- `vxe-r1-se-plus` | VXE R1 SE+ | VXE | exterior scan | ../../agent/scans/vxe-r1-se-plus.md
+- `vxe-v3` | VXE V3 | VXE | exterior scan | ../../agent/scans/vxe-v3.md
+- `vxe-v3-pro` | VXE V3 Pro | VXE | exterior scan | ../../agent/scans/vxe-v3-pro.md
+- `waizowl-ogm-cloud` | Waizowl Cloud | Waizowl | exterior scan | ../../agent/scans/waizowl-ogm-cloud.md
+- `waizowl-cloud-ultra` | Waizowl Cloud Ultra | Waizowl | exterior scan | ../../agent/scans/waizowl-cloud-ultra.md
+- `waizowl-ogm-cloud-v2` | Waizowl Cloud V2 | Waizowl | exterior scan | ../../agent/scans/waizowl-ogm-cloud-v2.md
+- `waizowl-ogm-cloud-xs` | Waizowl Cloud XS | Waizowl | exterior scan | ../../agent/scans/waizowl-ogm-cloud-xs.md
+- `waizowl-ogm-one` | Waizowl OGM One | Waizowl | exterior scan | ../../agent/scans/waizowl-ogm-one.md
+- `waizowl-ogm-pro` | Waizowl OGM Pro | Waizowl | exterior scan | ../../agent/scans/waizowl-ogm-pro.md
+- `waizowl-ogm-pro-v2` | Waizowl OGM Pro V2 | Waizowl | exterior scan | ../../agent/scans/waizowl-ogm-pro-v2.md
+- `waizowl-triaina` | Waizowl Triaina | Waizowl | exterior scan | ../../agent/scans/waizowl-triaina.md
+- `wlmouse-beast-g-max` | WLMOUSE Beast G Max | WLMOUSE | housings / parts | ../../agent/wlmouse-beast-g-max.md
+- `wlmouse-beast-g-medium` | WLMOUSE Beast G Medium | WLMOUSE | housings / parts | ../../agent/wlmouse-beast-g-medium.md
+- `wlmouse-beast-g-mini` | WLMOUSE Beast G Mini | WLMOUSE | housings / parts | ../../agent/wlmouse-beast-g-mini.md
+- `wlmouse-beast-miao` | WLMOUSE Beast Miao | WLMOUSE | exterior scan | ../../agent/scans/wlmouse-beast-miao.md
+- `wlmouse-beast-x` | WLMOUSE Beast X | WLMOUSE | exterior scan | ../../agent/scans/wlmouse-beast-x.md
+- `wlmouse-beast-x-8k` | WLMOUSE Beast X 8K | WLMOUSE | exterior scan | ../../agent/scans/wlmouse-beast-x-8k.md
+- `wlmouse-beast-x-max` | WLMOUSE Beast X Max | WLMOUSE | exterior scan | ../../agent/scans/wlmouse-beast-x-max.md
+- `wlmouse-beast-x-mini` | WLMOUSE Beast X Mini | WLMOUSE | exterior scan | ../../agent/scans/wlmouse-beast-x-mini.md
+- `wlmouse-beast-x-mini-pro` | WLMOUSE Beast X Mini Pro | WLMOUSE | exterior scan | ../../agent/scans/wlmouse-beast-x-mini-pro.md
+- `wlmouse-beast-x-pro` | WLMOUSE Beast X Pro | WLMOUSE | exterior scan | ../../agent/scans/wlmouse-beast-x-pro.md
+- `wlmouse-beast-x-v2-max` | WLMOUSE Beast X V2 Max | WLMOUSE | modeled internals / PCB | ../../agent/wlmouse-beast-x-v2-max.md
+- `wlmouse-beast-x-v2-med` | WLMOUSE Beast X V2 Med | WLMOUSE | modeled internals / PCB | ../../agent/wlmouse-beast-x-v2-med.md
+- `wlmouse-beast-x-v2-mini` | WLMOUSE Beast X V2 Mini | WLMOUSE | modeled internals / PCB | ../../agent/wlmouse-beast-x-v2-mini.md
+- `wlmouse-huan` | WLMOUSE Huan | WLMOUSE | exterior scan | ../../agent/scans/wlmouse-huan.md
+- `wlmouse-huan-m` | WLMOUSE Huan M | WLMOUSE | housings / parts | ../../agent/wlmouse-huan-m.md
+- `wlmouse-strider` | WLMOUSE Strider | WLMOUSE | exterior scan | ../../agent/scans/wlmouse-strider.md
+- `wlmouse-sword-x` | WLMOUSE Sword X | WLMOUSE | exterior scan | ../../agent/scans/wlmouse-sword-x.md
+- `wlmouse-ying` | WLMOUSE Ying | WLMOUSE | exterior scan | ../../agent/scans/wlmouse-ying.md
+- `wlmouse-ying-magnesium` | WLMOUSE Ying Magnesium | WLMOUSE | exterior scan | ../../agent/scans/wlmouse-ying-magnesium.md
+- `xbab-xa25` | XBAB XA25 | XBAB | exterior scan | ../../agent/scans/xbab-xa25.md
+- `zaopin-z2` | Zaopin Z2 | Zaopin | exterior scan | ../../agent/scans/zaopin-z2.md
+- `zaopin-z2-max` | Zaopin Z2 Max | Zaopin | exterior scan | ../../agent/scans/zaopin-z2-max.md
+- `zaopin-z2-mini` | Zaopin Z2 Mini | Zaopin | exterior scan | ../../agent/scans/zaopin-z2-mini.md
+- `zaopin-z2-mini-4k` | Zaopin Z2 Mini 4K | Zaopin | exterior scan | ../../agent/scans/zaopin-z2-mini-4k.md
+- `zaopin-z2-mini-max-8k` | Zaopin Z2 Mini Max 8K | Zaopin | exterior scan | ../../agent/scans/zaopin-z2-mini-max-8k.md
+- `zaopin-zpw` | Zaopin ZPW | Zaopin | exterior scan | ../../agent/scans/zaopin-zpw.md
+- `zaopin-zpw-max` | Zaopin ZPW Max | Zaopin | exterior scan | ../../agent/scans/zaopin-zpw-max.md
+- `zeromouse-blade` | zeromouse Blade | zeromouse | housings / parts | ../../agent/zeromouse-blade.md
+- `zowie-ec1-b` | Zowie EC1-B | Zowie | exterior scan | ../../agent/scans/zowie-ec1-b.md
+- `zowie-ec1-b-v2` | Zowie EC1-B V2 | Zowie | exterior scan | ../../agent/scans/zowie-ec1-b-v2.md
+- `zowie-ec1-c` | Zowie EC1-C | Zowie | exterior scan | ../../agent/scans/zowie-ec1-c.md
+- `zowie-ec1-cw` | Zowie EC1-CW | Zowie | exterior scan | ../../agent/scans/zowie-ec1-cw.md
+- `zowie-ec1-dw` | Zowie EC1-DW | Zowie | exterior scan | ../../agent/scans/zowie-ec1-dw.md
+- `zowie-ec2-b` | Zowie EC2-B | Zowie | exterior scan | ../../agent/scans/zowie-ec2-b.md
+- `zowie-ec2-b-v2` | Zowie EC2-B V2 | Zowie | exterior scan | ../../agent/scans/zowie-ec2-b-v2.md
+- `zowie-ec2-c` | Zowie EC2-C | Zowie | exterior scan | ../../agent/scans/zowie-ec2-c.md
+- `zowie-ec2-cw` | Zowie EC2-CW | Zowie | exterior scan | ../../agent/scans/zowie-ec2-cw.md
+- `zowie-ec2-dw` | Zowie EC2-DW | Zowie | exterior scan | ../../agent/scans/zowie-ec2-dw.md
+- `zowie-ec3-c` | Zowie EC3-C | Zowie | exterior scan | ../../agent/scans/zowie-ec3-c.md
+- `zowie-ec3-cw` | Zowie EC3-CW | Zowie | exterior scan | ../../agent/scans/zowie-ec3-cw.md
+- `zowie-ec3-dw` | Zowie EC3-DW | Zowie | exterior scan | ../../agent/scans/zowie-ec3-dw.md
+- `zowie-fk1-b` | Zowie FK1-B | Zowie | exterior scan | ../../agent/scans/zowie-fk1-b.md
+- `zowie-fk1-b-v2` | Zowie FK1-B V2 | Zowie | exterior scan | ../../agent/scans/zowie-fk1-b-v2.md
+- `zowie-fk1-c` | Zowie FK1-C | Zowie | exterior scan | ../../agent/scans/zowie-fk1-c.md
+- `zowie-fk1-dw` | Zowie FK1-DW | Zowie | exterior scan | ../../agent/scans/zowie-fk1-dw.md
+- `zowie-fk2-b` | Zowie FK2-B | Zowie | exterior scan | ../../agent/scans/zowie-fk2-b.md
+- `zowie-fk2-b-v2` | Zowie FK2-B V2 | Zowie | exterior scan | ../../agent/scans/zowie-fk2-b-v2.md
+- `zowie-fk2-c` | Zowie FK2-C | Zowie | exterior scan | ../../agent/scans/zowie-fk2-c.md
+- `zowie-fk2-dw` | Zowie FK2-DW | Zowie | exterior scan | ../../agent/scans/zowie-fk2-dw.md
+- `zowie-s2-b` | Zowie S2-B | Zowie | exterior scan | ../../agent/scans/zowie-s2-b.md
+- `zowie-s2-b-v2` | Zowie S2-B V2 | Zowie | exterior scan | ../../agent/scans/zowie-s2-b-v2.md
+- `zowie-s2-c` | Zowie S2-C | Zowie | exterior scan | ../../agent/scans/zowie-s2-c.md
+- `zowie-s2-dw` | Zowie S2-DW | Zowie | exterior scan | ../../agent/scans/zowie-s2-dw.md
+- `zowie-u2-dw` | Zowie U2-DW | Zowie | exterior scan | ../../agent/scans/zowie-u2-dw.md
+- `zowie-za12-b` | Zowie ZA12-B | Zowie | exterior scan | ../../agent/scans/zowie-za12-b.md
+- `zowie-za12-c` | Zowie ZA12-C | Zowie | exterior scan | ../../agent/scans/zowie-za12-c.md
+- `zowie-za12-dw` | Zowie ZA12-DW | Zowie | exterior scan | ../../agent/scans/zowie-za12-dw.md
+- `zowie-za13-b` | Zowie ZA13-B | Zowie | exterior scan | ../../agent/scans/zowie-za13-b.md
+- `zowie-za13-c` | Zowie ZA13-C | Zowie | exterior scan | ../../agent/scans/zowie-za13-c.md
+- `zowie-za13-dw` | Zowie ZA13-DW | Zowie | exterior scan | ../../agent/scans/zowie-za13-dw.md

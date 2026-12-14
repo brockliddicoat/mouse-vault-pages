@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "trial": "Keychron / Lemokey G2 shell structural screening",
+  "status": "rejected_invalid_volume_mesh_no_solve",
+  "modelScope": "upper shell source solid 9 only; not the whole mouse assembly",
+  "source": {
+    "file": "brand-model-research/keychron-official/originals/G2/G2-20240604.stp",
+    "official": true,
+    "analyticCad": true,
+    "sourceSolid": 9,
+    "validBrep": true,
+    "analyticVolumeMm3": 10893.587133654239
+  },
+  "material": {
+    "family": "ABS",
+    "manufacturerEvidence": "Keychron official G2 hardware-design README specifies Body Material ABS",
+    "manufacturerUrl": "https://github.com/Keychron/Keychron-Keyboards-Hardware-Design/tree/main/Mice/G2",
+    "productionGrade": "unresolved",
+    "trialElasticModulusMpa": 2300.0,
+    "trialPoissonRatio": 0.35,
+    "numericLawProvenance": "screening assumption; not a measured G2 production grade",
+    "plasticLaw": null
+  },
+  "bestFaithfulSurfaceCandidate": {
+    "method": "OpenCascade tessellation of original analytic solid; exact-position weld only",
+    "linearDeflectionMm": 0.05,
+    "angularDeflectionRad": 0.12,
+    "weldToleranceMm": 0.00001,
+    "maximumWeldDisplacementBoundMm": 0.000008660254037844387,
+    "nodes": 84553,
+    "surfaceTriangles": 169214,
+    "watertight": true,
+    "nonmanifoldOrBoundaryEdges": 0,
+    "surfaceVolumeMm3": 10875.881189114594,
+    "volumeRelativeDelta": -0.0016253548369704895,
+    "silentHoleFilling": false,
+    "selfIntersectingInputTrianglesReportedByTetGen": 33
+  },
+  "mesh": {
+    "volumeNodes": 0,
+    "volumeElements": 0,
+    "elementType": null,
+    "validVolumeMesh": false,
+    "invertedElements": null,
+    "reason": "TetGen rejected the watertight manifold surface because it contains intersecting facets; Gmsh and Netgen independently rejected the CAD boundary for overlapping or intersecting facets."
+  },
+  "plannedBoundaryConditionsNotApplied": {
+    "fixture": "clamp the lower shell rim; exact node set was not created because no valid volume mesh exists",
+    "humpUnitLoad": {
+      "totalForceN": 1.0,
+      "directionCad": [0.0, 0.0, -1.0],
+      "application": "distributed peak-hump patch"
+    },
+    "opposedGripUnitLoad": {
+      "forcePerSideN": 1.0,
+      "netForceN": 0.0,
+      "application": "equal inward lateral patches at the left and right grip regions"
+    }
+  },
+  "solver": {
+    "name": "CalculiX",
+    "version": "2.23",
+    "executableVerified": true,
+    "runAttempted": false,
+    "reason": "solver execution was correctly withheld because the accepted-input validity gate failed"
+  },
+  "results": {
+    "humpMaxDisplacementMm": null,
+    "gripMaxDisplacementMm": null,
+    "maximumVonMisesStressMpa": null,
+    "reactionBalance": null,
+    "convergence": null,
+    "displacementContourPng": null,
+    "interpretation": "No displacement, reaction, stress, breaking-strength, or convergence result exists. None may be inferred from the rejected mesh."
+  },
+  "failedRoutes": [
+    "exact analytic STEP to Gmsh: impossible periodic surface",
+    "exact analytic STEP to Netgen: overlapping boundary mesh",
+    "bounded ShapeFix/same-domain derivative: periodic or overlapping boundary remains",
+    "NURBS derivative: surface mesh succeeds but volume PLC recovery detects segment/facet intersections",
+    "single tiny-feature suppression derivative: remaining PLC intersections persist",
+    "original-CAD tessellated and welded surface: watertight and within the 0.2% volume gate, but TetGen reports 33 skipped self-intersecting input triangles and rejects it"
+  ],
+  "integrityDecision": "No triangles were deleted, no holes were filled, no convex hull or voxel shell was substituted, and no stress result was fabricated."
+}

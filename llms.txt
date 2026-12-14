@@ -1,0 +1,103 @@
+# Mouse Vault: 3D models of computer mice, inside and out
+
+Mouse Vault is a static website built for GitHub Pages. Models retain their original rights. See MODEL-NOTICES.txt, sources.html and WEBSITE-LICENSE.txt.
+
+Every path in this guide is relative to the folder this file is in. The site can be published under a sub-path (for example https://NAME.github.io/mouse-vault/), so resolve each path against the address of this file, never against the host root. A path that starts with "/" is wrong here.
+
+## Latest updates
+- 2026-12-13: Starlight X is available with millimeter STL and 3MF downloads. The main viewer now includes 14 archived exterior scans and supports 29 new shared-shape names across 18 existing models.
+  Text report: agent/eloshapes/updates.md
+- 2026-12-12: Imported 140 files from FindMyMouse across 131 models. Review identified 23 assemblies with boards and 117 exterior scans.
+  Text report: agent/sources/findmymouse/index.md
+- 2026-11-26: Added the VAXEE × Ninjutso Sora 4K exterior shape reference with STL, GLB, drawings, height grids and text coordinates. VAXEE confirms the shared Sora V1 exterior. The geometry comes from Scout339’s CC BY-SA 4.0 Sora V1 printable mesh. The report links the separate FindMyMouse scan page.
+  Text report: agent/scans/vaxee-x-ninjutso-sora-4k.md
+- 2026-11-16: Added an AI-only Xtrfy MZ1 exterior from Scout339’s CC BY-SA 4.0 printable scan derivative on Printables #113133. This is not an FMM scan. Original STL bytes and all 101,802 triangles are retained; GLB, numeric views, exterior height grids and actual triangle text are available. The author refined the scan for printing; internal construction is unavailable.
+  Text report: agent/scans/printables-scout339-xtrfy-mz1.md
+- 2026-11-16: Full original EloShapes website import reconciled: all 742 model entries are present across 329 distinct geometry files. The 556 exterior scans are in the AI archive; 104 housing/parts models and 82 models with PCBs remain in the main catalog. Use this unified AI index to find all 742 together. No imported model IDs are missing. This index covers the original website import, not every upstream EloShapes download.
+  Text report: agent/eloshapes/index.md
+- 2026-11-16: Earlier restored AI exterior base: 558 entries across 226 distinct files — 556 historical scan lookup names plus two manufacturer shape-test models, Project W Jaeger and XBAB XA25. Shape testers are not scans or internal assemblies. This separate dataset includes numeric views, height grids and actual triangle text; keep it out of human browsing.
+  Text report: agent/scans/index.md
+  Web page: archive.html
+- 2026-11-14: Added TomHoyleDesign’s Mouse shape forms collection from Printables #755158: all 14 original STEP/F3D files for 7 forms, including Sora V2, with measured analytic CAD records and complete paginated STEP text. These are approximate exterior forms, separate from the Sora V3 scan and from internal assemblies.
+  Text report: agent/collections/printables-755158.md
+  Web page: collections/printables-755158.html
+- 2026-11-13: Restored Ninjutso Sora V3 exterior scan (not V2). Claude: inspect the plain-text report, numeric silhouettes, centre sections and outer-top height grid. The scan contains no modeled internals, PCB, tensioners, screws or wall-thickness evidence.
+  Text report: agent/ninjutso-sora-v3.md
+  Web page: mouse.html?id=ninjutso-sora-v3
+
+## Text reports: no JavaScript needed
+Start at agent/index.md. Reports use Markdown and JSON. The Pages build stores larger drawings and height maps as gzip-compressed JSON. Use the filenames in agent-files.json.
+- agent/MODEL_ID.md: one model: measured size, part list, sources, notes.
+- agent/MODEL_ID/: its data files (part lists, circuit board outline, drawings, height maps). agent-files.json lists the files in every such folder with their sizes, so you do not have to guess names.
+- agent/scans/index.md: the archive of exterior scans. Open archive.html to browse earlier names and download each model.
+- agent/eloshapes/index.md, agent/sources/findmymouse/index.md, agent/collections/printables-755158.md: source indexes.
+
+## Data
+- catalog.json: the index. Each of the 402 models has id, brand, name, category, assemblyEvidence, url, bytes, triangles, widthMm, heightMm, lengthMm, assetRevision (SHA-256 of the GLB), geometryId and sourceUrl. Several entries can share one geometryId and one file: 402 entries, 318 different GLB files.
+- assembly-index.json: maps geometryId to detailUrl and detailSha256. The details (assemblies/GEOMETRY_ID.json.gz) are gzip-compressed JSON: decompress once. They describe observed geometry, not a certified bill of materials.
+- shell-materials.json.gz: what each shell is made of and where that was read (gzip-compressed JSON). materials.html shows it.
+- library-specs.json: listed product weights in grams, where one was found. Not measured by the vault. Missing means unknown, not zero.
+- thumbs/index.json: one small picture per GLB, plus which way that file faces ("front") and which way is up ("up").
+- priority-catalog.json: the longer list of mice people can ask for, including mice with no model yet.
+- cad-collections.json and cad/: outside-shape CAD forms (STEP and Fusion 360).
+- agent-updates.json: the update list above as data. Each page_path points to the related entry or collection.
+- sim/index.json, sim/materials.json: stress tests and the material table they use. See "Stress tests".
+
+In the GLB files Y is the vertical axis, X is the width and Z runs along the length. Most files have the buttons toward -Z and +Y up, but not all: read "front" and "up" for that file in thumbs/index.json. Some files are stored in metres and some in millimetres; the sizes in catalog.json are millimetres, so compare the bounding box with widthMm, heightMm and lengthMm before trusting a unit.
+
+## Pages for people
+These need JavaScript unless stated.
+- index.html: the library. Search, brand, what is in the file, sort by size or weight. Filters live in the address: index.html?q=WORDS&brand=BRAND&show=board|parts|shape&sort=name|longest|shortest|widest|lightest|heaviest&view=grid|list
+- mouse.html?id=MODEL_ID: one mouse. 3D view, cut through it, pull it apart, part list. Its tabs have addresses: #view, #stress, #files, #about, #ai. Example: mouse.html?id=findmymouse-pwnage-trinity-detailed
+- A model page offers its complete STL or original STEP package. When several versions are available, the otherSources field lists their exact IDs. Resolve IDs in catalog.json and archive.json before considering aliases.
+- sources.html: where the models come from and what you may do with them. MODEL-NOTICES.txt in full.
+- materials.html: shell materials and how each one is known.
+- priorities.html: a shortlist a visitor can make. It is kept in that visitor's browser; nothing is sent anywhere.
+- trial.html: one early stress trial, kept as a record. It is not validated.
+- stress-demo.html: the stress view on a made-up test piece. Demo data, not a mouse.
+- collections/printables-755158.html: seven outside-shape CAD forms.
+- about.html and source.html: what the site is, how it is built and how to change it.
+
+## Assembly category rules
+- full: fully complete assembly. Every required modelled part is positively verified present, including the PCB and every screw. Current count: 0.
+- almost: almost complete assembly. At least a PCB is present. Other parts or screws may be missing or unverified. Current count: 139. The website calls this "With circuit board".
+- partial: partially complete assembly. CAD or modelled 3D geometry is available, but PCB presence is not verified. Current count: 131. The website calls this "Shell and parts".
+- scan: exterior scan, separate from the three assembly categories. Outer shape only; internal geometry and wall thickness are unavailable. Current count: 132 (fmm-scan-g-pro-x-superlight-2, fmm-scan-g-pro-x-superlight-2-dex, fmm-scan-gpx2c, fmm-scan-gpx2-superstrike, fmm-scan-g303, fmm-scan-g303-shroud-edition, fmm-scan-g305, fmm-scan-g305-x-superlight, fmm-scan-g403-hero, fmm-scan-g502, fmm-scan-g703, fmm-scan-deathadder-v4-pro, razer-deathadder-v4-pro, fmm-scan-orochi-v2, fmm-scan-viper-mini, fmm-scan-razer-viper-v3-pro, razer-viper-v3-pro, fmm-scan-viper-v3-pro-counter-strike-2-edition, fmm-scan-viper-v4-pro, fmm-scan-rog-harpe-ace-extreme, fmm-scan-rog-harpe-ii-ace, fmm-scan-sabre-v2-pro-ultralight-wireless, fmm-scan-buzz-x-medium, fmm-scan-es-fs-1, fmm-scan-jv-x-medium, fmm-scan-sta-x-medium, fmm-scan-susanto-x-medium, fmm-scan-tenz-signature-edition, fmm-scan-tenz-signature-edition-2-0-mini, fmm-scan-x2-crazylight-medium, fmm-scan-pulsar-x2-crazylight-mini, fmm-scan-x2h-crazylight-medium, fmm-scan-x2h-crazylight-mini, fmm-scan-x2n-crazylight-medium, pulsar-x2n-crazylight-medium, fmm-scan-x2n-crazylight-mini, pulsar-x2n-crazylight-mini, fmm-scan-x3-crazylight-mini, fmm-scan-xlite-crazylight-mini, fmm-scan-xlite-v2-medium, fmm-scan-zywoo-the-chosen-medium, fmm-scan-zywoo-the-chosen-mini, finalmouse-starlight-x, fmm-scan-starlight-12-pegasus-m, fmm-scan-ultralight-x-cheetah-s, fmm-scan-ultralight-x-tiger-l, fmm-scan-ultralightx-frostlord-tiger-l, fmm-scan-ec1-dw, fmm-scan-ec2-dw, fmm-scan-ec2-dw-glossy-white, fmm-scan-fk2-dw, fmm-scan-s2-dw, fmm-scan-u2-dw, fmm-scan-za13-dw, fmm-scan-beast-x-max, fmm-scan-beast-x-mini-pro, fmm-scan-beast-x-pro, fmm-scan-el1, fmm-scan-endgame-gear-op1-8k-v2, fmm-scan-op18kv2, fmm-scan-xm2w-4k, fmm-scan-aj179-apex, fmm-scan-infinity-97, fmm-scan-rcc-1, fmm-scan-a9-air-ultimate, fmm-scan-a9-mini-ultimate, fmm-scan-atk-a9-ultra, fmm-scan-blazing-sky-u2-mini, fmm-scan-blazing-sky-x1-extreme-2-0, fmm-scan-f1-extreme, fmm-scan-f1-v2-extreme, fmm-scan-f1-v3-extreme, atk-u2-v2-mini, atk-u2-v2-ultimate, fmm-scan-zero-extreme, fmm-scan-ko-one, fmm-scan-a950-pro, fmm-scan-vm800, fmm-scan-edge, fmm-scan-fenrir-asym-8k, fmm-scan-hati-s-plus-8k, fmm-scan-hati-r, fmm-scan-htm-plus, fmm-scan-lycan, fmm-scan-vuk, fmm-scan-hyperlight, fmm-scan-atlantis-og, fmm-scan-inca, fmm-scan-lamzu-maya-x, fmm-scan-maya-champion-edition, fmm-scan-a5-v3, fmm-scan-a7-v2-ultra, fmm-scan-g3-v2-pro, fmm-scan-k7-v2-ultra, fmm-scan-l7-ultra-plus, fmm-scan-m7-ultra, fmm-scan-horus, fmm-scan-sora-v3, ninjutso-sora-v3, ninjutso-ten, fmm-scan-ten-air, fmm-scan-zen-mini, rapoo-vt3-gen-2, rapoo-vt3s-gen-2, rapoo-vt7-gen-2, rapoo-vt9-gen-2, fmm-scan-leviathan-v4, fmm-scan-burst-pro, fmm-scan-scyrox-v8, fmm-scan-helix, fmm-scan-terra-pro, fmm-scan-black-lotus, unius-black-lotus, fmm-scan-e1-wireless, fmm-scan-np-01-ergo, fmm-scan-np-01s-v3, fmm-scan-outset-ax-wireless, fmm-scan-xe-v2, fmm-scan-zygen-np-01, fmm-scan-zygen-np-01s-ergo-mb-wireless, fmm-scan-zygen-np01-s, fmm-scan-sora-4k, fmm-scan-dragonfly-3-master, vgn-dragonfly-3-master-plus, fmm-scan-dragonfly, fmm-scan-r1-pro, fmm-scan-cloud-ultra, fmm-scan-ogm-cloud, fmm-scan-ogm-cloud-xs, fmm-scan-ogm-pro-v2, fmm-scan-triaina, fmm-scan-mz1-wired). The website calls this "Outside shape only".
+
+42 entries have identified screw geometry; screw presence alone is not proof of a fully complete assembly. assemblyEvidence records this distinction. Do not promote an entry to full without positive evidence for every required part and screw. Mesh CAD / modelled geometry is distinguished from native analytic CAD by source.analyticCad in the assembly details.
+
+## Download models
+Use model.url for the viewer GLB. Unpack gzip where present, then compare SHA-256 with assetRevision. The Pages copy omits unused textures and keeps the compressed triangle data unchanged. Most files require a Draco decoder.
+
+## Separate parts
+On mouse.html?id=MODEL_ID#files, choose the parts ZIP for separate millimetre STL files and a manifest. The export respects reviewed shell separations and retains the common assembly frame.
+
+Use download.url for a native file. When download.generated is true, the page builds a binary STL with assets/js/stl.js from the intact scene, including hidden parts. The file is in millimetres with Z up.
+
+## Stress tests
+No mouse has a published stress test yet: sim/index.json has an empty "models" object. Do not report a breaking force, a stress or a safety figure for any mouse from this site.
+- sim/_demo/ is a made-up test piece (an arch on a plate), not a mouse. It exists to show the page working at stress-demo.html. Never quote its numbers as a result.
+- A real test for a mouse will live at sim/ID/manifest.json with binary fields beside it, and is listed in sim/index.json. tools/build_sim_index.py checks a folder and adds it to that index.
+- Materials are named by the ids in sim/materials.json. Its numbers are typical values for a kind of material, not a tested grade of any maker's part.
+
+## Addresses from the earlier version
+The hosted site serves both the text API and static pages. Static copies can use these equivalent pages.
+- /#MODEL_ID or index.html#MODEL_ID -> mouse.html?id=MODEL_ID (index.html still forwards a #MODEL_ID address, with JavaScript)
+- /downloads.html?model=MODEL_ID#parts -> mouse.html?id=MODEL_ID#files (downloads.html still forwards it, with JavaScript)
+- /ai/ -> agent/index.md
+- /ai/model/MODEL_ID -> agent/MODEL_ID.md
+- /ai/model/MODEL_ID/assembly.json and /component/... -> assemblies/GEOMETRY_ID.json.gz (find GEOMETRY_ID in catalog.json) and the files in agent/MODEL_ID/
+- Read the GLB at model.url for triangle data.
+- /ai/scans/ and /ai/scans/NAME -> agent/scans/index.md and agent/scans/NAME.md
+- /ai/source, /api/files -> the files themselves; source.html has the file map
+- /api/publish, /api/revision, /api/releases, /api/rollback and /editor (publishing keys) -> gone. There is no publishing API and no write access through this site.
+
+## Change this website
+The site is plain HTML, CSS and JavaScript modules with no build step. Edit the files and serve the folder with any static file server, for example: python -m http.server 8000. source.html has the file map. Every address inside the site must stay relative, because the site is published under a sub-path.
+- tools/build_static_pages.py: writes sitemap.xml, robots.txt and this file from catalog.json and agent-updates.json. Run it after the catalogue changes.
+- tools/site_chrome.py: keeps the header and footer the same on every page.
+- tools/make_thumbnails.py, tools/build_site_data.py, tools/build_sim_index.py: thumbnails, agent-files.json and library-specs.json, and the stress-test index.
+- tools/check_site.py: fetches every page and every file the pages link to and reports anything missing.
+- Run python tools/build_pages.py /tmp/mouse-vault-pages to prepare the compact Pages copy. This command does not publish the site.
+
+Anyone may edit or fork this code, including Claude. Publishing is done by the owner through the site's git repository; nothing in the public files gives write access. Do not claim to have published a change unless you have that access and a successful result. Keep the model notices, source links and licence files with anything you copy or republish.

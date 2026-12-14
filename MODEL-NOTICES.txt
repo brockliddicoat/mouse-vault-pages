@@ -1,0 +1,127 @@
+Mouse Vault model and third-party notices
+
+The MIT website-code license does not apply to model geometry or upstream
+CAD. Model rights remain with their respective authors. Consult the source
+page in catalog.json for each model before reusing or redistributing geometry.
+Converted or separated mesh files keep the same model-rights boundary.
+
+FindMyMouse models
+© FindMyMouse · https://findmymouse.com/
+The collection includes 117 exterior scans and 23 models with internal parts.
+The repository retains available textures. The neutral Pages viewer omits them.
+Source pages, configurations and hashes are recorded in catalog.json.
+The GLB files use the catalog orientation and retain the original triangles.
+FindMyMouse retains the rights to its scans and derived data. Redistribution
+requires written permission from FindMyMouse. See https://findmymouse.com/terms.
+
+Keychron source models are subject to the Keychron Source-Available License,
+reproduced in licenses/LICENSE-Keychron.txt and below. Conversions are not
+represented as endorsed products. Use original analytic CAD where available.
+
+Three.js: MIT license, vendor/LICENSE-three.txt.
+Draco: Apache License 2.0, vendor/draco/LICENSE-draco.txt.
+
+Keychron license text:
+
+Keychron Source-Available License
+
+Copyright (c) 2024-present Keychron (Keychron Technology, Inc)
+
+This project is source-available. Commercial use of the design files is limited as described below, except that original compatible accessories and add-ons are not subject to the commercial-use restriction in this license when they follow the accessory conditions below.
+
+PERMISSIONS — You MAY:
+
+  1. View, download, and study the design files for personal or
+     educational purposes.
+  2. Modify the files and create derivative works for personal,
+     non-commercial use (e.g., 3D printing a custom case for yourself).
+  3. Share the original, unmodified files with others, provided this
+     license and copyright notice are included in full.
+  4. Reference or cite the files in academic or educational contexts.
+  5. Design, manufacture, and sell original accessories or add-ons that
+     are compatible with Keychron products. Such accessories and add-ons
+     are not subject to the commercial-use restriction in this license,
+     provided that:
+     - the accessory is not a keyboard, mouse, or a substantially similar
+       copy of a Keychron product;
+     - the accessory does not copy or reproduce a complete Keychron
+       keyboard or mouse design from these files; and
+     - you do not use Keychron trademarks, logos, or branding except for
+       truthful compatibility statements such as "compatible with
+       Keychron Q1".
+
+RESTRICTIONS — You MAY NOT:
+
+  1. Use the files, or any derivative of them, for commercial purposes.
+     unless that use is expressly allowed under Permission 5 above.
+  2. Sublicense, relicense, or redistribute modified versions of the
+     files without prior written permission from Keychron.
+  3. Remove or alter this license notice, copyright notice, or any
+     attribution to Keychron.
+  4. Represent derivative works as officially endorsed by Keychron.
+  5. Manufacture, sell, offer for sale, or distribute keyboards, mice,
+     or substantially similar products based on these files or their
+     derivatives.
+  6. Use Keychron trademarks, logos, product names, or other branding as
+     your own branding, in a way that implies source or endorsement, or
+     in a way that is likely to confuse customers. Compatibility
+     references must remain descriptive and must not imply official
+     authorization.
+
+COMMERCIAL ACCESSORY USE:
+
+Original compatible accessories and add-ons are not subject to the
+commercial-use restriction in this license, provided they comply with
+Permission 5 and the restrictions above.
+
+If you want to manufacture or sell keyboards, mice, or other products
+that reproduce Keychron product designs, you must obtain prior written
+permission from Keychron.
+
+DISCLAIMER:
+
+  THE FILES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+  OR IMPLIED. IN NO EVENT SHALL KEYCHRON BE LIABLE FOR ANY CLAIM,
+  DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THESE FILES.
+
+  Keychron reserves the right to modify the terms of this license for
+  future releases of these design files.
+
+
+Printables #755158 — Mouse shape forms STEP/F3D files
+Author: TomHoyleDesign (@TomHoyle_177431)
+Source: https://www.printables.com/model/755158-mouse-shape-forms-stepf3d-files
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+The creator cites Printables Mouse Shape Tester Megapack #113133 as a reference and credits https://x.com/kxyss_ for the SoraV2 scan. Original STEP/F3D/PDF files and archive are mirrored without changes. Vault analytic metadata and paginated STEP text are generated additions. These are approximate exterior shape forms, not production assemblies. Full credit: /cad/printables-755158/CREDIT-AND-LICENSE.txt
+
+
+AI-only archived shape scans — restored 2026-11-16
+556 historical lookup names refer to 224 delivered exterior scan assets from the recovered EloShapes collection. Original authors, product designers and upstream sources retain their rights. Source pages, delivered SHA-256 values, original source hashes and historical conversion receipts are preserved per record in /agent/scans/. Restored delivered files are unchanged; this restoration adds no new decimation or geometry repair. Historical conversion could omit degenerate faces, quantize positions or recompute normals as disclosed in its receipts. Original high-resolution masters were not newly reverified. Catalog aliases are historical, not a certification that named variants have identical geometry. Exterior shape does not establish internal parts, wall thickness, materials or strength. These records belong to a separate AI dataset, not the human model catalog. Website-code permission does not relicense these scans.
+
+
+Additional official exterior shape-test models — 2026-11-16
+Project W Jaeger shape block: https://projectw.shop/pages/jaeger
+XBAB XA25 shape tester: https://xbabtech.com/
+Recovered unchanged from archived revision 08921d6. These are manufacturer-provided printable exterior forms, not photogrammetry scans or internal assemblies. Original rights remain with their publishers. Source hashes and conversion receipts are preserved in the separate AI archive.
+
+XTRFY MZ1 printable scan derivative — Scout339 (@Scout339_201671)
+https://www.printables.com/model/113133-mouse-shape-tester-megapack
+File #467628: XTRFY MZ1 - Zys Rail.stl
+License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+The author hand-refined the exterior scan for printing. Original STL bytes remain unchanged; the Vault GLB preserves all supplied triangles and positions with mm-to-m unit conversion and repeated facet normals. These original and derived geometry files, including numerical views/grids/triangle datasets, remain CC BY-SA 4.0. Keep attribution and modification notices. This is not an FMM scan or an internal mouse assembly. Website code retains its separate MIT license.
+
+Ninjutso Sora V1 printable exterior by Scout339 (@Scout339_201671)
+https://www.printables.com/model/113133-mouse-shape-tester-megapack
+https://www.printables.com/@Scout339_201671
+
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Scout339 revised the original Sora exterior for printing. The Vault GLB preserves the STL positions and all triangles and interprets the source coordinates as millimetres.
+
+The original STL is unchanged. CC BY-SA 4.0 applies to the GLB and numeric geometry datasets. Keep the attribution, license link and modification notice with copies.
+The Vault links this exterior reference from the VAXEE × Ninjutso Sora 4K entry. VAXEE confirms the shared shape.
+https://eu.vaxee.co/en/product.php?act=view&id=266
+
+Finalmouse Starlight X and selected EloShapes archive references
+The Starlight X STL and 3MF are full-scale derivatives of the archived EloShapes exterior scan at https://www.eloshapes.com/mouse/compare?p=finalmouse-starlight-x. Original rights remain with EloShapes and the respective rights holders. The selected scans in the main catalog reuse the files in the archive. Shared-shape labels follow the EloShapes comparison pages and do not imply a separate scan or identical internals.

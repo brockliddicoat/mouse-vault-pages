@@ -1,0 +1,99 @@
+{
+  "generated": "2026-11-14T01:27:50.484888+00:00",
+  "collection": "printables-755158",
+  "form": "DAV3",
+  "step_sha256": "652b3d10e776f317b4f972f2154a3e24c50c2f7e6f914bb95f78a07630211192",
+  "files": [
+    {
+      "source_file_id": "3206114",
+      "form": "DAV3",
+      "display_name": "DAV3.f3d",
+      "archive_member": "DAV3/DAV3.f3d",
+      "format": "F3D",
+      "bytes": 863118,
+      "sha256": "c49113ba6deb2e08fb39122dcebeaa58af3be8a23165c517476f3f4ba0396e78",
+      "url": "cad/printables-755158/DAV3/DAV3.f3d",
+      "source_created": "2024-02-07T15:14:26.903811+00:00"
+    },
+    {
+      "source_file_id": "3206115",
+      "form": "DAV3",
+      "display_name": "DAV3.step",
+      "archive_member": "DAV3/dav3.step",
+      "format": "STEP",
+      "bytes": 194849,
+      "sha256": "652b3d10e776f317b4f972f2154a3e24c50c2f7e6f914bb95f78a07630211192",
+      "url": "cad/printables-755158/DAV3/dav3.step",
+      "source_created": "2024-02-07T15:14:26.911975+00:00"
+    }
+  ],
+  "geometry": {
+    "units": "mm",
+    "axes": "Native STEP X/Y/Z; no manufacturer nose/up orientation is asserted. OpenCascade imports STEP length units into millimetres.",
+    "bounds_mm": {
+      "min": [
+        -34.13010287074329,
+        -65.25555304848766,
+        -0.16598338808075894
+      ],
+      "max": [
+        33.346964199696714,
+        63.62634317138185,
+        42.503173830167405
+      ]
+    },
+    "size_xyz_mm": [
+      67.47706707044,
+      128.8818962198695,
+      42.669157218248166
+    ],
+    "solids": 1,
+    "shells": 1,
+    "faces": 11,
+    "edges": 26,
+    "vertices": 17,
+    "valid_brep": true,
+    "solid_volume_mm3": 198750.01083322233,
+    "solid_volume_centroid_mm": [
+      0.5902417260025172,
+      -1.447414519526697,
+      15.905084560368573
+    ],
+    "surface_area_mm2": 20740.16009185471,
+    "method": "OpenCascade analytic BRep bounds and mass properties; no mesh conversion, scaling to manufacturer dimensions, smoothing or repair. Solid form volume is not the volume of a production mouse shell."
+  },
+  "step_product_names": [
+    [
+      "Ergo",
+      "Ergo v17"
+    ]
+  ],
+  "step_text_pages": [
+    {
+      "url": "agent/collections/printables-755158/dav3/step-1.md",
+      "first_line": 1,
+      "last_line": 884,
+      "source_bytes": 63937
+    },
+    {
+      "url": "agent/collections/printables-755158/dav3/step-2.md",
+      "first_line": 885,
+      "last_line": 1603,
+      "source_bytes": 63943
+    },
+    {
+      "url": "agent/collections/printables-755158/dav3/step-3.md",
+      "first_line": 1604,
+      "last_line": 2322,
+      "source_bytes": 63999
+    },
+    {
+      "url": "agent/collections/printables-755158/dav3/step-4.md",
+      "first_line": 2323,
+      "last_line": 2394,
+      "source_bytes": 2970
+    }
+  ],
+  "fusion_reading": "Original editable Fusion 360 archive is provided unchanged. The measured geometry here is from its companion STEP; the F3D feature timeline was not interpreted.",
+  "scope": "Approximate outer shape form. No PCB, screws, hinges, tensioners, shell ribs, production wall thickness or assembly completeness is established."
+}

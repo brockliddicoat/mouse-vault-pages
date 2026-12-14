@@ -1,0 +1,11 @@
+{
+ "schema": 0,
+ "note": "Written by tools/build_sim_index.py. models = catalogue ids (or geometry ids) that have a stress test under sim/<id>/.",
+ "materials": {
+  "file": "materials.json",
+  "count": 18,
+  "sha256": "f42e80009d4eee59634d76f9ebeac2ecd20fb5070d0b22a782b3f1a10456aeec"
+ },
+ "demo": "_demo",
+ "models": {}
+}

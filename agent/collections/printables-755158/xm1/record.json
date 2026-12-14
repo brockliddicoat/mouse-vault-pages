@@ -1,0 +1,93 @@
+{
+  "generated": "2026-11-14T01:27:50.484888+00:00",
+  "collection": "printables-755158",
+  "form": "XM1",
+  "step_sha256": "5c27c7a3f9ee453dce50370f57f7f1baa3b9707023b6b23f72478c9aba74c033",
+  "files": [
+    {
+      "source_file_id": "3206116",
+      "form": "XM1",
+      "display_name": "xm1.step",
+      "archive_member": "XM1/xm1.step",
+      "format": "STEP",
+      "bytes": 162065,
+      "sha256": "5c27c7a3f9ee453dce50370f57f7f1baa3b9707023b6b23f72478c9aba74c033",
+      "url": "cad/printables-755158/XM1/xm1.step",
+      "source_created": "2024-02-07T15:14:26.920651+00:00"
+    },
+    {
+      "source_file_id": "3206117",
+      "form": "XM1",
+      "display_name": "Xm1.f3d",
+      "archive_member": "XM1/xm1.f3d",
+      "format": "F3D",
+      "bytes": 501067,
+      "sha256": "900a388aa3e8e384debd35d82f272b2f5d60e6ed57238ba8130b3d9e639754c2",
+      "url": "cad/printables-755158/XM1/xm1.f3d",
+      "source_created": "2024-02-07T15:14:26.929651+00:00"
+    }
+  ],
+  "geometry": {
+    "units": "mm",
+    "axes": "Native STEP X/Y/Z; no manufacturer nose/up orientation is asserted. OpenCascade imports STEP length units into millimetres.",
+    "bounds_mm": {
+      "min": [
+        -33.16166465598057,
+        -61.37146378444271,
+        0.0014447292745065198
+      ],
+      "max": [
+        33.16166465598121,
+        61.49420249088893,
+        37.42940975253412
+      ]
+    },
+    "size_xyz_mm": [
+      66.32332931196179,
+      122.86566627533165,
+      37.42796502325962
+    ],
+    "solids": 1,
+    "shells": 1,
+    "faces": 9,
+    "edges": 24,
+    "vertices": 17,
+    "valid_brep": true,
+    "solid_volume_mm3": 174412.31051377524,
+    "solid_volume_centroid_mm": [
+      0.001971975571572409,
+      -1.368837355484594,
+      14.163047821554628
+    ],
+    "surface_area_mm2": 19412.81118291376,
+    "method": "OpenCascade analytic BRep bounds and mass properties; no mesh conversion, scaling to manufacturer dimensions, smoothing or repair. Solid form volume is not the volume of a production mouse shell."
+  },
+  "step_product_names": [
+    [
+      "xm1v2",
+      "xm1v2 v11"
+    ]
+  ],
+  "step_text_pages": [
+    {
+      "url": "agent/collections/printables-755158/xm1/step-1.md",
+      "first_line": 1,
+      "last_line": 880,
+      "source_bytes": 63971
+    },
+    {
+      "url": "agent/collections/printables-755158/xm1/step-2.md",
+      "first_line": 881,
+      "last_line": 1614,
+      "source_bytes": 63957
+    },
+    {
+      "url": "agent/collections/printables-755158/xm1/step-3.md",
+      "first_line": 1615,
+      "last_line": 2055,
+      "source_bytes": 34137
+    }
+  ],
+  "fusion_reading": "Original editable Fusion 360 archive is provided unchanged. The measured geometry here is from its companion STEP; the F3D feature timeline was not interpreted.",
+  "scope": "Approximate outer shape form. No PCB, screws, hinges, tensioners, shell ribs, production wall thickness or assembly completeness is established."
+}

@@ -1,0 +1,10 @@
+Ninjutso Sora V1 printable exterior by Scout339 (@Scout339_201671)
+https://www.printables.com/model/113133-mouse-shape-tester-megapack
+https://www.printables.com/@Scout339_201671
+
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Scout339 revised the original Sora exterior for printing. The Vault GLB preserves the STL positions and all triangles and interprets the source coordinates as millimetres.
+
+The original STL is unchanged. CC BY-SA 4.0 applies to the GLB and numeric geometry datasets. Keep the attribution, license link and modification notice with copies.

@@ -1,0 +1,93 @@
+{
+  "generated": "2026-11-14T01:27:50.484888+00:00",
+  "collection": "printables-755158",
+  "form": "StarlightSmall",
+  "step_sha256": "84af6833ba7a26026d31a997990344908f8ffd0fadfbe826251a3f725957da17",
+  "files": [
+    {
+      "source_file_id": "3207049",
+      "form": "StarlightSmall",
+      "display_name": "StarlightSmall.step",
+      "archive_member": "StarlightSmall/starlightsmall.step",
+      "format": "STEP",
+      "bytes": 176088,
+      "sha256": "84af6833ba7a26026d31a997990344908f8ffd0fadfbe826251a3f725957da17",
+      "url": "cad/printables-755158/StarlightSmall/starlightsmall.step",
+      "source_created": "2024-02-07T19:15:57.341916+00:00"
+    },
+    {
+      "source_file_id": "3207050",
+      "form": "StarlightSmall",
+      "display_name": "StarlightSmall.f3d",
+      "archive_member": "StarlightSmall/starlightsmall.f3d",
+      "format": "F3D",
+      "bytes": 3328425,
+      "sha256": "13e762e52c473f2830a4847ec472f6146413c9c0edb5c247b54610bc7aa04d88",
+      "url": "cad/printables-755158/StarlightSmall/starlightsmall.f3d",
+      "source_created": "2024-02-07T19:15:57.760356+00:00"
+    }
+  ],
+  "geometry": {
+    "units": "mm",
+    "axes": "Native STEP X/Y/Z; no manufacturer nose/up orientation is asserted. OpenCascade imports STEP length units into millimetres.",
+    "bounds_mm": {
+      "min": [
+        -29.67222334988079,
+        -62.717898861324,
+        -0.018030906863179038
+      ],
+      "max": [
+        29.672223349881136,
+        53.55746822597714,
+        35.69192600613657
+      ]
+    },
+    "size_xyz_mm": [
+      59.34444669976193,
+      116.27536708730113,
+      35.70995691299975
+    ],
+    "solids": 1,
+    "shells": 1,
+    "faces": 8,
+    "edges": 16,
+    "vertices": 10,
+    "valid_brep": true,
+    "solid_volume_mm3": 141532.70197525967,
+    "solid_volume_centroid_mm": [
+      1.6546378074285744e-06,
+      -3.756713758284426,
+      13.811074320793754
+    ],
+    "surface_area_mm2": 16634.72200531661,
+    "method": "OpenCascade analytic BRep bounds and mass properties; no mesh conversion, scaling to manufacturer dimensions, smoothing or repair. Solid form volume is not the volume of a production mouse shell."
+  },
+  "step_product_names": [
+    [
+      "FinalmouseMediumForm",
+      "FinalmouseMediumForm v31"
+    ]
+  ],
+  "step_text_pages": [
+    {
+      "url": "agent/collections/printables-755158/starlight-small/step-1.md",
+      "first_line": 1,
+      "last_line": 863,
+      "source_bytes": 63982
+    },
+    {
+      "url": "agent/collections/printables-755158/starlight-small/step-2.md",
+      "first_line": 864,
+      "last_line": 1582,
+      "source_bytes": 63979
+    },
+    {
+      "url": "agent/collections/printables-755158/starlight-small/step-3.md",
+      "first_line": 1583,
+      "last_line": 2187,
+      "source_bytes": 48127
+    }
+  ],
+  "fusion_reading": "Original editable Fusion 360 archive is provided unchanged. The measured geometry here is from its companion STEP; the F3D feature timeline was not interpreted.",
+  "scope": "Approximate outer shape form. No PCB, screws, hinges, tensioners, shell ribs, production wall thickness or assembly completeness is established."
+}

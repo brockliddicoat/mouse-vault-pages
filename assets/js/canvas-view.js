@@ -1,0 +1,134 @@
+// Use the same geometry, camera, controls and cut plane on devices without WebGL 2.
+// Rasterize only on demand. Limit pixel and texture memory independently of mesh detail.
+import { Matrix3, Matrix4, Plane, FrontSide } from '../../vendor/three.module.js';
+
+const stride = 7;
+
+export class CanvasView {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.context = canvas.getContext('2d');
+    this.textures = new WeakMap();
+    this.vertices = new Float32Array(0);
+  }
+
+  setSize(w, h) {
+    const scale = Math.min(devicePixelRatio, 1.5, Math.sqrt(1100000 / (w * h)));
+    const width = Math.max(1, Math.round(w * scale)), height = Math.max(1, Math.round(h * scale));
+    if (this.frame && width === this.canvas.width && height === this.canvas.height) return;
+    this.canvas.width = width;
+    this.canvas.height = height;
+    this.frame = this.context.createImageData(width, height);
+    this.depth = new Float32Array(width * height);
+  }
+
+  texture(map) {
+    if (!map?.image) return null;
+    if (!this.textures.has(map)) {
+      const image = map.image, canvas = document.createElement('canvas');
+      const scale = Math.min(1, 2048 / Math.max(image.width, image.height));
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+      this.textures.set(map, ctx.getImageData(0, 0, canvas.width, canvas.height));
+    }
+    return this.textures.get(map);
+  }
+
+  render(scene, camera) {
+    scene.updateMatrixWorld();
+    camera.updateMatrixWorld();
+    this.depth.fill(0);
+    this.frame.data.fill(0);
+    scene.traverseVisible(mesh => {
+      if (!mesh.isMesh || mesh.userData.groundShadow) return;
+      const geometry = mesh.geometry;
+      if (!geometry.attributes.position?.count) return;
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      this.project(mesh, camera, materials[0]?.clippingPlanes?.[0]);
+      if (Array.isArray(mesh.material)) {
+        for (const group of geometry.groups) this.draw(geometry, materials[group.materialIndex], group.start, group.count);
+      } else {
+        this.draw(geometry, mesh.material, 0, geometry.index?.count ?? geometry.attributes.position.count);
+      }
+    });
+    this.context.putImageData(this.frame, 0, 0);
+  }
+
+  project(mesh, camera, section) {
+    const {position, normal, uv} = mesh.geometry.attributes;
+    if (this.vertices.length < position.count * stride) this.vertices = new Float32Array(position.count * stride);
+    const vertices = this.vertices, {width, height} = this.frame;
+    const modelView = new Matrix4().multiplyMatrices(camera.matrixWorldInverse, mesh.matrixWorld);
+    const m = new Matrix4().multiplyMatrices(camera.projectionMatrix, modelView).elements;
+    const n = new Matrix3().getNormalMatrix(modelView).elements;
+    const clip = section && new Plane().copy(section).applyMatrix4(mesh.matrixWorld.clone().invert());
+    for (let i = 0, k = 0; i < position.count; i++, k += stride) {
+      const x = position.getX(i), y = position.getY(i), z = position.getZ(i);
+      const w = m[3]*x + m[7]*y + m[11]*z + m[15];
+      const q = w >= camera.near && w <= camera.far ? 1 / w : 0;
+      vertices[k] = (1 + (m[0]*x + m[4]*y + m[8]*z + m[12])*q) * width / 2;
+      vertices[k+1] = (1 - (m[1]*x + m[5]*y + m[9]*z + m[13])*q) * height / 2;
+      vertices[k+2] = q;
+      let shade = 1;
+      if (normal) {
+        const a = normal.getX(i), b = normal.getY(i), c = normal.getZ(i);
+        const nx = n[0]*a+n[3]*b+n[6]*c, ny = n[1]*a+n[4]*b+n[7]*c, nz = n[2]*a+n[5]*b+n[8]*c;
+        const inv = (nz < 0 ? -1 : 1) / (Math.sqrt(nx*nx + ny*ny + nz*nz) || 1);
+        const diffuse = Math.max(0, (-.38*nx + .71*ny + .59*nz)*inv);
+        shade = .43 + .53*diffuse + .075*nz*inv;
+      }
+      // Store attributes divided by camera depth for perspective-correct interpolation.
+      vertices[k+3] = shade * q;
+      vertices[k+4] = clip ? (clip.normal.x*x + clip.normal.y*y + clip.normal.z*z + clip.constant)*q : 0;
+      vertices[k+5] = uv ? uv.getX(i)*q : 0;
+      vertices[k+6] = uv ? uv.getY(i)*q : 0;
+    }
+  }
+
+  draw(geometry, material, start, count) {
+    if (!material?.visible) return;
+    const {width, height, data} = this.frame, depth = this.depth, v = this.vertices;
+    const index = geometry.index?.array, tex = this.texture(material.map);
+    const color = material.color.getHex(), r = color >> 16, g = color >> 8 & 255, b = color & 255;
+    for (let i = start; i + 2 < start + count; i += 3) {
+      const a0 = (index ? index[i] : i)*stride, a1 = (index ? index[i+1] : i+1)*stride, a2 = (index ? index[i+2] : i+2)*stride;
+      if (!v[a0+2] || !v[a1+2] || !v[a2+2]) continue;
+      if (v[a0+4] < 0 && v[a1+4] < 0 && v[a2+4] < 0) continue;
+      const x0 = v[a0], x1 = v[a1], x2 = v[a2], y0 = v[a0+1], y1 = v[a1+1], y2 = v[a2+1];
+      const area = (x1-x0)*(y2-y0) - (y1-y0)*(x2-x0);
+      if (!area || (material.side === FrontSide && area > 0)) continue;
+      const left = Math.max(0, Math.ceil(Math.min(x0,x1,x2)-.5));
+      const right = Math.min(width-1, Math.floor(Math.max(x0,x1,x2)-.5));
+      const top = Math.max(0, Math.ceil(Math.min(y0,y1,y2)-.5));
+      const bottom = Math.min(height-1, Math.floor(Math.max(y0,y1,y2)-.5));
+      if (right < left || bottom < top) continue;
+      const dx1 = (y2-y0)/area, dy1 = (x0-x2)/area, dx2 = (y0-y1)/area, dy2 = (x1-x0)/area;
+      for (let y = top; y <= bottom; y++) {
+        let l1 = (left+.5-x0)*dx1 + (y+.5-y0)*dy1, l2 = (left+.5-x0)*dx2 + (y+.5-y0)*dy2;
+        for (let x = left; x <= right; x++, l1 += dx1, l2 += dx2) {
+          const l0 = 1-l1-l2;
+          if (l0 < -1e-7 || l1 < -1e-7 || l2 < -1e-7) continue;
+          const p = y*width+x, q = l0*v[a0+2] + l1*v[a1+2] + l2*v[a2+2];
+          if (q <= depth[p] || l0*v[a0+4]+l1*v[a1+4]+l2*v[a2+4] < 0) continue;
+          depth[p] = q;
+          const shade = (l0*v[a0+3] + l1*v[a1+3] + l2*v[a2+3])/q;
+          let red = r, green = g, blue = b;
+          if (tex) {
+            const u = (l0*v[a0+5]+l1*v[a1+5]+l2*v[a2+5])/q;
+            const t = (l0*v[a0+6]+l1*v[a1+6]+l2*v[a2+6])/q;
+            const pixel = 4*(Math.floor((t-Math.floor(t))*tex.height)*tex.width + Math.floor((u-Math.floor(u))*tex.width));
+            red = tex.data[pixel];
+            green = tex.data[pixel+1];
+            blue = tex.data[pixel+2];
+          }
+          data[4*p] = red*shade;
+          data[4*p+1] = green*shade;
+          data[4*p+2] = blue*shade;
+          data[4*p+3] = 255;
+        }
+      }
+    }
+  }
+}

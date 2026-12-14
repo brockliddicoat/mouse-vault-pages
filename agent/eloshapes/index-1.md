@@ -1,0 +1,466 @@
+Generated: 2026-11-16T20:09:11.647655+00:00
+
+# Complete EloShapes website import — 742 models
+
+All **742 EloShapes model entries** from the original saved website are accounted for, across **329 distinct geometry files**. The 556-entry scan category alone is not the full EloShapes import.
+
+| Original geometry classification | Entries | Current location |
+|---|---:|---|
+| Exterior scan | 556 | AI-only exterior archive |
+| Housings / parts | 104 | Main catalog, partially complete |
+| Modeled internals / PCB | 82 | Main catalog, almost complete |
+| **Total** | **742** | **All linked below** |
+
+This is an AI navigation index; it does not add entries to human browsing. Names can share geometry files. Historical named-variant mappings are preserved and are not independently verified. Follow each report for measurements, numeric views, provenance and actual triangle coordinates.
+
+Coverage is the first website import at source revision `427a84076d33f092cbd327e1db8db4ac79bea4a5`. That importer excluded the minor brands folder. This comparison does not establish the contents of the separate original-download archive or the current upstream EloShapes collection.
+
+[JSON catalog](catalog.json) · [Reconciliation](reconciliation.json) · [Changes](CHANGELOG.md) · [Main agent index](../index.md)
+
+- `aim1-shigure` | AIM1 Shigure | AIM1 | exterior scan | ../../agent/scans/aim1-shigure.md
+- `aim1-vela` | AIM1 Vela | AIM1 | housings / parts | ../../agent/aim1-vela.md
+- `akko-dash-master` | Akko Dash Master | Akko | exterior scan | ../../agent/scans/akko-dash-master.md
+- `akko-dash-max` | Akko Dash Max | Akko | exterior scan | ../../agent/scans/akko-dash-max.md
+- `akko-dash-pro` | Akko Dash Pro | Akko | exterior scan | ../../agent/scans/akko-dash-pro.md
+- `akko-dash-ultra` | Akko Dash Ultra | Akko | exterior scan | ../../agent/scans/akko-dash-ultra.md
+- `akko-echo-master` | Akko Echo Master | Akko | exterior scan | ../../agent/scans/akko-echo-master.md
+- `akko-echo-ultra` | Akko Echo Ultra | Akko | exterior scan | ../../agent/scans/akko-echo-ultra.md
+- `akko-framer-max` | Akko Framer Max | Akko | housings / parts | ../../agent/akko-framer-max.md
+- `akko-framer-ultra` | Akko Framer Ultra | Akko | housings / parts | ../../agent/akko-framer-ultra.md
+- `akko-nest` | Akko Nest | Akko | exterior scan | ../../agent/scans/akko-nest.md
+- `akko-pulse-01` | Akko Pulse 01 | Akko | exterior scan | ../../agent/scans/akko-pulse-01.md
+- `angry-miao-am-infinity-mouse` | Angry Miao AM Infinity Mouse | Angry Miao | exterior scan | ../../agent/scans/angry-miao-am-infinity-mouse.md
+- `angry-miao-am-infinity-mouse-100-r2` | Angry Miao AM Infinity Mouse .100 R2 | Angry Miao | exterior scan | ../../agent/scans/angry-miao-am-infinity-mouse-100-r2.md
+- `angry-miao-am-infinity-97` | Angry Miao AM Infinity Mouse .97 | Angry Miao | exterior scan | ../../agent/scans/angry-miao-am-infinity-97.md
+- `arbiter-studio-akitsu-medium` | Arbiter Studio Akitsu Medium | Arbiter Studio | housings / parts | ../../agent/arbiter-studio-akitsu-medium.md
+- `asus-rog-gladius-iv-ace` | ASUS ROG Gladius IV Ace | ASUS | housings / parts | ../../agent/asus-rog-gladius-iv-ace.md
+- `asus-rog-harpe-ace` | ASUS ROG Harpe Ace | ASUS | housings / parts | ../../agent/asus-rog-harpe-ace.md
+- `asus-rog-harpe-ace-extreme` | ASUS ROG Harpe Ace Extreme | ASUS | housings / parts | ../../agent/asus-rog-harpe-ace-extreme.md
+- `asus-rog-harpe-ace-mini` | ASUS ROG Harpe Ace Mini | ASUS | housings / parts | ../../agent/asus-rog-harpe-ace-mini.md
+- `asus-rog-harpe-ii-ace` | ASUS ROG Harpe II Ace | ASUS | exterior scan | ../../agent/scans/asus-rog-harpe-ii-ace.md
+- `asus-rog-harpe-ii-extreme-edition-20` | ASUS ROG Harpe II Extreme Edition 20 | ASUS | exterior scan | ../../agent/scans/asus-rog-harpe-ii-extreme-edition-20.md
+- `asus-rog-keris-ii-ace` | ASUS ROG Keris II Ace | ASUS | exterior scan | ../../agent/scans/asus-rog-keris-ii-ace.md
+- `asus-rog-keris-ii-origin` | ASUS ROG Keris II Origin | ASUS | exterior scan | ../../agent/scans/asus-rog-keris-ii-origin.md
+- `asus-rog-spatha` | ASUS ROG Spatha | ASUS | housings / parts | ../../agent/asus-rog-spatha.md
+- `asus-rog-spatha-x` | ASUS ROG Spatha X | ASUS | housings / parts | ../../agent/asus-rog-spatha-x.md
+- `asus-rog-spatha-x-65k` | ASUS ROG Spatha X 65K | ASUS | housings / parts | ../../agent/asus-rog-spatha-x-65k.md
+- `atk-a9` | ATK A9 | ATK | exterior scan | ../../agent/scans/atk-a9.md
+- `atk-a9-air` | ATK A9 Air | ATK | exterior scan | ../../agent/scans/atk-a9-air.md
+- `atk-a9-air-plus` | ATK A9 Air+ | ATK | exterior scan | ../../agent/scans/atk-a9-air-plus.md
+- `atk-a9-mini` | ATK A9 Mini | ATK | exterior scan | ../../agent/scans/atk-a9-mini.md
+- `atk-a9-mini-plus` | ATK A9 Mini+ | ATK | exterior scan | ../../agent/scans/atk-a9-mini-plus.md
+- `atk-a9-mini-plus-chronicle-edition` | ATK A9 Mini+ Chronicle Edition | ATK | exterior scan | ../../agent/scans/atk-a9-mini-plus-chronicle-edition.md
+- `atk-a9-nb-ultra` | ATK A9 NB Ultra | ATK | exterior scan | ../../agent/scans/atk-a9-nb-ultra.md
+- `atk-a9-plus` | ATK A9 Plus | ATK | exterior scan | ../../agent/scans/atk-a9-plus.md
+- `atk-a9-pro` | ATK A9 Pro | ATK | exterior scan | ../../agent/scans/atk-a9-pro.md
+- `atk-a9-pro-max` | ATK A9 Pro Max | ATK | exterior scan | ../../agent/scans/atk-a9-pro-max.md
+- `atk-a9-se` | ATK A9 SE | ATK | exterior scan | ../../agent/scans/atk-a9-se.md
+- `atk-a9-ultimate` | ATK A9 Ultimate | ATK | exterior scan | ../../agent/scans/atk-a9-ultimate.md
+- `atk-a9-ultimate-plus` | ATK A9 Ultimate+ | ATK | exterior scan | ../../agent/scans/atk-a9-ultimate-plus.md
+- `atk-a9-ultimate-plus-magnetic-charging` | ATK A9 Ultimate+ (Magnetic Charging) | ATK | exterior scan | ../../agent/scans/atk-a9-ultimate-plus-magnetic-charging.md
+- `atk-a9-ultra` | ATK A9 Ultra | ATK | exterior scan | ../../agent/scans/atk-a9-ultra.md
+- `atk-a9-ultra-max-2-0` | ATK A9 Ultra Max 2.0 | ATK | exterior scan | ../../agent/scans/atk-a9-ultra-max-2-0.md
+- `atk-duckbill` | ATK Duckbill | ATK | exterior scan | ../../agent/scans/atk-duckbill.md
+- `atk-f1-extreme` | ATK F1 Extreme | ATK | exterior scan | ../../agent/scans/atk-f1-extreme.md
+- `atk-f1-pro` | ATK F1 Pro | ATK | exterior scan | ../../agent/scans/atk-f1-pro.md
+- `atk-f1-pro-max` | ATK F1 Pro Max | ATK | exterior scan | ../../agent/scans/atk-f1-pro-max.md
+- `atk-f1-ultimate` | ATK F1 Ultimate | ATK | exterior scan | ../../agent/scans/atk-f1-ultimate.md
+- `atk-f1-v2-extreme` | ATK F1 V2 Extreme | ATK | exterior scan | ../../agent/scans/atk-f1-v2-extreme.md
+- `atk-f1-v2-ultimate` | ATK F1 V2 Ultimate | ATK | exterior scan | ../../agent/scans/atk-f1-v2-ultimate.md
+- `atk-f1-v2-ultra-max` | ATK F1 V2 Ultra Max | ATK | exterior scan | ../../agent/scans/atk-f1-v2-ultra-max.md
+- `atk-f1-v3-extreme-plus` | ATK F1 V3 Extreme+ | ATK | exterior scan | ../../agent/scans/atk-f1-v3-extreme-plus.md
+- `atk-f1-v3-ultimate-plus` | ATK F1 V3 Ultimate+ | ATK | exterior scan | ../../agent/scans/atk-f1-v3-ultimate-plus.md
+- `atk-f1-v3-ultimate-plus-frosted-edition` | ATK F1 V3 Ultimate+ (Frosted Edition) | ATK | exterior scan | ../../agent/scans/atk-f1-v3-ultimate-plus-frosted-edition.md
+- `atk-fierce-x` | ATK Fierce X | ATK | exterior scan | ../../agent/scans/atk-fierce-x.md
+- `atk-ghost-extreme` | ATK GHOST Extreme | ATK | exterior scan | ../../agent/scans/atk-ghost-extreme.md
+- `atk-ghost-extreme-plus` | ATK GHOST Extreme+ | ATK | exterior scan | ../../agent/scans/atk-ghost-extreme-plus.md
+- `atk-ghost-ultimate` | ATK GHOST Ultimate | ATK | exterior scan | ../../agent/scans/atk-ghost-ultimate.md
+- `atk-ghost-ultimate-plus` | ATK GHOST Ultimate+ | ATK | exterior scan | ../../agent/scans/atk-ghost-ultimate-plus.md
+- `atk-phantom-ultimate` | ATK Phantom Ultimate | ATK | exterior scan | ../../agent/scans/atk-phantom-ultimate.md
+- `atk-u2` | ATK U2 | ATK | exterior scan | ../../agent/scans/atk-u2.md
+- `atk-u2-mini` | ATK U2 Mini | ATK | exterior scan | ../../agent/scans/atk-u2-mini.md
+- `atk-u2-plus` | ATK U2 Plus | ATK | exterior scan | ../../agent/scans/atk-u2-plus.md
+- `atk-u2-pro` | ATK U2 Pro | ATK | exterior scan | ../../agent/scans/atk-u2-pro.md
+- `atk-u2-pro-max` | ATK U2 Pro Max | ATK | exterior scan | ../../agent/scans/atk-u2-pro-max.md
+- `atk-u2-se` | ATK U2 SE | ATK | exterior scan | ../../agent/scans/atk-u2-se.md
+- `atk-u2-ultimate` | ATK U2 Ultimate | ATK | exterior scan | ../../agent/scans/atk-u2-ultimate.md
+- `atk-u2-ultra` | ATK U2 Ultra | ATK | exterior scan | ../../agent/scans/atk-u2-ultra.md
+- `atk-u2-v2-mini` | ATK U2 V2 Mini | ATK | exterior scan | ../../agent/scans/atk-u2-v2-mini.md
+- `atk-u2-v2-ultimate` | ATK U2 V2 Ultimate | ATK | exterior scan | ../../agent/scans/atk-u2-v2-ultimate.md
+- `atk-x1` | ATK X1 | ATK | exterior scan | ../../agent/scans/atk-x1.md
+- `atk-x1-pro` | ATK X1 Pro | ATK | exterior scan | ../../agent/scans/atk-x1-pro.md
+- `atk-x1-pro-max` | ATK X1 Pro Max | ATK | exterior scan | ../../agent/scans/atk-x1-pro-max.md
+- `atk-x1-s` | ATK X1 S | ATK | exterior scan | ../../agent/scans/atk-x1-s.md
+- `atk-x1-se` | ATK X1 SE | ATK | exterior scan | ../../agent/scans/atk-x1-se.md
+- `atk-x1-ultimate` | ATK X1 Ultimate | ATK | exterior scan | ../../agent/scans/atk-x1-ultimate.md
+- `atk-x1-ultra` | ATK X1 Ultra | ATK | exterior scan | ../../agent/scans/atk-x1-ultra.md
+- `atk-x1-v2-air-plus` | ATK X1 V2 Air+ | ATK | exterior scan | ../../agent/scans/atk-x1-v2-air-plus.md
+- `atk-x1-v2-extreme` | ATK X1 V2 Extreme | ATK | exterior scan | ../../agent/scans/atk-x1-v2-extreme.md
+- `atk-x1-v2-extreme-plus` | ATK X1 V2 Extreme+ | ATK | exterior scan | ../../agent/scans/atk-x1-v2-extreme-plus.md
+- `atk-x1-v2-ultimate` | ATK X1 V2 Ultimate | ATK | exterior scan | ../../agent/scans/atk-x1-v2-ultimate.md
+- `atk-x1-v2-ultimate-plus` | ATK X1 V2 Ultimate+ | ATK | exterior scan | ../../agent/scans/atk-x1-v2-ultimate-plus.md
+- `atk-x1-v2-ultra-max` | ATK X1 V2 Ultra Max | ATK | exterior scan | ../../agent/scans/atk-x1-v2-ultra-max.md
+- `atk-y9-pro-max` | ATK Y9 Pro Max | ATK | exterior scan | ../../agent/scans/atk-y9-pro-max.md
+- `atk-y9-ultimate` | ATK Y9 Ultimate | ATK | exterior scan | ../../agent/scans/atk-y9-ultimate.md
+- `atk-z1-pro` | ATK Z1 Pro | ATK | exterior scan | ../../agent/scans/atk-z1-pro.md
+- `atk-z1-pro-max` | ATK Z1 Pro Max | ATK | exterior scan | ../../agent/scans/atk-z1-pro-max.md
+- `atk-z1-ultra` | ATK Z1 Ultra | ATK | exterior scan | ../../agent/scans/atk-z1-ultra.md
+- `atk-z1-v2-ultimate` | ATK Z1 V2 Ultimate | ATK | exterior scan | ../../agent/scans/atk-z1-v2-ultimate.md
+- `atk-z1-v2-ultimate-plus` | ATK Z1 V2 Ultimate+ | ATK | exterior scan | ../../agent/scans/atk-z1-v2-ultimate-plus.md
+- `atk-zero` | ATK Zero | ATK | exterior scan | ../../agent/scans/atk-zero.md
+- `atk-zero-extreme` | ATK Zero Extreme | ATK | exterior scan | ../../agent/scans/atk-zero-extreme.md
+- `atk-zero-extreme-plus` | ATK Zero Extreme+ | ATK | exterior scan | ../../agent/scans/atk-zero-extreme-plus.md
+- `atk-zero-plus` | ATK Zero+ | ATK | exterior scan | ../../agent/scans/atk-zero-plus.md
+- `attack-shark-f1-air` | Attack Shark F1 Air | Attack Shark | housings / parts | ../../agent/attack-shark-f1-air.md
+- `attack-shark-g3` | Attack Shark G3 | Attack Shark | housings / parts | ../../agent/attack-shark-g3.md
+- `attack-shark-g3-pro` | Attack Shark G3 Pro | Attack Shark | housings / parts | ../../agent/attack-shark-g3-pro.md
+- `attack-shark-mega-b2` | Attack Shark Mega B2 | Attack Shark | housings / parts | ../../agent/attack-shark-mega-b2.md
+- `attack-shark-r1` | Attack Shark R1 | Attack Shark | housings / parts | ../../agent/attack-shark-r1.md
+- `attack-shark-r11-ultra` | Attack Shark R11 Ultra | Attack Shark | housings / parts | ../../agent/attack-shark-r11-ultra.md
+- `attack-shark-r2` | Attack Shark R2 | Attack Shark | exterior scan | ../../agent/scans/attack-shark-r2.md
+- `attack-shark-r3` | Attack Shark R3 | Attack Shark | exterior scan | ../../agent/scans/attack-shark-r3.md
+- `attack-shark-r5-turbo` | Attack Shark R5 Turbo | Attack Shark | modeled internals / PCB | ../../agent/attack-shark-r5-turbo.md
+- `attack-shark-r5-ultra` | Attack Shark R5 Ultra | Attack Shark | modeled internals / PCB | ../../agent/attack-shark-r5-ultra.md
+- `attack-shark-r6` | Attack Shark R6 | Attack Shark | exterior scan | ../../agent/scans/attack-shark-r6.md
+- `attack-shark-rs3-ultra` | Attack Shark RS3 Ultra | Attack Shark | housings / parts | ../../agent/attack-shark-rs3-ultra.md
+- `attack-shark-rs6-ultra` | Attack Shark RS6 Ultra | Attack Shark | housings / parts | ../../agent/attack-shark-rs6-ultra.md
+- `attack-shark-v2-air` | Attack Shark V2 Air | Attack Shark | housings / parts | ../../agent/attack-shark-v2-air.md
+- `attack-shark-v3` | Attack Shark V3 | Attack Shark | housings / parts | ../../agent/attack-shark-v3.md
+- `attack-shark-v5` | Attack Shark V5 | Attack Shark | housings / parts | ../../agent/attack-shark-v5.md
+- `attack-shark-v6` | Attack Shark V6 | Attack Shark | housings / parts | ../../agent/attack-shark-v6.md
+- `attack-shark-v8` | Attack Shark V8 | Attack Shark | housings / parts | ../../agent/attack-shark-v8.md
+- `attack-shark-x1` | Attack Shark X1 | Attack Shark | housings / parts | ../../agent/attack-shark-x1.md
+- `attack-shark-x11` | Attack Shark X11 | Attack Shark | modeled internals / PCB | ../../agent/attack-shark-x11.md
+- `attack-shark-x11-pro-v2` | Attack Shark X11 Pro V2 | Attack Shark | housings / parts | ../../agent/attack-shark-x11-pro-v2.md
+- `attack-shark-x11-se` | Attack Shark X11 SE | Attack Shark | modeled internals / PCB | ../../agent/attack-shark-x11-se.md
+- `attack-shark-x11-ultra` | Attack Shark X11 Ultra | Attack Shark | modeled internals / PCB | ../../agent/attack-shark-x11-ultra.md
+- `attack-shark-x3` | Attack Shark X3 | Attack Shark | housings / parts | ../../agent/attack-shark-x3.md
+- `attack-shark-x3-max` | Attack Shark X3 Max | Attack Shark | housings / parts | ../../agent/attack-shark-x3-max.md
+- `attack-shark-x3-pro` | Attack Shark X3 Pro | Attack Shark | housings / parts | ../../agent/attack-shark-x3-pro.md
+- `attack-shark-x6` | Attack Shark X6 | Attack Shark | housings / parts | ../../agent/attack-shark-x6.md
+- `attack-shark-x8-plus` | Attack Shark X8 Plus | Attack Shark | housings / parts | ../../agent/attack-shark-x8-plus.md
+- `attack-shark-x8-pro` | Attack Shark X8 Pro | Attack Shark | housings / parts | ../../agent/attack-shark-x8-pro.md
+- `attack-shark-x8-se` | Attack Shark X8 SE | Attack Shark | housings / parts | ../../agent/attack-shark-x8-se.md
+- `attack-shark-x8-ultimate` | Attack Shark X8 Ultimate | Attack Shark | housings / parts | ../../agent/attack-shark-x8-ultimate.md
+- `attack-shark-x8-ultra` | Attack Shark X8 Ultra | Attack Shark | housings / parts | ../../agent/attack-shark-x8-ultra.md
+- `aula-kunlun-l5` | AULA Kunlun L5 | AULA | modeled internals / PCB | ../../agent/aula-kunlun-l5.md
+- `aula-kunlun-x5` | AULA Kunlun X5 | AULA | housings / parts | ../../agent/aula-kunlun-x5.md
+- `be-quiet-dark-perk-ergo` | be quiet! Dark Perk Ergo | be quiet! | exterior scan | ../../agent/scans/be-quiet-dark-perk-ergo.md
+- `be-quiet-dark-perk-sym` | be quiet! Dark Perk Sym | be quiet! | housings / parts | ../../agent/be-quiet-dark-perk-sym.md
+- `cherry-xtrfy-m64-pro-8k-wireless` | Cherry Xtrfy M64 Pro 8K Wireless | Cherry Xtrfy | exterior scan | ../../agent/scans/cherry-xtrfy-m64-pro-8k-wireless.md
+- `cherry-xtrfy-m64-wireless` | Cherry Xtrfy M64 Wireless | Cherry Xtrfy | exterior scan | ../../agent/scans/cherry-xtrfy-m64-wireless.md
+- `cherry-xtrfy-m68-pro-8k-wireless` | Cherry Xtrfy M68 Pro 8K Wireless | Cherry Xtrfy | exterior scan | ../../agent/scans/cherry-xtrfy-m68-pro-8k-wireless.md
+- `cherry-xtrfy-m68-wireless` | Cherry Xtrfy M68 Wireless | Cherry Xtrfy | exterior scan | ../../agent/scans/cherry-xtrfy-m68-wireless.md
+- `corsair-harpoon-v2-wireless` | Corsair Harpoon v2 Wireless | Corsair | exterior scan | ../../agent/scans/corsair-harpoon-v2-wireless.md
+- `corsair-sabre-v2-pro` | Corsair Sabre v2 Pro | Corsair | exterior scan | ../../agent/scans/corsair-sabre-v2-pro.md
+- `corsair-sabre-v2-pro-cf` | Corsair Sabre v2 Pro CF | Corsair | exterior scan | ../../agent/scans/corsair-sabre-v2-pro-cf.md
+- `corsair-sabre-v2-pro-mg` | Corsair Sabre v2 Pro MG | Corsair | exterior scan | ../../agent/scans/corsair-sabre-v2-pro-mg.md
+- `corsair-sabre-v3-pro-purevector` | Corsair Sabre v3 Pro PureVector | Corsair | housings / parts | ../../agent/corsair-sabre-v3-pro-purevector.md
+- `corsair-sabre-v3-pro-purevector-cf` | Corsair Sabre v3 Pro PureVector CF | Corsair | housings / parts | ../../agent/corsair-sabre-v3-pro-purevector-cf.md
+- `corsair-sabre-v3-pro-purevector-cf-ergo` | Corsair Sabre v3 Pro PureVector CF Ergo | Corsair | housings / parts | ../../agent/corsair-sabre-v3-pro-purevector-cf-ergo.md
+- `corsair-sabre-v3-pro-purevector-ergo` | Corsair Sabre v3 Pro PureVector Ergo | Corsair | housings / parts | ../../agent/corsair-sabre-v3-pro-purevector-ergo.md
+- `corsair-sabre-v3-pro-purevector-mg` | Corsair Sabre v3 Pro PureVector MG | Corsair | housings / parts | ../../agent/corsair-sabre-v3-pro-purevector-mg.md
+- `corsair-sabre-v3-pro-purevector-mg-ergo` | Corsair Sabre v3 Pro PureVector MG Ergo | Corsair | housings / parts | ../../agent/corsair-sabre-v3-pro-purevector-mg-ergo.md
+- `crdrako-ko-one` | CRDRAKO KO-ONE | CRDRAKO | exterior scan | ../../agent/scans/crdrako-ko-one.md
+- `dareu-a950-air` | Dareu A950 Air | Dareu | exterior scan | ../../agent/scans/dareu-a950-air.md
+- `darmoshark-m3` | Darmoshark M3 | Darmoshark | exterior scan | ../../agent/scans/darmoshark-m3.md
+- `darmoshark-m3-4k` | Darmoshark M3 4K | Darmoshark | exterior scan | ../../agent/scans/darmoshark-m3-4k.md
+- `darmoshark-m3-pro` | Darmoshark M3 Pro | Darmoshark | exterior scan | ../../agent/scans/darmoshark-m3-pro.md
+- `darmoshark-m3-pro-max` | Darmoshark M3 Pro Max | Darmoshark | exterior scan | ../../agent/scans/darmoshark-m3-pro-max.md
+- `darmoshark-m3-ultra` | Darmoshark M3 Ultra | Darmoshark | exterior scan | ../../agent/scans/darmoshark-m3-ultra.md
+- `darmoshark-m3-v2` | Darmoshark M3 V2 | Darmoshark | exterior scan | ../../agent/scans/darmoshark-m3-v2.md
+- `darmoshark-m3-xs` | Darmoshark M3 XS | Darmoshark | housings / parts | ../../agent/darmoshark-m3-xs.md
+- `darmoshark-m3-xs-pro` | Darmoshark M3 XS Pro | Darmoshark | housings / parts | ../../agent/darmoshark-m3-xs-pro.md
+- `darmoshark-m3s` | Darmoshark M3S | Darmoshark | housings / parts | ../../agent/darmoshark-m3s.md
+- `darmoshark-m3s-max` | Darmoshark M3S MAX | Darmoshark | housings / parts | ../../agent/darmoshark-m3s-max.md
+- `darmoshark-m3s-pro` | Darmoshark M3S Pro | Darmoshark | housings / parts | ../../agent/darmoshark-m3s-pro.md
+- `darmoshark-m5` | Darmoshark M5 | Darmoshark | housings / parts | ../../agent/darmoshark-m5.md
+- `darmoshark-m5-air` | Darmoshark M5 Air | Darmoshark | housings / parts | ../../agent/darmoshark-m5-air.md
+- `darmoshark-m5-air-v2` | Darmoshark M5 Air V2 | Darmoshark | housings / parts | ../../agent/darmoshark-m5-air-v2.md
+- `darmoshark-m5-pro` | Darmoshark M5 Pro | Darmoshark | housings / parts | ../../agent/darmoshark-m5-pro.md
+- `darmoshark-m5-v2` | Darmoshark M5 V2 | Darmoshark | housings / parts | ../../agent/darmoshark-m5-v2.md
+- `delux-m800-ultra` | Delux M800 Ultra | Delux | exterior scan | ../../agent/scans/delux-m800-ultra.md
+- `drunkdeer-glacier-x` | DrunkDeer Glacier X | DrunkDeer | exterior scan | ../../agent/scans/drunkdeer-glacier-x.md
+- `endgame-gear-op1` | Endgame Gear OP1 | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-op1.md
+- `endgame-gear-op1-8k` | Endgame Gear OP1 8k | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-op1-8k.md
+- `endgame-gear-op1-8k-purple` | Endgame Gear OP1 8k Purple | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-op1-8k-purple.md
+- `endgame-gear-op1-8k-v2` | Endgame Gear OP1 8k v2 | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-op1-8k-v2.md
+- `endgame-gear-op1-rgb` | Endgame Gear OP1 RGB | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-op1-rgb.md
+- `endgame-gear-op1w-4k` | Endgame Gear OP1w 4k | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-op1w-4k.md
+- `endgame-gear-op1w-4k-v2` | Endgame Gear OP1w 4k v2 | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-op1w-4k-v2.md
+- `endgame-gear-op1we` | Endgame Gear OP1we | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-op1we.md
+- `endgame-gear-xm1` | Endgame Gear XM1 | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-xm1.md
+- `endgame-gear-xm1-rgb` | Endgame Gear XM1 RGB | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-xm1-rgb.md
+- `endgame-gear-xm1r` | Endgame Gear XM1r | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-xm1r.md
+- `endgame-gear-xm2-8k` | Endgame Gear XM2 8k | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-xm2-8k.md
+- `endgame-gear-xm2-8k-v2` | Endgame Gear XM2 8k v2 | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-xm2-8k-v2.md
+- `endgame-gear-xm2w` | Endgame Gear XM2w | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-xm2w.md
+- `endgame-gear-xm2w-4k` | Endgame Gear XM2w 4k | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-xm2w-4k.md
+- `endgame-gear-xm2w-4k-v2` | Endgame Gear XM2w 4k v2 | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-xm2w-4k-v2.md
+- `endgame-gear-xm2we` | Endgame Gear XM2we | Endgame Gear | exterior scan | ../../agent/scans/endgame-gear-xm2we.md
+- `epomaker-carbon-x` | Epomaker Carbon X | Epomaker | exterior scan | ../../agent/scans/epomaker-carbon-x.md
+- `epomaker-carbonis` | Epomaker Carbonis | Epomaker | exterior scan | ../../agent/scans/epomaker-carbonis.md
+- `epomaker-click` | Epomaker Click | Epomaker | exterior scan | ../../agent/scans/epomaker-click.md
+- `epomaker-click-lite` | Epomaker Click Lite | Epomaker | exterior scan | ../../agent/scans/epomaker-click-lite.md
+- `epomaker-em3` | Epomaker EM3 | Epomaker | exterior scan | ../../agent/scans/epomaker-em3.md
+- `epomaker-nex-lite` | Epomaker Nex Lite | Epomaker | exterior scan | ../../agent/scans/epomaker-nex-lite.md
+- `epomaker-nex-pro` | Epomaker Nex Pro | Epomaker | exterior scan | ../../agent/scans/epomaker-nex-pro.md
+- `fantech-aria-e` | Fantech Aria E | Fantech | housings / parts | ../../agent/fantech-aria-e.md
+- `fantech-aria-ii` | Fantech Aria II | Fantech | housings / parts | ../../agent/fantech-aria-ii.md
+- `fantech-aria-ii-pro` | Fantech Aria II Pro | Fantech | housings / parts | ../../agent/fantech-aria-ii-pro.md
+- `fantech-helios-ii-pro` | Fantech Helios II Pro | Fantech | housings / parts | ../../agent/fantech-helios-ii-pro.md
+- `fantech-helios-ii-pro-s` | Fantech Helios II Pro S | Fantech | housings / parts | ../../agent/fantech-helios-ii-pro-s.md
+- `fantech-tanto` | Fantech Tanto | Fantech | housings / parts | ../../agent/fantech-tanto.md
+- `fantech-tanto-e` | Fantech Tanto E | Fantech | housings / parts | ../../agent/fantech-tanto-e.md
+- `fantech-tanto-pro` | Fantech Tanto Pro | Fantech | housings / parts | ../../agent/fantech-tanto-pro.md
+- `fantech-tanto-s` | Fantech Tanto S | Fantech | housings / parts | ../../agent/fantech-tanto-s.md
+- `fantech-yari-e` | Fantech Yari E | Fantech | housings / parts | ../../agent/fantech-yari-e.md
+- `fantech-yari-pro` | Fantech Yari Pro | Fantech | housings / parts | ../../agent/fantech-yari-pro.md
+- `finalmouse-starlight-x` | Finalmouse Starlight X | Finalmouse | exterior scan | ../../agent/scans/finalmouse-starlight-x.md
+- `finalmouse-starlight-12-medium` | Finalmouse Starlight-12 Medium | Finalmouse | exterior scan | ../../agent/scans/finalmouse-starlight-12-medium.md
+- `finalmouse-starlight-12-small` | Finalmouse Starlight-12 Small | Finalmouse | exterior scan | ../../agent/scans/finalmouse-starlight-12-small.md
+- `finalmouse-ultralight-2` | Finalmouse Ultralight 2 | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ultralight-2.md
+- `finalmouse-ultralightx-cheetah-s` | Finalmouse UltralightX Cheetah (S) | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ultralightx-cheetah-s.md
+- `finalmouse-ultralightx-lion-m` | Finalmouse UltralightX Lion (M) | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ultralightx-lion-m.md
+- `finalmouse-ultralightx-tiger-l` | Finalmouse UltralightX Tiger (L) | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ultralightx-tiger-l.md
+- `finalmouse-ultralightx-competition-classic` | Finalmouse ULX Competition Classic | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ultralightx-competition-classic.md
+- `finalmouse-ultralightx-competition-medium` | Finalmouse ULX Competition Medium | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ultralightx-competition-medium.md
+- `finalmouse-ultralightx-competition-small` | Finalmouse ULX Competition Small | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ultralightx-competition-small.md
+- `finalmouse-ulx-frostlord-classic` | Finalmouse ULX Frostlord Classic | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ulx-frostlord-classic.md
+- `finalmouse-ulx-frostlord-medium` | Finalmouse ULX Frostlord Medium | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ulx-frostlord-medium.md
+- `finalmouse-ulx-frostlord-small` | Finalmouse ULX Frostlord Small | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ulx-frostlord-small.md
+- `finalmouse-ulx-pro-series-cheetah-s` | Finalmouse ULX Pro Series Cheetah (S) | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ulx-pro-series-cheetah-s.md
+- `finalmouse-ulx-pro-series-lion-m` | Finalmouse ULX Pro Series Lion (M) | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ulx-pro-series-lion-m.md
+- `finalmouse-ulx-pro-series-tiger-l` | Finalmouse ULX Pro Series Tiger (L) | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ulx-pro-series-tiger-l.md
+- `finalmouse-ulx-prophecy-classic` | Finalmouse ULX Prophecy Classic | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ulx-prophecy-classic.md
+- `finalmouse-ulx-prophecy-medium` | Finalmouse ULX Prophecy Medium | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ulx-prophecy-medium.md
+- `finalmouse-ulx-prophecy-small` | Finalmouse ULX Prophecy Small | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ulx-prophecy-small.md
+- `finalmouse-ulx-sakura-classic` | Finalmouse ULX Sakura Classic | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ulx-sakura-classic.md
+- `finalmouse-ulx-sakura-medium` | Finalmouse ULX Sakura Medium | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ulx-sakura-medium.md
+- `finalmouse-ulx-sakura-small` | Finalmouse ULX Sakura Small | Finalmouse | exterior scan | ../../agent/scans/finalmouse-ulx-sakura-small.md
+- `finemax-noah` | FineMax Noah | FineMax | modeled internals / PCB | ../../agent/finemax-noah.md
+- `flick-edge` | Flick Edge | Flick | modeled internals / PCB | ../../agent/flick-edge.md
+- `flick-fire` | Flick Fire | Flick | modeled internals / PCB | ../../agent/flick-fire.md
+- `g-wolves-fenrir-asym-8k` | G-Wolves Fenrir Asym 8K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-fenrir-asym-8k.md
+- `g-wolves-fenrir-max-8k` | G-Wolves Fenrir Max 8K | G-Wolves | housings / parts | ../../agent/g-wolves-fenrir-max-8k.md
+- `g-wolves-fenrir-pro-8k` | G-Wolves Fenrir Pro 8K | G-Wolves | housings / parts | ../../agent/g-wolves-fenrir-pro-8k.md
+- `g-wolves-hsk-plus` | G-Wolves HSK Plus | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-hsk-plus.md
+- `g-wolves-hsk-plus-4k` | G-Wolves HSK Plus 4K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-hsk-plus-4k.md
+- `g-wolves-hsk-plus-lite` | G-Wolves HSK Plus Lite | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-hsk-plus-lite.md
+- `g-wolves-hsk-pro-4k` | G-Wolves HSK Pro 4K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-hsk-pro-4k.md
+- `g-wolves-hsk-pro-ace` | G-Wolves HSK Pro Ace | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-hsk-pro-ace.md
+- `g-wolves-hsk-pro-v2-8k` | G-Wolves HSK Pro V2 8K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-hsk-pro-v2-8k.md
+- `g-wolves-ht-s2-8k` | G-Wolves HT-S2 8K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-ht-s2-8k.md
+- `g-wolves-ht-s2-pro-8k` | G-Wolves HT-S2 Pro 8K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-ht-s2-pro-8k.md
+- `g-wolves-htm-plus-8k` | G-Wolves HTM Plus 8K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-htm-plus-8k.md
+- `g-wolves-htr-pro-8k` | G-Wolves HTR Pro 8K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-htr-pro-8k.md
+- `g-wolves-hts-plus` | G-Wolves HTS Plus | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-hts-plus.md
+- `g-wolves-hts-plus-4k` | G-Wolves HTS Plus 4K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-hts-plus-4k.md
+- `g-wolves-hts-plus-8k` | G-Wolves HTS Plus 8K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-hts-plus-8k.md
+- `g-wolves-hts-plus-pro` | G-Wolves HTS Plus Pro | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-hts-plus-pro.md
+- `g-wolves-hts-ultra-8k` | G-Wolves HTS Ultra 8K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-hts-ultra-8k.md
+- `g-wolves-htx-mini-8k` | G-Wolves HTX Mini 8K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-htx-mini-8k.md
+- `g-wolves-htx-mini-asym` | G-Wolves HTX Mini Asym | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-htx-mini-asym.md
+- `g-wolves-htx-ultra-8k` | G-Wolves HTX Ultra 8K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-htx-ultra-8k.md
+- `g-wolves-lycan-8k` | G-Wolves LYCAN 8K | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-lycan-8k.md
+- `g-wolves-vuk` | G-Wolves VUK | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-vuk.md
+- `g-wolves-warg` | G-Wolves Warg | G-Wolves | modeled internals / PCB | ../../agent/g-wolves-warg.md
+- `glorious-model-o` | Glorious Model O | Glorious | exterior scan | ../../agent/scans/glorious-model-o.md
+- `glorious-model-o-classic` | Glorious Model O Classic | Glorious | exterior scan | ../../agent/scans/glorious-model-o-classic.md
+- `glorious-model-o-wireless` | Glorious Model O Wireless | Glorious | exterior scan | ../../agent/scans/glorious-model-o-wireless.md
+- `hitscan-hyperlight` | Hitscan Hyperlight | Hitscan | exterior scan | ../../agent/scans/hitscan-hyperlight.md
+- `hitscan-hyperlight-x` | Hitscan Hyperlight X | Hitscan | exterior scan | ../../agent/scans/hitscan-hyperlight-x.md
+- `incott-039` | Incott 039 | Incott | exterior scan | ../../agent/scans/incott-039.md
+- `incott-039-pro` | Incott 039 Pro | Incott | exterior scan | ../../agent/scans/incott-039-pro.md
+- `incott-039-sc` | Incott 039 SC | Incott | exterior scan | ../../agent/scans/incott-039-sc.md
+- `incott-g23` | Incott G23 | Incott | exterior scan | ../../agent/scans/incott-g23.md
+- `incott-g23-pro` | Incott G23 Pro | Incott | exterior scan | ../../agent/scans/incott-g23-pro.md
+- `incott-g23-v2` | Incott G23 V2 | Incott | exterior scan | ../../agent/scans/incott-g23-v2.md
+- `incott-g23-v2-pro` | Incott G23 V2 Pro | Incott | exterior scan | ../../agent/scans/incott-g23-v2-pro.md
+- `incott-g23-v2-sc` | Incott G23 V2 SC | Incott | exterior scan | ../../agent/scans/incott-g23-v2-sc.md
+- `incott-ghero` | Incott GHERO | Incott | exterior scan | ../../agent/scans/incott-ghero.md
+- `incott-ghero-pro` | Incott GHERO Pro | Incott | exterior scan | ../../agent/scans/incott-ghero-pro.md
+- `inzone-mouse-a` | INZONE Mouse-A | INZONE | exterior scan | ../../agent/scans/inzone-mouse-a.md
+- `ipi-float` | IPI Float | IPI | modeled internals / PCB | ../../agent/ipi-float.md
+- `ipi-qi-pro` | IPI Qi Pro | IPI | housings / parts | ../../agent/ipi-qi-pro.md
+- `jamesdonkey-rsr5` | JamesDonkey RSR5 | JamesDonkey | modeled internals / PCB | ../../agent/jamesdonkey-rsr5.md
+- `jamesdonkey-rsr5s` | JamesDonkey RSR5s | JamesDonkey | modeled internals / PCB | ../../agent/jamesdonkey-rsr5s.md
+- `jamesdonkey-rsr7` | JamesDonkey RSR7 | JamesDonkey | modeled internals / PCB | ../../agent/jamesdonkey-rsr7.md
+- `jamesdonkey-rsr7-ultra` | JamesDonkey RSR7 Ultra | JamesDonkey | modeled internals / PCB | ../../agent/jamesdonkey-rsr7-ultra.md
+- `jamesdonkey-rsr7s` | JamesDonkey RSR7S | JamesDonkey | modeled internals / PCB | ../../agent/jamesdonkey-rsr7s.md
+- `keychron-bm25` | Keychron  BM25 | Keychron | housings / parts | ../../agent/keychron-bm25.md
+- `keychron-bm22` | Keychron BM22 | Keychron | housings / parts | ../../agent/keychron-bm22.md
+- `keychron-bm24` | Keychron BM24 | Keychron | housings / parts | ../../agent/keychron-bm24.md
+- `keychron-bm27` | Keychron BM27 | Keychron | housings / parts | ../../agent/keychron-bm27.md
+- `keychron-g10-he` | Keychron G10 HE | Keychron | modeled internals / PCB | ../../agent/keychron-g10-he.md
+- `keychron-g3` | Keychron G3 | Keychron | modeled internals / PCB | ../../agent/keychron-g3.md
+- `keychron-g3-cf` | Keychron G3 CF | Keychron | modeled internals / PCB | ../../agent/keychron-g3-cf.md
+- `keychron-g3-he` | Keychron G3 HE | Keychron | modeled internals / PCB | ../../agent/keychron-g3-he.md
+- `keychron-g4` | Keychron G4 | Keychron | modeled internals / PCB | ../../agent/keychron-g4.md
+- `keychron-g5` | Keychron G5 | Keychron | modeled internals / PCB | ../../agent/keychron-g5.md
+- `keychron-g6-he` | Keychron G6 HE | Keychron | modeled internals / PCB | ../../agent/keychron-g6-he.md
+- `keychron-g9-he` | Keychron G9 HE | Keychron | housings / parts | ../../agent/keychron-g9-he.md
+- `keychron-lemokey-g1` | Keychron Lemokey G1 | Keychron | modeled internals / PCB | ../../agent/keychron-lemokey-g1.md
+- `keychron-lemokey-g2` | Keychron Lemokey G2 | Keychron | modeled internals / PCB | ../../agent/keychron-lemokey-g2.md
+- `keychron-m1-wired` | Keychron M1 Wired | Keychron | modeled internals / PCB | ../../agent/keychron-m1-wired.md
+- `keychron-m1-wireless` | Keychron M1 Wireless | Keychron | modeled internals / PCB | ../../agent/keychron-m1-wireless.md
+- `keychron-m2` | Keychron M2 | Keychron | modeled internals / PCB | ../../agent/keychron-m2.md
+- `keychron-m2-4k` | Keychron M2 4K | Keychron | modeled internals / PCB | ../../agent/keychron-m2-4k.md
+- `keychron-m2-8k` | Keychron M2 8K | Keychron | modeled internals / PCB | ../../agent/keychron-m2-8k.md
+- `keychron-m2-mini` | Keychron M2 Mini | Keychron | modeled internals / PCB | ../../agent/keychron-m2-mini.md
+- `keychron-m3` | Keychron M3 | Keychron | modeled internals / PCB | ../../agent/keychron-m3.md
+- `keychron-m3-4k` | Keychron M3 4K | Keychron | modeled internals / PCB | ../../agent/keychron-m3-4k.md
+- `keychron-m3-8k` | Keychron M3 8K | Keychron | modeled internals / PCB | ../../agent/keychron-m3-8k.md
+- `keychron-m3-lite` | Keychron M3 Lite | Keychron | modeled internals / PCB | ../../agent/keychron-m3-lite.md
+- `keychron-m3-mini` | Keychron M3 Mini | Keychron | modeled internals / PCB | ../../agent/keychron-m3-mini.md
+- `keychron-m3-mini-4k` | Keychron M3 Mini 4K | Keychron | modeled internals / PCB | ../../agent/keychron-m3-mini-4k.md
+- `keychron-m3-mini-4k-metal-edition` | Keychron M3 Mini 4K - Metal Edition | Keychron | modeled internals / PCB | ../../agent/keychron-m3-mini-4k-metal-edition.md
+- `keychron-m3-mini-8k` | Keychron M3 Mini 8K | Keychron | modeled internals / PCB | ../../agent/keychron-m3-mini-8k.md
+- `keychron-m4` | Keychron M4 | Keychron | modeled internals / PCB | ../../agent/keychron-m4.md
+- `keychron-m4-4k` | Keychron M4 4K | Keychron | modeled internals / PCB | ../../agent/keychron-m4-4k.md
+- `keychron-m4-8k` | Keychron M4 8K | Keychron | modeled internals / PCB | ../../agent/keychron-m4-8k.md
+- `keychron-m5` | Keychron M5 | Keychron | modeled internals / PCB | ../../agent/keychron-m5.md
+- `keychron-m5-lite` | Keychron M5 Lite | Keychron | modeled internals / PCB | ../../agent/keychron-m5-lite.md
+- `keychron-m6` | Keychron M6 | Keychron | modeled internals / PCB | ../../agent/keychron-m6.md
+- `keychron-m6-4k` | Keychron M6 4K | Keychron | modeled internals / PCB | ../../agent/keychron-m6-4k.md
+- `keychron-m6-8k` | Keychron M6 8K | Keychron | modeled internals / PCB | ../../agent/keychron-m6-8k.md
+- `keychron-m6-lite` | Keychron M6 Lite | Keychron | modeled internals / PCB | ../../agent/keychron-m6-lite.md
+- `keychron-m7` | Keychron M7 | Keychron | modeled internals / PCB | ../../agent/keychron-m7.md
+- `keychron-m7-8k` | Keychron M7 8K | Keychron | modeled internals / PCB | ../../agent/keychron-m7-8k.md
+- `kysona-jupiter-x-ultra` | Kysona Jupiter X Ultra | Kysona | housings / parts | ../../agent/kysona-jupiter-x-ultra.md
+- `lamzu-atlantis-mini` | LAMZU Atlantis Mini | LAMZU | exterior scan | ../../agent/scans/lamzu-atlantis-mini.md
+- `lamzu-atlantis-mini-4k` | LAMZU Atlantis Mini 4K | LAMZU | exterior scan | ../../agent/scans/lamzu-atlantis-mini-4k.md
+- `lamzu-atlantis-mini-champion-edition` | LAMZU Atlantis Mini Champion Edition | LAMZU | exterior scan | ../../agent/scans/lamzu-atlantis-mini-champion-edition.md
+- `lamzu-atlantis-mini-pro` | LAMZU Atlantis Mini Pro | LAMZU | exterior scan | ../../agent/scans/lamzu-atlantis-mini-pro.md
+- `lamzu-inca` | LAMZU Inca | LAMZU | exterior scan | ../../agent/scans/lamzu-inca.md
+- `lamzu-maya` | LAMZU Maya | LAMZU | exterior scan | ../../agent/scans/lamzu-maya.md
+- `lamzu-maya-4k` | LAMZU Maya 4K | LAMZU | exterior scan | ../../agent/scans/lamzu-maya-4k.md
+- `lamzu-maya-champion-edition` | LAMZU Maya Champion Edition | LAMZU | exterior scan | ../../agent/scans/lamzu-maya-champion-edition.md
+- `lamzu-maya-s-v2` | LAMZU Maya S V2 | LAMZU | exterior scan | ../../agent/scans/lamzu-maya-s-v2.md
+- `lamzu-maya-x` | LAMZU Maya X | LAMZU | exterior scan | ../../agent/scans/lamzu-maya-x.md
+- `lamzu-maya-x-es` | LAMZU Maya X ES | LAMZU | exterior scan | ../../agent/scans/lamzu-maya-x-es.md
+- `lamzu-maya-x-v2` | LAMZU Maya X V2 | LAMZU | exterior scan | ../../agent/scans/lamzu-maya-x-v2.md
+- `lamzu-orcus` | LAMZU Orcus | LAMZU | exterior scan | ../../agent/scans/lamzu-orcus.md
+- `lamzu-paro` | LAMZU Paro | LAMZU | exterior scan | ../../agent/scans/lamzu-paro.md
+- `lamzu-paro-aurora` | LAMZU Paro Aurora | LAMZU | exterior scan | ../../agent/scans/lamzu-paro-aurora.md
+- `lamzu-thorn` | LAMZU Thorn | LAMZU | exterior scan | ../../agent/scans/lamzu-thorn.md
+- `lamzu-thorn-4k` | LAMZU Thorn 4K | LAMZU | exterior scan | ../../agent/scans/lamzu-thorn-4k.md
+- `lamzu-thorn-v2` | LAMZU Thorn V2 | LAMZU | exterior scan | ../../agent/scans/lamzu-thorn-v2.md
+- `lamzu-x-aimlabs-maya-x` | LAMZU x Aimlabs Maya X | LAMZU | exterior scan | ../../agent/scans/lamzu-x-aimlabs-maya-x.md
+- `lamzu-x-fnatic-maya-8k` | LAMZU x Fnatic Maya 8K | LAMZU | exterior scan | ../../agent/scans/lamzu-x-fnatic-maya-8k.md
+- `lamzu-x-fnatic-maya-x-8k` | LAMZU x Fnatic Maya X 8K | LAMZU | exterior scan | ../../agent/scans/lamzu-x-fnatic-maya-x-8k.md
+- `lamzu-x-fnatic-thorn` | LAMZU x Fnatic Thorn 4K | LAMZU | exterior scan | ../../agent/scans/lamzu-x-fnatic-thorn.md
+- `lamzu-x-reject-paro-reject-special-edition` | LAMZU x REJECT Paro Reject Special Edition | LAMZU | exterior scan | ../../agent/scans/lamzu-x-reject-paro-reject-special-edition.md
+- `logitech-g-pro` | Logitech G Pro | Logitech | exterior scan | ../../agent/scans/logitech-g-pro.md
+- `logitech-g-pro-2-lightspeed` | Logitech G Pro 2 Lightspeed | Logitech | exterior scan | ../../agent/scans/logitech-g-pro-2-lightspeed.md
+- `logitech-g-pro-wireless` | Logitech G Pro Wireless | Logitech | exterior scan | ../../agent/scans/logitech-g-pro-wireless.md
+- `logitech-g-pro-x-superlight` | Logitech G Pro X Superlight | Logitech | exterior scan | ../../agent/scans/logitech-g-pro-x-superlight.md
+- `logitech-g-pro-x-superlight-2` | Logitech G Pro X Superlight 2 | Logitech | exterior scan | ../../agent/scans/logitech-g-pro-x-superlight-2.md
+- `logitech-g-pro-x-superlight-2-dex` | Logitech G Pro X Superlight 2 DEX | Logitech | exterior scan | ../../agent/scans/logitech-g-pro-x-superlight-2-dex.md
+- `logitech-g-pro-x-superlight-2-dex-se` | Logitech G Pro X Superlight 2 DEX SE | Logitech | exterior scan | ../../agent/scans/logitech-g-pro-x-superlight-2-dex-se.md
+- `logitech-g-pro-x-superlight-2-se` | Logitech G Pro X Superlight 2 SE | Logitech | exterior scan | ../../agent/scans/logitech-g-pro-x-superlight-2-se.md
+- `logitech-g-pro-x-superlight-2c` | Logitech G Pro X Superlight 2c | Logitech | exterior scan | ../../agent/scans/logitech-g-pro-x-superlight-2c.md
+- `logitech-g-pro-x-superlight-2c-se` | Logitech G Pro X Superlight 2c SE | Logitech | exterior scan | ../../agent/scans/logitech-g-pro-x-superlight-2c-se.md
+- `logitech-g-pro-x2-superstrike` | Logitech G Pro X2 Superstrike | Logitech | exterior scan | ../../agent/scans/logitech-g-pro-x2-superstrike.md
+- `logitech-g-pro-x3-superstrike` | Logitech G Pro X3 Superstrike | Logitech | exterior scan | ../../agent/scans/logitech-g-pro-x3-superstrike.md
+- `logitech-g-pro-x-victory-edition` | Logitech G Pro X: Victory Edition | Logitech | exterior scan | ../../agent/scans/logitech-g-pro-x-victory-edition.md
+- `logitech-g102-lightsync` | Logitech G102 Lightsync | Logitech | exterior scan | ../../agent/scans/logitech-g102-lightsync.md
+- `logitech-g103-prodigy` | Logitech G103 Prodigy | Logitech | exterior scan | ../../agent/scans/logitech-g103-prodigy.md
+- `logitech-g203-lightsync` | Logitech G203 Lightsync | Logitech | exterior scan | ../../agent/scans/logitech-g203-lightsync.md
+- `logitech-g203-prodigy` | Logitech G203 Prodigy | Logitech | exterior scan | ../../agent/scans/logitech-g203-prodigy.md
+- `logitech-g304-lightspeed` | Logitech G304 Lightspeed | Logitech | exterior scan | ../../agent/scans/logitech-g304-lightspeed.md
+- `logitech-g304-x-lightspeed` | Logitech G304 X Lightspeed | Logitech | exterior scan | ../../agent/scans/logitech-g304-x-lightspeed.md
+- `logitech-g305-lightspeed` | Logitech G305 Lightspeed | Logitech | exterior scan | ../../agent/scans/logitech-g305-lightspeed.md
+- `logitech-g305-x-superlight` | Logitech G305 X Superlight | Logitech | exterior scan | ../../agent/scans/logitech-g305-x-superlight.md
+- `logitech-g309` | Logitech G309 | Logitech | exterior scan | ../../agent/scans/logitech-g309.md
+- `logitech-g403` | Logitech G403 | Logitech | exterior scan | ../../agent/scans/logitech-g403.md
+- `logitech-g403-hero` | Logitech G403 Hero | Logitech | exterior scan | ../../agent/scans/logitech-g403-hero.md
+- `logitech-g403-wireless` | Logitech G403 Wireless | Logitech | exterior scan | ../../agent/scans/logitech-g403-wireless.md
+- `logitech-g502-hero` | Logitech G502 Hero | Logitech | exterior scan | ../../agent/scans/logitech-g502-hero.md
+- `logitech-g502-lightspeed` | Logitech G502 Lightspeed | Logitech | exterior scan | ../../agent/scans/logitech-g502-lightspeed.md
+- `logitech-g502-x` | Logitech G502 X | Logitech | exterior scan | ../../agent/scans/logitech-g502-x.md
+- `logitech-g502-x-lightspeed` | Logitech G502 X Lightspeed | Logitech | exterior scan | ../../agent/scans/logitech-g502-x-lightspeed.md
+- `logitech-g502-x-plus` | Logitech G502 X Plus | Logitech | exterior scan | ../../agent/scans/logitech-g502-x-plus.md
+- `logitech-g603-lightspeed` | Logitech G603 Lightspeed | Logitech | exterior scan | ../../agent/scans/logitech-g603-lightspeed.md
+- `logitech-g703-lightspeed` | Logitech G703 Lightspeed | Logitech | exterior scan | ../../agent/scans/logitech-g703-lightspeed.md
+- `logitech-mx-master-3` | Logitech MX Master 3 | Logitech | exterior scan | ../../agent/scans/logitech-mx-master-3.md
+- `logitech-mx-master-3s` | Logitech MX Master 3S | Logitech | exterior scan | ../../agent/scans/logitech-mx-master-3s.md
+- `madlions-mad-g` | Madlions Mad G | Madlions | exterior scan | ../../agent/scans/madlions-mad-g.md
+- `madlions-mad-g-max` | Madlions Mad G Max | Madlions | exterior scan | ../../agent/scans/madlions-mad-g-max.md
+- `mambasnake-m2` | MAMBASNAKE M2 | MAMBASNAKE | housings / parts | ../../agent/mambasnake-m2.md
+- `mambasnake-m3` | MAMBASNAKE M3 | MAMBASNAKE | housings / parts | ../../agent/mambasnake-m3.md
+- `mambasnake-m5-ultra` | MAMBASNAKE M5 Ultra | MAMBASNAKE | modeled internals / PCB | ../../agent/mambasnake-m5-ultra.md
+- `mchose-a5` | MCHOSE A5 | MCHOSE | exterior scan | ../../agent/scans/mchose-a5.md
+- `mchose-a5-pro` | MCHOSE A5 Pro | MCHOSE | exterior scan | ../../agent/scans/mchose-a5-pro.md
+- `mchose-a5-pro-max` | MCHOSE A5 Pro Max | MCHOSE | exterior scan | ../../agent/scans/mchose-a5-pro-max.md
+- `mchose-a5-ultra` | MCHOSE A5 Ultra | MCHOSE | exterior scan | ../../agent/scans/mchose-a5-ultra.md
+- `mchose-a5-v2-ultra` | MCHOSE A5 V2 Ultra | MCHOSE | exterior scan | ../../agent/scans/mchose-a5-v2-ultra.md
+- `mchose-a5-v3` | MCHOSE A5 V3 | MCHOSE | exterior scan | ../../agent/scans/mchose-a5-v3.md
+- `mchose-a7` | MCHOSE A7 | MCHOSE | exterior scan | ../../agent/scans/mchose-a7.md
+- `mchose-a7-pro` | MCHOSE A7 Pro | MCHOSE | exterior scan | ../../agent/scans/mchose-a7-pro.md
+- `mchose-a7-ultra` | MCHOSE A7 Ultra | MCHOSE | exterior scan | ../../agent/scans/mchose-a7-ultra.md
+- `mchose-a7-v2-pro` | MCHOSE A7 V2 Pro | MCHOSE | exterior scan | ../../agent/scans/mchose-a7-v2-pro.md
+- `mchose-a7-v2-ultra` | MCHOSE A7 V2 Ultra | MCHOSE | exterior scan | ../../agent/scans/mchose-a7-v2-ultra.md
+- `mchose-a7-v3-pro` | MCHOSE A7 V3 Pro | MCHOSE | exterior scan | ../../agent/scans/mchose-a7-v3-pro.md
+- `mchose-a7-v3-pro-plus` | MCHOSE A7 V3 Pro+ | MCHOSE | exterior scan | ../../agent/scans/mchose-a7-v3-pro-plus.md
+- `mchose-a7-v3-ultra-plus` | MCHOSE A7 V3 Ultra+ | MCHOSE | exterior scan | ../../agent/scans/mchose-a7-v3-ultra-plus.md
+- `mchose-a7x-ultra` | MCHOSE A7X Ultra | MCHOSE | exterior scan | ../../agent/scans/mchose-a7x-ultra.md
+- `mchose-ax5` | MCHOSE AX5 | MCHOSE | exterior scan | ../../agent/scans/mchose-ax5.md
+- `mchose-ax5-pro` | MCHOSE AX5 Pro | MCHOSE | exterior scan | ../../agent/scans/mchose-ax5-pro.md
+- `mchose-ax5-pro-max` | MCHOSE AX5 Pro Max | MCHOSE | exterior scan | ../../agent/scans/mchose-ax5-pro-max.md
+- `mchose-ax5-v2` | MCHOSE AX5 V2 | MCHOSE | exterior scan | ../../agent/scans/mchose-ax5-v2.md
+- `mchose-g3` | MCHOSE G3 | MCHOSE | exterior scan | ../../agent/scans/mchose-g3.md
+- `mchose-g3-a` | MCHOSE G3 A | MCHOSE | exterior scan | ../../agent/scans/mchose-g3-a.md
+- `mchose-g3-max` | MCHOSE G3 Max | MCHOSE | exterior scan | ../../agent/scans/mchose-g3-max.md
+- `mchose-g3-pro` | MCHOSE G3 Pro | MCHOSE | exterior scan | ../../agent/scans/mchose-g3-pro.md
+- `mchose-g3-se` | MCHOSE G3 SE | MCHOSE | exterior scan | ../../agent/scans/mchose-g3-se.md
+- `mchose-g3-ultra` | MCHOSE G3 Ultra | MCHOSE | exterior scan | ../../agent/scans/mchose-g3-ultra.md
+- `mchose-g3-v2` | MCHOSE G3 V2 | MCHOSE | exterior scan | ../../agent/scans/mchose-g3-v2.md
+- `mchose-g3-v2-pro` | MCHOSE G3 V2 Pro | MCHOSE | exterior scan | ../../agent/scans/mchose-g3-v2-pro.md
+- `mchose-g7` | MCHOSE G7 | MCHOSE | exterior scan | ../../agent/scans/mchose-g7.md
+- `mchose-g7-max` | MCHOSE G7 Max | MCHOSE | exterior scan | ../../agent/scans/mchose-g7-max.md
+- `mchose-g7-pro` | MCHOSE G7 Pro | MCHOSE | exterior scan | ../../agent/scans/mchose-g7-pro.md
+- `mchose-k7-ultra` | MCHOSE K7 Ultra | MCHOSE | exterior scan | ../../agent/scans/mchose-k7-ultra.md
+- `mchose-k7-v2-pro-plus` | MCHOSE K7 V2 Pro+ | MCHOSE | exterior scan | ../../agent/scans/mchose-k7-v2-pro-plus.md
+- `mchose-k7-v2-ultra-plus` | MCHOSE K7 V2 Ultra+ | MCHOSE | exterior scan | ../../agent/scans/mchose-k7-v2-ultra-plus.md
+- `mchose-l7` | MCHOSE L7 | MCHOSE | exterior scan | ../../agent/scans/mchose-l7.md
+- `mchose-l7-pro` | MCHOSE L7 Pro | MCHOSE | exterior scan | ../../agent/scans/mchose-l7-pro.md
+- `mchose-l7-pro-plus` | MCHOSE L7 Pro+ | MCHOSE | exterior scan | ../../agent/scans/mchose-l7-pro-plus.md
+- `mchose-l7-ultra` | MCHOSE L7 Ultra | MCHOSE | exterior scan | ../../agent/scans/mchose-l7-ultra.md
+- `mchose-l7-ultra-plus` | MCHOSE L7 Ultra+ | MCHOSE | exterior scan | ../../agent/scans/mchose-l7-ultra-plus.md
+- `ninjutso-sora-v3` | Ninjutso Sora V3 | Ninjutso | exterior scan | ../../agent/scans/ninjutso-sora-v3.md
+- `ninjutso-ten` | Ninjutso Ten | Ninjutso | exterior scan | ../../agent/scans/ninjutso-ten.md
+- `ninjutso-ten-air` | Ninjutso Ten Air | Ninjutso | exterior scan | ../../agent/scans/ninjutso-ten-air.md
+- `noir-e1` | Noir E1 | Noir | modeled internals / PCB | ../../agent/noir-e1.md
+- `noir-m2-nex` | Noir M2 Nex | Noir | housings / parts | ../../agent/noir-m2-nex.md
+- `noir-s1` | Noir S1 | Noir | housings / parts | ../../agent/noir-s1.md
+- `novelkeys-nk-m1` | NovelKeys NK-M1 | NovelKeys | housings / parts | ../../agent/novelkeys-nk-m1.md
+- `nyfter-elt-4k` | Nyfter ELT 4K | Nyfter | exterior scan | ../../agent/scans/nyfter-elt-4k.md
+- `nyfter-elt-8k-pro` | Nyfter ELT 8K Pro | Nyfter | exterior scan | ../../agent/scans/nyfter-elt-8k-pro.md
+- `oyrein-pong-zero` | OYREIN Pong Zero | OYREIN | exterior scan | ../../agent/scans/oyrein-pong-zero.md
+- `palmlab-lancer-001` | PALMLAB Lancer.001 | PALMLAB | exterior scan | ../../agent/scans/palmlab-lancer-001.md
+- `press-play-iris-v2-nearlink` | Press Play IRIS V2 NearLink | Press Play | modeled internals / PCB | ../../agent/press-play-iris-v2-nearlink.md
+- `press-play-nova-ergo-v2` | Press Play Nova Ergo V2 | Press Play | modeled internals / PCB | ../../agent/press-play-nova-ergo-v2.md
+- `pulsar-x3-lhd-crazylight-medium` | Pulsar  X3 LHD CrazyLight Medium | Pulsar | exterior scan | ../../agent/scans/pulsar-x3-lhd-crazylight-medium.md
+- `pulsar-es-fs1` | Pulsar eS FS1 | Pulsar | exterior scan | ../../agent/scans/pulsar-es-fs1.md
+- `pulsar-es-xlite` | Pulsar eS Xlite | Pulsar | exterior scan | ../../agent/scans/pulsar-es-xlite.md
+- `pulsar-pro-series-buzz-x` | Pulsar Pro Series BUZZ-X | Pulsar | exterior scan | ../../agent/scans/pulsar-pro-series-buzz-x.md
+- `pulsar-pro-series-carpe-x` | Pulsar Pro Series CARPE-X | Pulsar | exterior scan | ../../agent/scans/pulsar-pro-series-carpe-x.md
+- `pulsar-pro-series-jinggg-x` | Pulsar Pro Series Jinggg-X | Pulsar | exterior scan | ../../agent/scans/pulsar-pro-series-jinggg-x.md
+- `pulsar-pro-series-jv-x` | Pulsar Pro Series JV-X | Pulsar | exterior scan | ../../agent/scans/pulsar-pro-series-jv-x.md
+- `pulsar-pro-series-sta-x` | Pulsar Pro Series STA-X | Pulsar | exterior scan | ../../agent/scans/pulsar-pro-series-sta-x.md
+- `pulsar-pro-series-susanto-x-2-0-large` | Pulsar Pro Series Susanto-X 2.0 Large | Pulsar | housings / parts | ../../agent/pulsar-pro-series-susanto-x-2-0-large.md
+- `pulsar-pro-series-susanto-x-2-0-medium` | Pulsar Pro Series Susanto-X 2.0 Medium | Pulsar | exterior scan | ../../agent/scans/pulsar-pro-series-susanto-x-2-0-medium.md
+- `pulsar-susanto-x-crazyheavy` | Pulsar Pro Series Susanto-X CrazyHeavy | Pulsar | exterior scan | ../../agent/scans/pulsar-susanto-x-crazyheavy.md
+- `pulsar-susanto-x` | Pulsar Pro-Series Susanto-X | Pulsar | exterior scan | ../../agent/scans/pulsar-susanto-x.md
+- `pulsar-tenz-2-0-medium` | Pulsar TenZ 2.0 Medium | Pulsar | exterior scan | ../../agent/scans/pulsar-tenz-2-0-medium.md
+- `pulsar-tenz-2-0-mini` | Pulsar TenZ 2.0 Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-tenz-2-0-mini.md
+- `pulsar-tenz-signature-edition` | Pulsar TenZ Signature Edition | Pulsar | exterior scan | ../../agent/scans/pulsar-tenz-signature-edition.md
+- `pulsar-x2-wireless` | Pulsar X2 | Pulsar | exterior scan | ../../agent/scans/pulsar-x2-wireless.md
+- `pulsar-x2-crazylight-medium` | Pulsar X2 CrazyLight Medium | Pulsar | exterior scan | ../../agent/scans/pulsar-x2-crazylight-medium.md
+- `pulsar-x2-crazylight` | Pulsar X2 CrazyLight Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x2-crazylight.md
+- `pulsar-x2-mini-wireless` | Pulsar X2 Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x2-mini-wireless.md
+- `pulsar-x2v2` | Pulsar X2 v2 | Pulsar | exterior scan | ../../agent/scans/pulsar-x2v2.md
+- `pulsar-x2v2-mini` | Pulsar X2 v2 Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x2v2-mini.md
+- `pulsar-x2-v3` | Pulsar X2 v3 | Pulsar | exterior scan | ../../agent/scans/pulsar-x2-v3.md
+- `pulsar-x2-v3-es-mini` | Pulsar X2 v3 eS Mini | Pulsar | exterior scan | ../../agent/scans/pulsar-x2-v3-es-mini.md

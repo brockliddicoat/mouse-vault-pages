@@ -1,0 +1,19 @@
+Generated: 2026-12-14T06:10:33.260935+00:00
+
+# Agent report generation methods
+
+Every file is built ahead of time from preserved delivery geometry. The public GET path only serves stored bytes. It runs no page JavaScript and requires no cookies, login, custom header or redirect. Files use a generated timestamp and delivered SHA-256 for provenance.
+
+Units: millimetres. Assets with an existing nominal-length calibration are uniformly fitted to that documented length; the extra unit factor is reported, and no independent metrology is claimed. A canonical right/front/up frame is chosen from measured envelope axes. Trinity orientation is reviewed from its switches/wheel and battery. Other models use named wheel geometry or shell-height asymmetry and remain explicitly inferred. The frame and native-world-mm origin are reported so a reader can reverse the conversion. A guessed orientation is not manufacturer confirmation.
+
+The complete source node/mesh inventory is retained. Geometric bodies use exact-position connected vertices inside each source mesh primitive. Position equality is used only for analysis; the original GLB is never rewritten. A disconnected geometric surface is not necessarily a separate manufacturing part. Duplicate, overlapping and open surfaces can remain in the source.
+
+Roles prioritize source-review selectors. Additional shell, button, switch and lever roles are geometric candidates. A thin lever is not called a verified tensioner. Joints, screw engagement and button fixing are not inferred solely from proximity. Centroids are surface-area weighted unless the surface is closed with consistent winding. Volume is reported only in that closed/oriented case, and is not a certified manufacturing volume.
+
+Button profiles intersect successive planes 1 mm apart from the geometric rear boundary. A fixing origin is not substituted if unknown. Width is the plane-section x span. Apparent thickness is the median nearest upper vertical surface pair in the central width samples with a separation from 0.05 to 6 mm. It is not wall-normal thickness, and ribs/open surfaces can make it unresolved or a proxy. It must not be used as a material or hinge specification. Rear boundary/gap polylines are explicitly qualified.
+
+Numeric projection views are material footprints sampled by exact barycentric ray/triangle intersections on a 0.25 mm grid. They are not hidden-line CAD drawings. Sub-grid features can be absent. Top-shell underside drawings add first-hit height contours to show interior height changes without asserting which contour is a structural rib. Plane sections use actual triangle intersections; endpoint matching is 0.00001 mm for numerical tracing. Open paths are counted rather than capped. Closed paths are simplified with the recorded per-path tolerance, limited to 300 points and rounded to 0.05 mm. Rounding is not an accuracy claim. All emitted drawings are retained via continuation pages if needed.
+
+The 96 by 64 height grids sample shared x/y coordinates, using the lowest top-shell hit from below and highest PCB slab hit from above. Values are tenths of a millimetre; -1 is the missing-data sentinel for no hit or an unverified surface. A populated PCB assembly is distinguished from a bare substrate. Board thickness is a measured substrate extent or a qualified dominant plane-pair estimate, never the populated assembly height. Closed mid-slab section loops provide opening candidates. Nearby geometric package counts and footprints are distinguished from source mesh counts and from certified electrical component counts.
+
+Regeneration: restore public models, run `node --expose-gc tools/build_ai_geometry.mjs PREPARED_DIRECTORY`, then `python -m tools.agent.build --prepared PREPARED_DIRECTORY`. Dependencies: NumPy, SciPy, Shapely, a C compiler. The C rasterizer source is included. No source geometry is synthesized, smoothed, decimated or silently repaired.

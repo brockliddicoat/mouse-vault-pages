@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stress view demo · Mouse Vault</title>
+<meta name="description" content="A demo of the stress view on a made-up test piece: pick a load, slide the force, see where it would break first and try other materials.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module" src="assets/js/stress-demo.js"></script>
+</head>
+<body class="page-mouse">
+<a class="skip" href="#details">Skip to the controls</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Mouse Vault</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-home" href="index.html">Library</a>
+      <a href="collections/printables-755158.html">CAD forms</a>
+      <a href="sources.html">Sources</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="mouse" id="main">
+  <div class="mouse-top wrap">
+    <a class="back" href="index.html">Back to the library</a>
+    <div class="mouse-title">
+      <span class="flag is-attention">Demo data</span>
+      <h1>Stress view, on a test piece</h1>
+      <p class="lede">An arch standing on a plate, with made-up numbers. It shows how the Stress tab of a mouse will work. It is not a mouse and it is not a real test.</p>
+    </div>
+  </div>
+
+  <section class="stage" id="stage" aria-label="3D view of the demo test piece">
+    <div class="stage-load" id="stage-load">
+      <span id="stage-text" role="status">Getting the demo…</span>
+    </div>
+    <div class="stage-overlay" id="stage-overlay"></div>
+    <div class="stage-badge"><span class="flag is-attention">Demo data</span></div>
+    <div class="stage-tools"><button class="btn" type="button" id="reset-view">Reset view</button></div>
+    <div class="stage-status">
+      <div id="stage-legend"></div>
+      <span class="kbd-hint only-wide">Drag to turn · scroll to zoom · right-drag to slide</span>
+    </div>
+  </section>
+
+  <div class="mouse-side wrap" id="details">
+    <div class="panel" id="panel-stress">
+      <p class="panel-lede">Getting the demo…</p>
+    </div>
+    <noscript><p class="note is-attention">This demo needs JavaScript.</p></noscript>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <nav aria-label="More">
+        <a href="sources.html">Sources and licences</a>
+        <a href="materials.html">Shell materials</a>
+        <a href="priorities.html">Shortlist</a>
+        <a href="archive.html">Scan archive</a>
+        <a href="llms.txt">For AI tools</a>
+      </nav>
+      <p>The 3D models belong to their makers and are shown here for study. The website code is MIT licensed. <a href="MODEL-NOTICES.txt">Model notices</a> · <a href="WEBSITE-LICENSE.txt">Website licence</a></p>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Colour theme">
+      <span class="label">Theme</span>
+      <button type="button" data-theme="auto">Auto</button>
+      <button type="button" data-theme="light">Light</button>
+      <button type="button" data-theme="dark">Dark</button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

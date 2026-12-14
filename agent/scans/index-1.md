@@ -1,0 +1,459 @@
+Generated: 2026-11-26T04:03:52.187164+00:00
+
+# AI-only shape scan archive
+
+560 exterior entries (556 historical scan lookup names + 2 licensed printable scan derivatives + 2 shape-test models), 228 distinct preserved geometry files. Shared-file aliases are explicitly recorded; these are not 560 independently scanned designs. These entries are separate from the human browsing catalog. Exterior geometry only; internal construction is unavailable.
+
+[Methods](METHODS.md) · [JSON catalog](catalog.json) · [Search/read scans as HTML](../../archive.html) · [Main agent index](../index.md)
+
+- `aim1-shigure` | AIM1 Shigure | AIM1 | exterior scan | aim1-shigure.md
+- `akko-dash-master` | Akko Dash Master | Akko | exterior scan | akko-dash-master.md
+- `akko-dash-max` | Akko Dash Max | Akko | exterior scan | akko-dash-max.md
+- `akko-dash-pro` | Akko Dash Pro | Akko | exterior scan | akko-dash-pro.md
+- `akko-dash-ultra` | Akko Dash Ultra | Akko | exterior scan | akko-dash-ultra.md
+- `akko-echo-master` | Akko Echo Master | Akko | exterior scan | akko-echo-master.md
+- `akko-echo-ultra` | Akko Echo Ultra | Akko | exterior scan | akko-echo-ultra.md
+- `akko-nest` | Akko Nest | Akko | exterior scan | akko-nest.md
+- `akko-pulse-01` | Akko Pulse 01 | Akko | exterior scan | akko-pulse-01.md
+- `angry-miao-am-infinity-mouse` | Angry Miao AM Infinity Mouse | Angry Miao | exterior scan | angry-miao-am-infinity-mouse.md
+- `angry-miao-am-infinity-mouse-100-r2` | Angry Miao AM Infinity Mouse .100 R2 | Angry Miao | exterior scan | angry-miao-am-infinity-mouse-100-r2.md
+- `angry-miao-am-infinity-97` | Angry Miao AM Infinity Mouse .97 | Angry Miao | exterior scan | angry-miao-am-infinity-97.md
+- `asus-rog-harpe-ii-ace` | ASUS ROG Harpe II Ace | ASUS | exterior scan | asus-rog-harpe-ii-ace.md
+- `asus-rog-harpe-ii-extreme-edition-20` | ASUS ROG Harpe II Extreme Edition 20 | ASUS | exterior scan | asus-rog-harpe-ii-extreme-edition-20.md
+- `asus-rog-keris-ii-ace` | ASUS ROG Keris II Ace | ASUS | exterior scan | asus-rog-keris-ii-ace.md
+- `asus-rog-keris-ii-origin` | ASUS ROG Keris II Origin | ASUS | exterior scan | asus-rog-keris-ii-origin.md
+- `atk-a9` | ATK A9 | ATK | exterior scan | atk-a9.md
+- `atk-a9-air` | ATK A9 Air | ATK | exterior scan | atk-a9-air.md
+- `atk-a9-air-plus` | ATK A9 Air+ | ATK | exterior scan | atk-a9-air-plus.md
+- `atk-a9-mini` | ATK A9 Mini | ATK | exterior scan | atk-a9-mini.md
+- `atk-a9-mini-plus` | ATK A9 Mini+ | ATK | exterior scan | atk-a9-mini-plus.md
+- `atk-a9-mini-plus-chronicle-edition` | ATK A9 Mini+ Chronicle Edition | ATK | exterior scan | atk-a9-mini-plus-chronicle-edition.md
+- `atk-a9-nb-ultra` | ATK A9 NB Ultra | ATK | exterior scan | atk-a9-nb-ultra.md
+- `atk-a9-plus` | ATK A9 Plus | ATK | exterior scan | atk-a9-plus.md
+- `atk-a9-pro` | ATK A9 Pro | ATK | exterior scan | atk-a9-pro.md
+- `atk-a9-pro-max` | ATK A9 Pro Max | ATK | exterior scan | atk-a9-pro-max.md
+- `atk-a9-se` | ATK A9 SE | ATK | exterior scan | atk-a9-se.md
+- `atk-a9-ultimate` | ATK A9 Ultimate | ATK | exterior scan | atk-a9-ultimate.md
+- `atk-a9-ultimate-plus` | ATK A9 Ultimate+ | ATK | exterior scan | atk-a9-ultimate-plus.md
+- `atk-a9-ultimate-plus-magnetic-charging` | ATK A9 Ultimate+ (Magnetic Charging) | ATK | exterior scan | atk-a9-ultimate-plus-magnetic-charging.md
+- `atk-a9-ultra` | ATK A9 Ultra | ATK | exterior scan | atk-a9-ultra.md
+- `atk-a9-ultra-max-2-0` | ATK A9 Ultra Max 2.0 | ATK | exterior scan | atk-a9-ultra-max-2-0.md
+- `atk-duckbill` | ATK Duckbill | ATK | exterior scan | atk-duckbill.md
+- `atk-f1-extreme` | ATK F1 Extreme | ATK | exterior scan | atk-f1-extreme.md
+- `atk-f1-pro` | ATK F1 Pro | ATK | exterior scan | atk-f1-pro.md
+- `atk-f1-pro-max` | ATK F1 Pro Max | ATK | exterior scan | atk-f1-pro-max.md
+- `atk-f1-ultimate` | ATK F1 Ultimate | ATK | exterior scan | atk-f1-ultimate.md
+- `atk-f1-v2-extreme` | ATK F1 V2 Extreme | ATK | exterior scan | atk-f1-v2-extreme.md
+- `atk-f1-v2-ultimate` | ATK F1 V2 Ultimate | ATK | exterior scan | atk-f1-v2-ultimate.md
+- `atk-f1-v2-ultra-max` | ATK F1 V2 Ultra Max | ATK | exterior scan | atk-f1-v2-ultra-max.md
+- `atk-f1-v3-extreme-plus` | ATK F1 V3 Extreme+ | ATK | exterior scan | atk-f1-v3-extreme-plus.md
+- `atk-f1-v3-ultimate-plus` | ATK F1 V3 Ultimate+ | ATK | exterior scan | atk-f1-v3-ultimate-plus.md
+- `atk-f1-v3-ultimate-plus-frosted-edition` | ATK F1 V3 Ultimate+ (Frosted Edition) | ATK | exterior scan | atk-f1-v3-ultimate-plus-frosted-edition.md
+- `atk-fierce-x` | ATK Fierce X | ATK | exterior scan | atk-fierce-x.md
+- `atk-ghost-extreme` | ATK GHOST Extreme | ATK | exterior scan | atk-ghost-extreme.md
+- `atk-ghost-extreme-plus` | ATK GHOST Extreme+ | ATK | exterior scan | atk-ghost-extreme-plus.md
+- `atk-ghost-ultimate` | ATK GHOST Ultimate | ATK | exterior scan | atk-ghost-ultimate.md
+- `atk-ghost-ultimate-plus` | ATK GHOST Ultimate+ | ATK | exterior scan | atk-ghost-ultimate-plus.md
+- `atk-phantom-ultimate` | ATK Phantom Ultimate | ATK | exterior scan | atk-phantom-ultimate.md
+- `atk-u2` | ATK U2 | ATK | exterior scan | atk-u2.md
+- `atk-u2-mini` | ATK U2 Mini | ATK | exterior scan | atk-u2-mini.md
+- `atk-u2-plus` | ATK U2 Plus | ATK | exterior scan | atk-u2-plus.md
+- `atk-u2-pro` | ATK U2 Pro | ATK | exterior scan | atk-u2-pro.md
+- `atk-u2-pro-max` | ATK U2 Pro Max | ATK | exterior scan | atk-u2-pro-max.md
+- `atk-u2-se` | ATK U2 SE | ATK | exterior scan | atk-u2-se.md
+- `atk-u2-ultimate` | ATK U2 Ultimate | ATK | exterior scan | atk-u2-ultimate.md
+- `atk-u2-ultra` | ATK U2 Ultra | ATK | exterior scan | atk-u2-ultra.md
+- `atk-u2-v2-mini` | ATK U2 V2 Mini | ATK | exterior scan | atk-u2-v2-mini.md
+- `atk-u2-v2-ultimate` | ATK U2 V2 Ultimate | ATK | exterior scan | atk-u2-v2-ultimate.md
+- `atk-x1` | ATK X1 | ATK | exterior scan | atk-x1.md
+- `atk-x1-pro` | ATK X1 Pro | ATK | exterior scan | atk-x1-pro.md
+- `atk-x1-pro-max` | ATK X1 Pro Max | ATK | exterior scan | atk-x1-pro-max.md
+- `atk-x1-s` | ATK X1 S | ATK | exterior scan | atk-x1-s.md
+- `atk-x1-se` | ATK X1 SE | ATK | exterior scan | atk-x1-se.md
+- `atk-x1-ultimate` | ATK X1 Ultimate | ATK | exterior scan | atk-x1-ultimate.md
+- `atk-x1-ultra` | ATK X1 Ultra | ATK | exterior scan | atk-x1-ultra.md
+- `atk-x1-v2-air-plus` | ATK X1 V2 Air+ | ATK | exterior scan | atk-x1-v2-air-plus.md
+- `atk-x1-v2-extreme` | ATK X1 V2 Extreme | ATK | exterior scan | atk-x1-v2-extreme.md
+- `atk-x1-v2-extreme-plus` | ATK X1 V2 Extreme+ | ATK | exterior scan | atk-x1-v2-extreme-plus.md
+- `atk-x1-v2-ultimate` | ATK X1 V2 Ultimate | ATK | exterior scan | atk-x1-v2-ultimate.md
+- `atk-x1-v2-ultimate-plus` | ATK X1 V2 Ultimate+ | ATK | exterior scan | atk-x1-v2-ultimate-plus.md
+- `atk-x1-v2-ultra-max` | ATK X1 V2 Ultra Max | ATK | exterior scan | atk-x1-v2-ultra-max.md
+- `atk-y9-pro-max` | ATK Y9 Pro Max | ATK | exterior scan | atk-y9-pro-max.md
+- `atk-y9-ultimate` | ATK Y9 Ultimate | ATK | exterior scan | atk-y9-ultimate.md
+- `atk-z1-pro` | ATK Z1 Pro | ATK | exterior scan | atk-z1-pro.md
+- `atk-z1-pro-max` | ATK Z1 Pro Max | ATK | exterior scan | atk-z1-pro-max.md
+- `atk-z1-ultra` | ATK Z1 Ultra | ATK | exterior scan | atk-z1-ultra.md
+- `atk-z1-v2-ultimate` | ATK Z1 V2 Ultimate | ATK | exterior scan | atk-z1-v2-ultimate.md
+- `atk-z1-v2-ultimate-plus` | ATK Z1 V2 Ultimate+ | ATK | exterior scan | atk-z1-v2-ultimate-plus.md
+- `atk-zero` | ATK Zero | ATK | exterior scan | atk-zero.md
+- `atk-zero-extreme` | ATK Zero Extreme | ATK | exterior scan | atk-zero-extreme.md
+- `atk-zero-extreme-plus` | ATK Zero Extreme+ | ATK | exterior scan | atk-zero-extreme-plus.md
+- `atk-zero-plus` | ATK Zero+ | ATK | exterior scan | atk-zero-plus.md
+- `attack-shark-r2` | Attack Shark R2 | Attack Shark | exterior scan | attack-shark-r2.md
+- `attack-shark-r3` | Attack Shark R3 | Attack Shark | exterior scan | attack-shark-r3.md
+- `attack-shark-r6` | Attack Shark R6 | Attack Shark | exterior scan | attack-shark-r6.md
+- `be-quiet-dark-perk-ergo` | be quiet! Dark Perk Ergo | be quiet! | exterior scan | be-quiet-dark-perk-ergo.md
+- `cherry-xtrfy-m64-pro-8k-wireless` | Cherry Xtrfy M64 Pro 8K Wireless | Cherry Xtrfy | exterior scan | cherry-xtrfy-m64-pro-8k-wireless.md
+- `cherry-xtrfy-m64-wireless` | Cherry Xtrfy M64 Wireless | Cherry Xtrfy | exterior scan | cherry-xtrfy-m64-wireless.md
+- `cherry-xtrfy-m68-pro-8k-wireless` | Cherry Xtrfy M68 Pro 8K Wireless | Cherry Xtrfy | exterior scan | cherry-xtrfy-m68-pro-8k-wireless.md
+- `cherry-xtrfy-m68-wireless` | Cherry Xtrfy M68 Wireless | Cherry Xtrfy | exterior scan | cherry-xtrfy-m68-wireless.md
+- `corsair-harpoon-v2-wireless` | Corsair Harpoon v2 Wireless | Corsair | exterior scan | corsair-harpoon-v2-wireless.md
+- `corsair-sabre-v2-pro` | Corsair Sabre v2 Pro | Corsair | exterior scan | corsair-sabre-v2-pro.md
+- `corsair-sabre-v2-pro-cf` | Corsair Sabre v2 Pro CF | Corsair | exterior scan | corsair-sabre-v2-pro-cf.md
+- `corsair-sabre-v2-pro-mg` | Corsair Sabre v2 Pro MG | Corsair | exterior scan | corsair-sabre-v2-pro-mg.md
+- `crdrako-ko-one` | CRDRAKO KO-ONE | CRDRAKO | exterior scan | crdrako-ko-one.md
+- `dareu-a950-air` | Dareu A950 Air | Dareu | exterior scan | dareu-a950-air.md
+- `darmoshark-m3` | Darmoshark M3 | Darmoshark | exterior scan | darmoshark-m3.md
+- `darmoshark-m3-4k` | Darmoshark M3 4K | Darmoshark | exterior scan | darmoshark-m3-4k.md
+- `darmoshark-m3-pro` | Darmoshark M3 Pro | Darmoshark | exterior scan | darmoshark-m3-pro.md
+- `darmoshark-m3-pro-max` | Darmoshark M3 Pro Max | Darmoshark | exterior scan | darmoshark-m3-pro-max.md
+- `darmoshark-m3-ultra` | Darmoshark M3 Ultra | Darmoshark | exterior scan | darmoshark-m3-ultra.md
+- `darmoshark-m3-v2` | Darmoshark M3 V2 | Darmoshark | exterior scan | darmoshark-m3-v2.md
+- `delux-m800-ultra` | Delux M800 Ultra | Delux | exterior scan | delux-m800-ultra.md
+- `drunkdeer-glacier-x` | DrunkDeer Glacier X | DrunkDeer | exterior scan | drunkdeer-glacier-x.md
+- `endgame-gear-op1` | Endgame Gear OP1 | Endgame Gear | exterior scan | endgame-gear-op1.md
+- `endgame-gear-op1-8k` | Endgame Gear OP1 8k | Endgame Gear | exterior scan | endgame-gear-op1-8k.md
+- `endgame-gear-op1-8k-purple` | Endgame Gear OP1 8k Purple | Endgame Gear | exterior scan | endgame-gear-op1-8k-purple.md
+- `endgame-gear-op1-8k-v2` | Endgame Gear OP1 8k v2 | Endgame Gear | exterior scan | endgame-gear-op1-8k-v2.md
+- `endgame-gear-op1-rgb` | Endgame Gear OP1 RGB | Endgame Gear | exterior scan | endgame-gear-op1-rgb.md
+- `endgame-gear-op1w-4k` | Endgame Gear OP1w 4k | Endgame Gear | exterior scan | endgame-gear-op1w-4k.md
+- `endgame-gear-op1w-4k-v2` | Endgame Gear OP1w 4k v2 | Endgame Gear | exterior scan | endgame-gear-op1w-4k-v2.md
+- `endgame-gear-op1we` | Endgame Gear OP1we | Endgame Gear | exterior scan | endgame-gear-op1we.md
+- `endgame-gear-xm1` | Endgame Gear XM1 | Endgame Gear | exterior scan | endgame-gear-xm1.md
+- `endgame-gear-xm1-rgb` | Endgame Gear XM1 RGB | Endgame Gear | exterior scan | endgame-gear-xm1-rgb.md
+- `endgame-gear-xm1r` | Endgame Gear XM1r | Endgame Gear | exterior scan | endgame-gear-xm1r.md
+- `endgame-gear-xm2-8k` | Endgame Gear XM2 8k | Endgame Gear | exterior scan | endgame-gear-xm2-8k.md
+- `endgame-gear-xm2-8k-v2` | Endgame Gear XM2 8k v2 | Endgame Gear | exterior scan | endgame-gear-xm2-8k-v2.md
+- `endgame-gear-xm2w` | Endgame Gear XM2w | Endgame Gear | exterior scan | endgame-gear-xm2w.md
+- `endgame-gear-xm2w-4k` | Endgame Gear XM2w 4k | Endgame Gear | exterior scan | endgame-gear-xm2w-4k.md
+- `endgame-gear-xm2w-4k-v2` | Endgame Gear XM2w 4k v2 | Endgame Gear | exterior scan | endgame-gear-xm2w-4k-v2.md
+- `endgame-gear-xm2we` | Endgame Gear XM2we | Endgame Gear | exterior scan | endgame-gear-xm2we.md
+- `epomaker-carbon-x` | Epomaker Carbon X | Epomaker | exterior scan | epomaker-carbon-x.md
+- `epomaker-carbonis` | Epomaker Carbonis | Epomaker | exterior scan | epomaker-carbonis.md
+- `epomaker-click` | Epomaker Click | Epomaker | exterior scan | epomaker-click.md
+- `epomaker-click-lite` | Epomaker Click Lite | Epomaker | exterior scan | epomaker-click-lite.md
+- `epomaker-em3` | Epomaker EM3 | Epomaker | exterior scan | epomaker-em3.md
+- `epomaker-nex-lite` | Epomaker Nex Lite | Epomaker | exterior scan | epomaker-nex-lite.md
+- `epomaker-nex-pro` | Epomaker Nex Pro | Epomaker | exterior scan | epomaker-nex-pro.md
+- `finalmouse-starlight-x` | Finalmouse Starlight X | Finalmouse | exterior scan | finalmouse-starlight-x.md
+- `finalmouse-starlight-12-medium` | Finalmouse Starlight-12 Medium | Finalmouse | exterior scan | finalmouse-starlight-12-medium.md
+- `finalmouse-starlight-12-small` | Finalmouse Starlight-12 Small | Finalmouse | exterior scan | finalmouse-starlight-12-small.md
+- `finalmouse-ultralight-2` | Finalmouse Ultralight 2 | Finalmouse | exterior scan | finalmouse-ultralight-2.md
+- `finalmouse-ultralightx-cheetah-s` | Finalmouse UltralightX Cheetah (S) | Finalmouse | exterior scan | finalmouse-ultralightx-cheetah-s.md
+- `finalmouse-ultralightx-lion-m` | Finalmouse UltralightX Lion (M) | Finalmouse | exterior scan | finalmouse-ultralightx-lion-m.md
+- `finalmouse-ultralightx-tiger-l` | Finalmouse UltralightX Tiger (L) | Finalmouse | exterior scan | finalmouse-ultralightx-tiger-l.md
+- `finalmouse-ultralightx-competition-classic` | Finalmouse ULX Competition Classic | Finalmouse | exterior scan | finalmouse-ultralightx-competition-classic.md
+- `finalmouse-ultralightx-competition-medium` | Finalmouse ULX Competition Medium | Finalmouse | exterior scan | finalmouse-ultralightx-competition-medium.md
+- `finalmouse-ultralightx-competition-small` | Finalmouse ULX Competition Small | Finalmouse | exterior scan | finalmouse-ultralightx-competition-small.md
+- `finalmouse-ulx-frostlord-classic` | Finalmouse ULX Frostlord Classic | Finalmouse | exterior scan | finalmouse-ulx-frostlord-classic.md
+- `finalmouse-ulx-frostlord-medium` | Finalmouse ULX Frostlord Medium | Finalmouse | exterior scan | finalmouse-ulx-frostlord-medium.md
+- `finalmouse-ulx-frostlord-small` | Finalmouse ULX Frostlord Small | Finalmouse | exterior scan | finalmouse-ulx-frostlord-small.md
+- `finalmouse-ulx-pro-series-cheetah-s` | Finalmouse ULX Pro Series Cheetah (S) | Finalmouse | exterior scan | finalmouse-ulx-pro-series-cheetah-s.md
+- `finalmouse-ulx-pro-series-lion-m` | Finalmouse ULX Pro Series Lion (M) | Finalmouse | exterior scan | finalmouse-ulx-pro-series-lion-m.md
+- `finalmouse-ulx-pro-series-tiger-l` | Finalmouse ULX Pro Series Tiger (L) | Finalmouse | exterior scan | finalmouse-ulx-pro-series-tiger-l.md
+- `finalmouse-ulx-prophecy-classic` | Finalmouse ULX Prophecy Classic | Finalmouse | exterior scan | finalmouse-ulx-prophecy-classic.md
+- `finalmouse-ulx-prophecy-medium` | Finalmouse ULX Prophecy Medium | Finalmouse | exterior scan | finalmouse-ulx-prophecy-medium.md
+- `finalmouse-ulx-prophecy-small` | Finalmouse ULX Prophecy Small | Finalmouse | exterior scan | finalmouse-ulx-prophecy-small.md
+- `finalmouse-ulx-sakura-classic` | Finalmouse ULX Sakura Classic | Finalmouse | exterior scan | finalmouse-ulx-sakura-classic.md
+- `finalmouse-ulx-sakura-medium` | Finalmouse ULX Sakura Medium | Finalmouse | exterior scan | finalmouse-ulx-sakura-medium.md
+- `finalmouse-ulx-sakura-small` | Finalmouse ULX Sakura Small | Finalmouse | exterior scan | finalmouse-ulx-sakura-small.md
+- `glorious-model-o` | Glorious Model O | Glorious | exterior scan | glorious-model-o.md
+- `glorious-model-o-classic` | Glorious Model O Classic | Glorious | exterior scan | glorious-model-o-classic.md
+- `glorious-model-o-wireless` | Glorious Model O Wireless | Glorious | exterior scan | glorious-model-o-wireless.md
+- `hitscan-hyperlight` | Hitscan Hyperlight | Hitscan | exterior scan | hitscan-hyperlight.md
+- `hitscan-hyperlight-x` | Hitscan Hyperlight X | Hitscan | exterior scan | hitscan-hyperlight-x.md
+- `incott-039` | Incott 039 | Incott | exterior scan | incott-039.md
+- `incott-039-pro` | Incott 039 Pro | Incott | exterior scan | incott-039-pro.md
+- `incott-039-sc` | Incott 039 SC | Incott | exterior scan | incott-039-sc.md
+- `incott-g23` | Incott G23 | Incott | exterior scan | incott-g23.md
+- `incott-g23-pro` | Incott G23 Pro | Incott | exterior scan | incott-g23-pro.md
+- `incott-g23-v2` | Incott G23 V2 | Incott | exterior scan | incott-g23-v2.md
+- `incott-g23-v2-pro` | Incott G23 V2 Pro | Incott | exterior scan | incott-g23-v2-pro.md
+- `incott-g23-v2-sc` | Incott G23 V2 SC | Incott | exterior scan | incott-g23-v2-sc.md
+- `incott-ghero` | Incott GHERO | Incott | exterior scan | incott-ghero.md
+- `incott-ghero-pro` | Incott GHERO Pro | Incott | exterior scan | incott-ghero-pro.md
+- `inzone-mouse-a` | INZONE Mouse-A | INZONE | exterior scan | inzone-mouse-a.md
+- `lamzu-atlantis-mini` | LAMZU Atlantis Mini | LAMZU | exterior scan | lamzu-atlantis-mini.md
+- `lamzu-atlantis-mini-4k` | LAMZU Atlantis Mini 4K | LAMZU | exterior scan | lamzu-atlantis-mini-4k.md
+- `lamzu-atlantis-mini-champion-edition` | LAMZU Atlantis Mini Champion Edition | LAMZU | exterior scan | lamzu-atlantis-mini-champion-edition.md
+- `lamzu-atlantis-mini-pro` | LAMZU Atlantis Mini Pro | LAMZU | exterior scan | lamzu-atlantis-mini-pro.md
+- `lamzu-inca` | LAMZU Inca | LAMZU | exterior scan | lamzu-inca.md
+- `lamzu-maya` | LAMZU Maya | LAMZU | exterior scan | lamzu-maya.md
+- `lamzu-maya-4k` | LAMZU Maya 4K | LAMZU | exterior scan | lamzu-maya-4k.md
+- `lamzu-maya-champion-edition` | LAMZU Maya Champion Edition | LAMZU | exterior scan | lamzu-maya-champion-edition.md
+- `lamzu-maya-s-v2` | LAMZU Maya S V2 | LAMZU | exterior scan | lamzu-maya-s-v2.md
+- `lamzu-maya-x` | LAMZU Maya X | LAMZU | exterior scan | lamzu-maya-x.md
+- `lamzu-maya-x-es` | LAMZU Maya X ES | LAMZU | exterior scan | lamzu-maya-x-es.md
+- `lamzu-maya-x-v2` | LAMZU Maya X V2 | LAMZU | exterior scan | lamzu-maya-x-v2.md
+- `lamzu-orcus` | LAMZU Orcus | LAMZU | exterior scan | lamzu-orcus.md
+- `lamzu-paro` | LAMZU Paro | LAMZU | exterior scan | lamzu-paro.md
+- `lamzu-paro-aurora` | LAMZU Paro Aurora | LAMZU | exterior scan | lamzu-paro-aurora.md
+- `lamzu-thorn` | LAMZU Thorn | LAMZU | exterior scan | lamzu-thorn.md
+- `lamzu-thorn-4k` | LAMZU Thorn 4K | LAMZU | exterior scan | lamzu-thorn-4k.md
+- `lamzu-thorn-v2` | LAMZU Thorn V2 | LAMZU | exterior scan | lamzu-thorn-v2.md
+- `lamzu-x-aimlabs-maya-x` | LAMZU x Aimlabs Maya X | LAMZU | exterior scan | lamzu-x-aimlabs-maya-x.md
+- `lamzu-x-fnatic-maya-8k` | LAMZU x Fnatic Maya 8K | LAMZU | exterior scan | lamzu-x-fnatic-maya-8k.md
+- `lamzu-x-fnatic-maya-x-8k` | LAMZU x Fnatic Maya X 8K | LAMZU | exterior scan | lamzu-x-fnatic-maya-x-8k.md
+- `lamzu-x-fnatic-thorn` | LAMZU x Fnatic Thorn 4K | LAMZU | exterior scan | lamzu-x-fnatic-thorn.md
+- `lamzu-x-reject-paro-reject-special-edition` | LAMZU x REJECT Paro Reject Special Edition | LAMZU | exterior scan | lamzu-x-reject-paro-reject-special-edition.md
+- `logitech-g-pro` | Logitech G Pro | Logitech | exterior scan | logitech-g-pro.md
+- `logitech-g-pro-2-lightspeed` | Logitech G Pro 2 Lightspeed | Logitech | exterior scan | logitech-g-pro-2-lightspeed.md
+- `logitech-g-pro-wireless` | Logitech G Pro Wireless | Logitech | exterior scan | logitech-g-pro-wireless.md
+- `logitech-g-pro-x-superlight` | Logitech G Pro X Superlight | Logitech | exterior scan | logitech-g-pro-x-superlight.md
+- `logitech-g-pro-x-superlight-2` | Logitech G Pro X Superlight 2 | Logitech | exterior scan | logitech-g-pro-x-superlight-2.md
+- `logitech-g-pro-x-superlight-2-dex` | Logitech G Pro X Superlight 2 DEX | Logitech | exterior scan | logitech-g-pro-x-superlight-2-dex.md
+- `logitech-g-pro-x-superlight-2-dex-se` | Logitech G Pro X Superlight 2 DEX SE | Logitech | exterior scan | logitech-g-pro-x-superlight-2-dex-se.md
+- `logitech-g-pro-x-superlight-2-se` | Logitech G Pro X Superlight 2 SE | Logitech | exterior scan | logitech-g-pro-x-superlight-2-se.md
+- `logitech-g-pro-x-superlight-2c` | Logitech G Pro X Superlight 2c | Logitech | exterior scan | logitech-g-pro-x-superlight-2c.md
+- `logitech-g-pro-x-superlight-2c-se` | Logitech G Pro X Superlight 2c SE | Logitech | exterior scan | logitech-g-pro-x-superlight-2c-se.md
+- `logitech-g-pro-x2-superstrike` | Logitech G Pro X2 Superstrike | Logitech | exterior scan | logitech-g-pro-x2-superstrike.md
+- `logitech-g-pro-x3-superstrike` | Logitech G Pro X3 Superstrike | Logitech | exterior scan | logitech-g-pro-x3-superstrike.md
+- `logitech-g-pro-x-victory-edition` | Logitech G Pro X: Victory Edition | Logitech | exterior scan | logitech-g-pro-x-victory-edition.md
+- `logitech-g102-lightsync` | Logitech G102 Lightsync | Logitech | exterior scan | logitech-g102-lightsync.md
+- `logitech-g103-prodigy` | Logitech G103 Prodigy | Logitech | exterior scan | logitech-g103-prodigy.md
+- `logitech-g203-lightsync` | Logitech G203 Lightsync | Logitech | exterior scan | logitech-g203-lightsync.md
+- `logitech-g203-prodigy` | Logitech G203 Prodigy | Logitech | exterior scan | logitech-g203-prodigy.md
+- `logitech-g304-lightspeed` | Logitech G304 Lightspeed | Logitech | exterior scan | logitech-g304-lightspeed.md
+- `logitech-g304-x-lightspeed` | Logitech G304 X Lightspeed | Logitech | exterior scan | logitech-g304-x-lightspeed.md
+- `logitech-g305-lightspeed` | Logitech G305 Lightspeed | Logitech | exterior scan | logitech-g305-lightspeed.md
+- `logitech-g305-x-superlight` | Logitech G305 X Superlight | Logitech | exterior scan | logitech-g305-x-superlight.md
+- `logitech-g309` | Logitech G309 | Logitech | exterior scan | logitech-g309.md
+- `logitech-g403` | Logitech G403 | Logitech | exterior scan | logitech-g403.md
+- `logitech-g403-hero` | Logitech G403 Hero | Logitech | exterior scan | logitech-g403-hero.md
+- `logitech-g403-wireless` | Logitech G403 Wireless | Logitech | exterior scan | logitech-g403-wireless.md
+- `logitech-g502-hero` | Logitech G502 Hero | Logitech | exterior scan | logitech-g502-hero.md
+- `logitech-g502-lightspeed` | Logitech G502 Lightspeed | Logitech | exterior scan | logitech-g502-lightspeed.md
+- `logitech-g502-x` | Logitech G502 X | Logitech | exterior scan | logitech-g502-x.md
+- `logitech-g502-x-lightspeed` | Logitech G502 X Lightspeed | Logitech | exterior scan | logitech-g502-x-lightspeed.md
+- `logitech-g502-x-plus` | Logitech G502 X Plus | Logitech | exterior scan | logitech-g502-x-plus.md
+- `logitech-g603-lightspeed` | Logitech G603 Lightspeed | Logitech | exterior scan | logitech-g603-lightspeed.md
+- `logitech-g703-lightspeed` | Logitech G703 Lightspeed | Logitech | exterior scan | logitech-g703-lightspeed.md
+- `logitech-mx-master-3` | Logitech MX Master 3 | Logitech | exterior scan | logitech-mx-master-3.md
+- `logitech-mx-master-3s` | Logitech MX Master 3S | Logitech | exterior scan | logitech-mx-master-3s.md
+- `madlions-mad-g` | Madlions Mad G | Madlions | exterior scan | madlions-mad-g.md
+- `madlions-mad-g-max` | Madlions Mad G Max | Madlions | exterior scan | madlions-mad-g-max.md
+- `mchose-a5` | MCHOSE A5 | MCHOSE | exterior scan | mchose-a5.md
+- `mchose-a5-pro` | MCHOSE A5 Pro | MCHOSE | exterior scan | mchose-a5-pro.md
+- `mchose-a5-pro-max` | MCHOSE A5 Pro Max | MCHOSE | exterior scan | mchose-a5-pro-max.md
+- `mchose-a5-ultra` | MCHOSE A5 Ultra | MCHOSE | exterior scan | mchose-a5-ultra.md
+- `mchose-a5-v2-ultra` | MCHOSE A5 V2 Ultra | MCHOSE | exterior scan | mchose-a5-v2-ultra.md
+- `mchose-a5-v3` | MCHOSE A5 V3 | MCHOSE | exterior scan | mchose-a5-v3.md
+- `mchose-a7` | MCHOSE A7 | MCHOSE | exterior scan | mchose-a7.md
+- `mchose-a7-pro` | MCHOSE A7 Pro | MCHOSE | exterior scan | mchose-a7-pro.md
+- `mchose-a7-ultra` | MCHOSE A7 Ultra | MCHOSE | exterior scan | mchose-a7-ultra.md
+- `mchose-a7-v2-pro` | MCHOSE A7 V2 Pro | MCHOSE | exterior scan | mchose-a7-v2-pro.md
+- `mchose-a7-v2-ultra` | MCHOSE A7 V2 Ultra | MCHOSE | exterior scan | mchose-a7-v2-ultra.md
+- `mchose-a7-v3-pro` | MCHOSE A7 V3 Pro | MCHOSE | exterior scan | mchose-a7-v3-pro.md
+- `mchose-a7-v3-pro-plus` | MCHOSE A7 V3 Pro+ | MCHOSE | exterior scan | mchose-a7-v3-pro-plus.md
+- `mchose-a7-v3-ultra-plus` | MCHOSE A7 V3 Ultra+ | MCHOSE | exterior scan | mchose-a7-v3-ultra-plus.md
+- `mchose-a7x-ultra` | MCHOSE A7X Ultra | MCHOSE | exterior scan | mchose-a7x-ultra.md
+- `mchose-ax5` | MCHOSE AX5 | MCHOSE | exterior scan | mchose-ax5.md
+- `mchose-ax5-pro` | MCHOSE AX5 Pro | MCHOSE | exterior scan | mchose-ax5-pro.md
+- `mchose-ax5-pro-max` | MCHOSE AX5 Pro Max | MCHOSE | exterior scan | mchose-ax5-pro-max.md
+- `mchose-ax5-v2` | MCHOSE AX5 V2 | MCHOSE | exterior scan | mchose-ax5-v2.md
+- `mchose-g3` | MCHOSE G3 | MCHOSE | exterior scan | mchose-g3.md
+- `mchose-g3-a` | MCHOSE G3 A | MCHOSE | exterior scan | mchose-g3-a.md
+- `mchose-g3-max` | MCHOSE G3 Max | MCHOSE | exterior scan | mchose-g3-max.md
+- `mchose-g3-pro` | MCHOSE G3 Pro | MCHOSE | exterior scan | mchose-g3-pro.md
+- `mchose-g3-se` | MCHOSE G3 SE | MCHOSE | exterior scan | mchose-g3-se.md
+- `mchose-g3-ultra` | MCHOSE G3 Ultra | MCHOSE | exterior scan | mchose-g3-ultra.md
+- `mchose-g3-v2` | MCHOSE G3 V2 | MCHOSE | exterior scan | mchose-g3-v2.md
+- `mchose-g3-v2-pro` | MCHOSE G3 V2 Pro | MCHOSE | exterior scan | mchose-g3-v2-pro.md
+- `mchose-g7` | MCHOSE G7 | MCHOSE | exterior scan | mchose-g7.md
+- `mchose-g7-max` | MCHOSE G7 Max | MCHOSE | exterior scan | mchose-g7-max.md
+- `mchose-g7-pro` | MCHOSE G7 Pro | MCHOSE | exterior scan | mchose-g7-pro.md
+- `mchose-k7-ultra` | MCHOSE K7 Ultra | MCHOSE | exterior scan | mchose-k7-ultra.md
+- `mchose-k7-v2-pro-plus` | MCHOSE K7 V2 Pro+ | MCHOSE | exterior scan | mchose-k7-v2-pro-plus.md
+- `mchose-k7-v2-ultra-plus` | MCHOSE K7 V2 Ultra+ | MCHOSE | exterior scan | mchose-k7-v2-ultra-plus.md
+- `mchose-l7` | MCHOSE L7 | MCHOSE | exterior scan | mchose-l7.md
+- `mchose-l7-pro` | MCHOSE L7 Pro | MCHOSE | exterior scan | mchose-l7-pro.md
+- `mchose-l7-pro-plus` | MCHOSE L7 Pro+ | MCHOSE | exterior scan | mchose-l7-pro-plus.md
+- `mchose-l7-ultra` | MCHOSE L7 Ultra | MCHOSE | exterior scan | mchose-l7-ultra.md
+- `mchose-l7-ultra-plus` | MCHOSE L7 Ultra+ | MCHOSE | exterior scan | mchose-l7-ultra-plus.md
+- `ninjutso-sora-v3` | Ninjutso Sora V3 | Ninjutso | exterior scan | ninjutso-sora-v3.md
+- `ninjutso-ten` | Ninjutso Ten | Ninjutso | exterior scan | ninjutso-ten.md
+- `ninjutso-ten-air` | Ninjutso Ten Air | Ninjutso | exterior scan | ninjutso-ten-air.md
+- `nyfter-elt-4k` | Nyfter ELT 4K | Nyfter | exterior scan | nyfter-elt-4k.md
+- `nyfter-elt-8k-pro` | Nyfter ELT 8K Pro | Nyfter | exterior scan | nyfter-elt-8k-pro.md
+- `oyrein-pong-zero` | OYREIN Pong Zero | OYREIN | exterior scan | oyrein-pong-zero.md
+- `palmlab-lancer-001` | PALMLAB Lancer.001 | PALMLAB | exterior scan | palmlab-lancer-001.md
+- `official-project-w-jaeger-shape-block` | Project W Jaeger · solid shape block | Project W | exterior shape-test model (not a scan) | official-project-w-jaeger-shape-block.md
+- `pulsar-x3-lhd-crazylight-medium` | Pulsar  X3 LHD CrazyLight Medium | Pulsar | exterior scan | pulsar-x3-lhd-crazylight-medium.md
+- `pulsar-es-fs1` | Pulsar eS FS1 | Pulsar | exterior scan | pulsar-es-fs1.md
+- `pulsar-es-xlite` | Pulsar eS Xlite | Pulsar | exterior scan | pulsar-es-xlite.md
+- `pulsar-pro-series-buzz-x` | Pulsar Pro Series BUZZ-X | Pulsar | exterior scan | pulsar-pro-series-buzz-x.md
+- `pulsar-pro-series-carpe-x` | Pulsar Pro Series CARPE-X | Pulsar | exterior scan | pulsar-pro-series-carpe-x.md
+- `pulsar-pro-series-jinggg-x` | Pulsar Pro Series Jinggg-X | Pulsar | exterior scan | pulsar-pro-series-jinggg-x.md
+- `pulsar-pro-series-jv-x` | Pulsar Pro Series JV-X | Pulsar | exterior scan | pulsar-pro-series-jv-x.md
+- `pulsar-pro-series-sta-x` | Pulsar Pro Series STA-X | Pulsar | exterior scan | pulsar-pro-series-sta-x.md
+- `pulsar-pro-series-susanto-x-2-0-medium` | Pulsar Pro Series Susanto-X 2.0 Medium | Pulsar | exterior scan | pulsar-pro-series-susanto-x-2-0-medium.md
+- `pulsar-susanto-x-crazyheavy` | Pulsar Pro Series Susanto-X CrazyHeavy | Pulsar | exterior scan | pulsar-susanto-x-crazyheavy.md
+- `pulsar-susanto-x` | Pulsar Pro-Series Susanto-X | Pulsar | exterior scan | pulsar-susanto-x.md
+- `pulsar-tenz-2-0-medium` | Pulsar TenZ 2.0 Medium | Pulsar | exterior scan | pulsar-tenz-2-0-medium.md
+- `pulsar-tenz-2-0-mini` | Pulsar TenZ 2.0 Mini | Pulsar | exterior scan | pulsar-tenz-2-0-mini.md
+- `pulsar-tenz-signature-edition` | Pulsar TenZ Signature Edition | Pulsar | exterior scan | pulsar-tenz-signature-edition.md
+- `pulsar-x2-wireless` | Pulsar X2 | Pulsar | exterior scan | pulsar-x2-wireless.md
+- `pulsar-x2-crazylight-medium` | Pulsar X2 CrazyLight Medium | Pulsar | exterior scan | pulsar-x2-crazylight-medium.md
+- `pulsar-x2-crazylight` | Pulsar X2 CrazyLight Mini | Pulsar | exterior scan | pulsar-x2-crazylight.md
+- `pulsar-x2-mini-wireless` | Pulsar X2 Mini | Pulsar | exterior scan | pulsar-x2-mini-wireless.md
+- `pulsar-x2v2` | Pulsar X2 v2 | Pulsar | exterior scan | pulsar-x2v2.md
+- `pulsar-x2v2-mini` | Pulsar X2 v2 Mini | Pulsar | exterior scan | pulsar-x2v2-mini.md
+- `pulsar-x2-v3` | Pulsar X2 v3 | Pulsar | exterior scan | pulsar-x2-v3.md
+- `pulsar-x2-v3-es-mini` | Pulsar X2 v3 eS Mini | Pulsar | exterior scan | pulsar-x2-v3-es-mini.md
+- `pulsar-x2-v3-mini` | Pulsar X2 v3 Mini | Pulsar | exterior scan | pulsar-x2-v3-mini.md
+- `pulsar-x2-wired` | Pulsar X2 Wired | Pulsar | exterior scan | pulsar-x2-wired.md
+- `pulsar-x2a` | Pulsar X2A | Pulsar | exterior scan | pulsar-x2a.md
+- `pulsar-x2a-es` | Pulsar X2A eS | Pulsar | exterior scan | pulsar-x2a-es.md
+- `pulsar-x2a-mini` | Pulsar X2A Mini | Pulsar | exterior scan | pulsar-x2a-mini.md
+- `pulsar-x2a-v3` | Pulsar X2A v3 | Pulsar | exterior scan | pulsar-x2a-v3.md
+- `pulsar-x2a-v3-es-mini` | Pulsar X2A v3 eS Mini | Pulsar | exterior scan | pulsar-x2a-v3-es-mini.md
+- `pulsar-x2a-wired` | Pulsar X2A Wired | Pulsar | exterior scan | pulsar-x2a-wired.md
+- `pulsar-x2f` | Pulsar X2F | Pulsar | exterior scan | pulsar-x2f.md
+- `pulsar-x2h` | Pulsar X2H | Pulsar | exterior scan | pulsar-x2h.md
+- `pulsar-x2h-crazylight-medium` | Pulsar X2H CrazyLight Medium | Pulsar | exterior scan | pulsar-x2h-crazylight-medium.md
+- `pulsar-x2h-crazylight-mini` | Pulsar X2H CrazyLight Mini | Pulsar | exterior scan | pulsar-x2h-crazylight-mini.md
+- `pulsar-x2h-es` | Pulsar X2H eS | Pulsar | exterior scan | pulsar-x2h-es.md
+- `pulsar-x2h-mini` | Pulsar X2H Mini | Pulsar | exterior scan | pulsar-x2h-mini.md
+- `pulsar-x2h-v3` | Pulsar X2H v3 | Pulsar | exterior scan | pulsar-x2h-v3.md
+- `pulsar-x2h-v3-es` | Pulsar X2H v3 eS | Pulsar | exterior scan | pulsar-x2h-v3-es.md
+- `pulsar-x2h-v3-es-mini` | Pulsar X2H v3 eS Mini | Pulsar | exterior scan | pulsar-x2h-v3-es-mini.md
+- `pulsar-x2h-v3-mini` | Pulsar X2H v3 Mini | Pulsar | exterior scan | pulsar-x2h-v3-mini.md
+- `pulsar-x2h-wired` | Pulsar X2H Wired | Pulsar | exterior scan | pulsar-x2h-wired.md
+- `pulsar-x2n-crazylight-medium` | Pulsar X2N CrazyLight Medium | Pulsar | exterior scan | pulsar-x2n-crazylight-medium.md
+- `pulsar-x2n-crazylight-mini` | Pulsar X2N CrazyLight Mini | Pulsar | exterior scan | pulsar-x2n-crazylight-mini.md
+- `pulsar-x3` | Pulsar X3 | Pulsar | exterior scan | pulsar-x3.md
+- `pulsar-x3-crazylight-medium` | Pulsar X3 CrazyLight Medium | Pulsar | exterior scan | pulsar-x3-crazylight-medium.md
+- `pulsar-x3-crazylight-mini` | Pulsar X3 CrazyLight Mini | Pulsar | exterior scan | pulsar-x3-crazylight-mini.md
+- `pulsar-x3-lhd` | Pulsar X3 LHD | Pulsar | exterior scan | pulsar-x3-lhd.md
+- `pulsar-x3-lhd-crazylight-mini` | Pulsar X3 LHD CrazyLight Mini | Pulsar | exterior scan | pulsar-x3-lhd-crazylight-mini.md
+- `pulsar-x3-lhd-mini` | Pulsar X3 LHD Mini | Pulsar | exterior scan | pulsar-x3-lhd-mini.md
+- `pulsar-x3-mini` | Pulsar X3 Mini | Pulsar | exterior scan | pulsar-x3-mini.md
+- `pulsar-xlite-crazylight-medium` | Pulsar Xlite CrazyLight Medium | Pulsar | exterior scan | pulsar-xlite-crazylight-medium.md
+- `pulsar-xlite-crazylight-mini` | Pulsar Xlite CrazyLight Mini | Pulsar | exterior scan | pulsar-xlite-crazylight-mini.md
+- `pulsar-xlite-v3-medium` | Pulsar Xlite v3 Medium | Pulsar | exterior scan | pulsar-xlite-v3-medium.md
+- `pulsar-xlite-v3-mini` | Pulsar Xlite v3 Mini | Pulsar | exterior scan | pulsar-xlite-v3-mini.md
+- `pulsar-xlite-v4-es-mini` | Pulsar Xlite v4 eS Mini | Pulsar | exterior scan | pulsar-xlite-v4-es-mini.md
+- `pulsar-xlite-v4-medium` | Pulsar Xlite v4 Medium | Pulsar | exterior scan | pulsar-xlite-v4-medium.md
+- `pulsar-xlite-v4-mini` | Pulsar Xlite v4 Mini | Pulsar | exterior scan | pulsar-xlite-v4-mini.md
+- `pulsar-xlite-wired` | Pulsar Xlite Wired | Pulsar | exterior scan | pulsar-xlite-wired.md
+- `pulsar-zywoo-the-chosen-mouse-medium` | Pulsar ZywOo The Chosen Mouse - Medium | Pulsar | exterior scan | pulsar-zywoo-the-chosen-mouse-medium.md
+- `pulsar-zywoo-the-chosen-mouse-mini` | Pulsar ZywOo The Chosen Mouse - Mini | Pulsar | exterior scan | pulsar-zywoo-the-chosen-mouse-mini.md
+- `pulsar-zywoo-the-chosen-mouse-gen-2-medium` | Pulsar ZywOo The Chosen Mouse Gen.2 - Medium | Pulsar | exterior scan | pulsar-zywoo-the-chosen-mouse-gen-2-medium.md
+- `pulsar-zywoo-the-chosen-mouse-gen-2-mini` | Pulsar ZywOo The Chosen Mouse Gen.2 - Mini | Pulsar | exterior scan | pulsar-zywoo-the-chosen-mouse-gen-2-mini.md
+- `pulsar-zywoo-the-chosen-mouse-gen-3-medium` | Pulsar ZywOo The Chosen Mouse Gen.3 - Medium | Pulsar | exterior scan | pulsar-zywoo-the-chosen-mouse-gen-3-medium.md
+- `pulsar-zywoo-the-chosen-mouse-gen-3-mini` | Pulsar ZywOo The Chosen Mouse Gen.3 - Mini | Pulsar | exterior scan | pulsar-zywoo-the-chosen-mouse-gen-3-mini.md
+- `pwnage-stormbreaker` | Pwnage StormBreaker | Pwnage | exterior scan | pwnage-stormbreaker.md
+- `pwnage-stormbreaker-v2` | Pwnage StormBreaker V2 | Pwnage | exterior scan | pwnage-stormbreaker-v2.md
+- `pwnage-stormbreaker-v3` | Pwnage StormBreaker V3 | Pwnage | exterior scan | pwnage-stormbreaker-v3.md
+- `pwnage-symm-3` | Pwnage Symm 3 | Pwnage | exterior scan | pwnage-symm-3.md
+- `pwnage-trinity-cf` | Pwnage Trinity CF | Pwnage | exterior scan | pwnage-trinity-cf.md
+- `rapoo-vt0-air-max` | Rapoo VT0 Air Max | Rapoo | exterior scan | rapoo-vt0-air-max.md
+- `rapoo-vt0-gen-2` | Rapoo VT0 Gen-2 | Rapoo | exterior scan | rapoo-vt0-gen-2.md
+- `rapoo-vt0-max-gen-2` | Rapoo VT0 Max Gen-2 | Rapoo | exterior scan | rapoo-vt0-max-gen-2.md
+- `rapoo-vt0-max-master` | Rapoo VT0 Max Master | Rapoo | exterior scan | rapoo-vt0-max-master.md
+- `rapoo-vt1air-max` | Rapoo VT1 Air Max | Rapoo | exterior scan | rapoo-vt1air-max.md
+- `rapoo-vt1-gen-2` | Rapoo VT1 Gen-2 | Rapoo | exterior scan | rapoo-vt1-gen-2.md
+- `rapoo-vt1-max-gen-2` | Rapoo VT1 Max Gen-2 | Rapoo | exterior scan | rapoo-vt1-max-gen-2.md
+- `rapoo-vt1pro` | Rapoo VT1 Pro | Rapoo | exterior scan | rapoo-vt1pro.md
+- `rapoo-vt1pro-max` | Rapoo VT1 Pro Max | Rapoo | exterior scan | rapoo-vt1pro-max.md
+- `rapoo-vt2-air-max-v2` | Rapoo VT2 Air Max V2 | Rapoo | exterior scan | rapoo-vt2-air-max-v2.md
+- `rapoo-vt2-gen-2` | Rapoo VT2 Gen-2 | Rapoo | exterior scan | rapoo-vt2-gen-2.md
+- `rapoo-vt2-max-gen-3` | Rapoo VT2 Max Gen 3 | Rapoo | exterior scan | rapoo-vt2-max-gen-3.md
+- `rapoo-vt2-max-gen-2` | Rapoo VT2 Max Gen-2 | Rapoo | exterior scan | rapoo-vt2-max-gen-2.md
+- `rapoo-vt2-max-master-v2` | Rapoo VT2 Max Master V2 | Rapoo | exterior scan | rapoo-vt2-max-master-v2.md
+- `rapoo-vt2-max-v2` | Rapoo VT2 Max V2 | Rapoo | exterior scan | rapoo-vt2-max-v2.md
+- `rapoo-vt2-v2` | Rapoo VT2 V2 | Rapoo | exterior scan | rapoo-vt2-v2.md
+- `rapoo-vt3-gen-2` | Rapoo VT3 Gen-2 | Rapoo | exterior scan | rapoo-vt3-gen-2.md
+- `rapoo-vt3-max-gen-3` | Rapoo VT3 Max Gen 3 | Rapoo | exterior scan | rapoo-vt3-max-gen-3.md
+- `rapoo-vt3-max-gen-2` | Rapoo VT3 Max Gen-2 | Rapoo | exterior scan | rapoo-vt3-max-gen-2.md
+- `rapoo-vt3-v2` | Rapoo VT3 V2 | Rapoo | exterior scan | rapoo-vt3-v2.md
+- `rapoo-vt3s-air-max` | Rapoo VT3s Air Max | Rapoo | exterior scan | rapoo-vt3s-air-max.md
+- `rapoo-vt3s-gen-2` | Rapoo VT3S Gen-2 | Rapoo | exterior scan | rapoo-vt3s-gen-2.md
+- `rapoo-vt3s-max-gen-2` | Rapoo VT3S Max Gen-2 | Rapoo | exterior scan | rapoo-vt3s-max-gen-2.md
+- `rapoo-vt3s-max-master` | Rapoo VT3S Max Master | Rapoo | exterior scan | rapoo-vt3s-max-master.md
+- `rapoo-vt3s-v2` | Rapoo VT3s V2 | Rapoo | exterior scan | rapoo-vt3s-v2.md
+- `rapoo-vt6` | Rapoo VT6 | Rapoo | exterior scan | rapoo-vt6.md
+- `rapoo-vt6-max` | Rapoo VT6 Max | Rapoo | exterior scan | rapoo-vt6-max.md
+- `rapoo-vt7-gen-2` | Rapoo VT7 Gen-2 | Rapoo | exterior scan | rapoo-vt7-gen-2.md
+- `rapoo-vt7-max-gen-3` | Rapoo VT7 Max Gen 3 | Rapoo | exterior scan | rapoo-vt7-max-gen-3.md
+- `rapoo-vt7-max-gen-2` | Rapoo VT7 Max Gen-2 | Rapoo | exterior scan | rapoo-vt7-max-gen-2.md
+- `rapoo-vt7-v2` | Rapoo VT7 V2 | Rapoo | exterior scan | rapoo-vt7-v2.md
+- `rapoo-vt9-gen-2` | Rapoo VT9 Gen-2 | Rapoo | exterior scan | rapoo-vt9-gen-2.md
+- `rapoo-vt9-max-gen-2` | Rapoo VT9 Max Gen-2 | Rapoo | exterior scan | rapoo-vt9-max-gen-2.md
+- `rapoo-vt9-v2` | Rapoo VT9 V2 | Rapoo | exterior scan | rapoo-vt9-v2.md
+- `rawm-er21` | RAWM ER21 | RAWM | exterior scan | rawm-er21.md
+- `rawm-er21-pro` | RAWM ER21 Pro | RAWM | exterior scan | rawm-er21-pro.md
+- `rawm-es21` | RAWM ES21 | RAWM | exterior scan | rawm-es21.md
+- `rawm-es21-m` | RAWM ES21 M | RAWM | exterior scan | rawm-es21-m.md
+- `rawm-es21-pro` | RAWM ES21 Pro | RAWM | exterior scan | rawm-es21-pro.md
+- `rawm-leviathan-v4` | RAWM Leviathan V4 | RAWM | exterior scan | rawm-leviathan-v4.md
+- `rawm-leviathan-v4-gt` | RAWM Leviathan V4 GT | RAWM | exterior scan | rawm-leviathan-v4-gt.md
+- `rawm-sa-mh01` | RAWM MH01 | RAWM | exterior scan | rawm-sa-mh01.md
+- `rawm-sa-mh01-pro` | RAWM MH01 Pro | RAWM | exterior scan | rawm-sa-mh01-pro.md
+- `rawm-sa-sh01` | RAWM SH01 | RAWM | exterior scan | rawm-sa-sh01.md
+- `rawm-sa-sh01-pro` | RAWM SH01 Pro | RAWM | exterior scan | rawm-sa-sh01-pro.md
+- `razer-basilisk-ultimate` | Razer Basilisk Ultimate | Razer | exterior scan | razer-basilisk-ultimate.md
+- `razer-basilisk-v2` | Razer Basilisk V2 | Razer | exterior scan | razer-basilisk-v2.md
+- `razer-basilisk-v3` | Razer Basilisk V3 | Razer | exterior scan | razer-basilisk-v3.md
+- `razer-basilisk-v3-35k` | Razer Basilisk V3 35K | Razer | exterior scan | razer-basilisk-v3-35k.md
+- `razer-basilisk-v3-pro` | Razer Basilisk V3 Pro | Razer | exterior scan | razer-basilisk-v3-pro.md
+- `razer-basilisk-v3-pro-35k` | Razer Basilisk V3 Pro 35K | Razer | exterior scan | razer-basilisk-v3-pro-35k.md
+- `razer-basilisk-v3-x-hyperspeed` | Razer Basilisk V3 X HyperSpeed | Razer | exterior scan | razer-basilisk-v3-x-hyperspeed.md
+- `razer-basilisk-x-hyperspeed` | Razer Basilisk X HyperSpeed | Razer | exterior scan | razer-basilisk-x-hyperspeed.md
+- `razer-cobra` | Razer Cobra | Razer | exterior scan | razer-cobra.md
+- `razer-cobra-hyperspeed` | Razer Cobra HyperSpeed | Razer | exterior scan | razer-cobra-hyperspeed.md
+- `razer-cobra-pro` | Razer Cobra Pro | Razer | exterior scan | razer-cobra-pro.md
+- `razer-deathadder-chroma` | Razer DeathAdder Chroma | Razer | exterior scan | razer-deathadder-chroma.md
+- `razer-deathadder-elite` | Razer DeathAdder Elite | Razer | exterior scan | razer-deathadder-elite.md
+- `razer-deathadder-essential` | Razer DeathAdder Essential | Razer | exterior scan | razer-deathadder-essential.md
+- `razer-deathadder-expert` | Razer DeathAdder Expert | Razer | exterior scan | razer-deathadder-expert.md
+- `razer-deathadder-v2` | Razer DeathAdder V2 | Razer | exterior scan | razer-deathadder-v2.md
+- `razer-deathadder-v2-pro` | Razer DeathAdder V2 Pro | Razer | exterior scan | razer-deathadder-v2-pro.md
+- `razer-deathadder-v2-x-hyperspeed` | Razer DeathAdder V2 X HyperSpeed | Razer | exterior scan | razer-deathadder-v2-x-hyperspeed.md
+- `razer-deathadder-v3` | Razer DeathAdder V3 | Razer | exterior scan | razer-deathadder-v3.md
+- `razer-deathadder-v3-pro` | Razer DeathAdder V3 Pro | Razer | exterior scan | razer-deathadder-v3-pro.md
+- `razer-deathadder-v4-pro` | Razer DeathAdder V4 Pro | Razer | exterior scan | razer-deathadder-v4-pro.md
+- `razer-naga-pro` | Razer Naga Pro | Razer | exterior scan | razer-naga-pro.md
+- `razer-naga-trinity` | Razer Naga Trinity | Razer | exterior scan | razer-naga-trinity.md
+- `razer-naga-v2-hyperspeed` | Razer Naga V2 HyperSpeed | Razer | exterior scan | razer-naga-v2-hyperspeed.md
+- `razer-naga-v2-pro` | Razer Naga V2 Pro | Razer | exterior scan | razer-naga-v2-pro.md
+- `razer-naga-v3-pro` | Razer Naga V3 Pro | Razer | exterior scan | razer-naga-v3-pro.md
+- `razer-naga-x` | Razer Naga X | Razer | exterior scan | razer-naga-x.md
+- `razer-pro-click-v2` | Razer Pro Click V2 | Razer | exterior scan | razer-pro-click-v2.md
+- `razer-pro-click-v2-vertical` | Razer Pro Click V2 Vertical | Razer | exterior scan | razer-pro-click-v2-vertical.md
+- `razer-viper-mini` | Razer Viper Mini | Razer | exterior scan | razer-viper-mini.md
+- `razer-viper-v3-hyperspeed` | Razer Viper V3 HyperSpeed | Razer | exterior scan | razer-viper-v3-hyperspeed.md
+- `razer-viper-v3-pro` | Razer Viper V3 Pro | Razer | exterior scan | razer-viper-v3-pro.md
+- `razer-viper-v3-pro-se` | Razer Viper V3 Pro SE | Razer | exterior scan | razer-viper-v3-pro-se.md
+- `razer-viper-v4-pro` | Razer Viper V4 Pro | Razer | exterior scan | razer-viper-v4-pro.md
+- `royal-kludge-m3` | RK Royal Kludge M3 | RK Royal Kludge | exterior scan | royal-kludge-m3.md
+- `royal-kludge-m30` | RK Royal Kludge M30 | RK Royal Kludge | exterior scan | royal-kludge-m30.md
+- `royal-kludge-m30-pro` | RK Royal Kludge M30 Pro | RK Royal Kludge | exterior scan | royal-kludge-m30-pro.md
+- `royal-kludge-mg5` | RK Royal Kludge MG5 | RK Royal Kludge | exterior scan | royal-kludge-mg5.md
+- `royal-kludge-mg6-pro` | RK Royal Kludge MG6 Pro | RK Royal Kludge | exterior scan | royal-kludge-mg6-pro.md
+- `scyrox-v12l` | Scyrox V12L | Scyrox | exterior scan | scyrox-v12l.md
+- `scyrox-v12m` | Scyrox V12M | Scyrox | exterior scan | scyrox-v12m.md
+- `scyrox-v6` | Scyrox V6 | Scyrox | exterior scan | scyrox-v6.md
+- `scyrox-v6s` | Scyrox V6S | Scyrox | exterior scan | scyrox-v6s.md
+- `scyrox-v8` | Scyrox V8 | Scyrox | exterior scan | scyrox-v8.md
+- `scyrox-v8s` | Scyrox V8S | Scyrox | exterior scan | scyrox-v8s.md
+- `steelseries-rival-pro` | SteelSeries Rival Pro | SteelSeries | exterior scan | steelseries-rival-pro.md
+- `steelseries-rival-pro-mini` | SteelSeries Rival Pro Mini | SteelSeries | exterior scan | steelseries-rival-pro-mini.md
+- `steelseries-sensei-pro` | SteelSeries Sensei Pro | SteelSeries | exterior scan | steelseries-sensei-pro.md
+- `steelseries-sensei-pro-mini` | SteelSeries Sensei Pro Mini | SteelSeries | exterior scan | steelseries-sensei-pro-mini.md
+- `strayfe-m55-pro-8k` | strayfe M55 Pro 8k | strayfe | exterior scan | strayfe-m55-pro-8k.md
+- `sven-rx-g970w` | SVEN RX G970W | SVEN | exterior scan | sven-rx-g970w.md
+- `swiftpoint-z3` | Swiftpoint Z3 | Swiftpoint | exterior scan | swiftpoint-z3.md
+- `teevolution-terra` | Teevolution Terra | Teevolution | exterior scan | teevolution-terra.md
+- `unius-black-lotus` | UNIUS Black Lotus | UNIUS | exterior scan | unius-black-lotus.md
+- `vancer-groove` | Vancer Groove | Vancer | exterior scan | vancer-groove.md
+- `vancer-thrash` | Vancer Thrash | Vancer | exterior scan | vancer-thrash.md
+- `vancer-x-arbiter-akitsu` | Vancer x Arbiter Studio AKITSU | Vancer | exterior scan | vancer-x-arbiter-akitsu.md
+- `varo-v1-superlight` | VARO V1 Superlight | VARO | exterior scan | varo-v1-superlight.md
+- `vaxee-e1-wireless-4k` | VAXEE E1 Wireless 4K | VAXEE | exterior scan | vaxee-e1-wireless-4k.md
+- `vaxee-np-01-ergo` | VAXEE NP-01 Ergo | VAXEE | exterior scan | vaxee-np-01-ergo.md
+- `vaxee-np-01s-v3` | VAXEE NP-01S V3 | VAXEE | exterior scan | vaxee-np-01s-v3.md
+- `vaxee-outset-ax` | VAXEE OUTSET AX | VAXEE | exterior scan | vaxee-outset-ax.md
+- `vaxee-outset-ax-wireless` | VAXEE OUTSET AX Wireless | VAXEE | exterior scan | vaxee-outset-ax-wireless.md
+- `vaxee-outset-ax-wireless-4k` | VAXEE OUTSET AX Wireless 4K | VAXEE | exterior scan | vaxee-outset-ax-wireless-4k.md
+- `vaxee-xe` | VAXEE XE | VAXEE | exterior scan | vaxee-xe.md

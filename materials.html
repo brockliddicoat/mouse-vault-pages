@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shell materials · Mouse Vault</title>
+<meta name="description" content="What the shell of each mouse is made of, and how we know: confirmed by the maker, taken from a product listing, or not known.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="help" type="text/plain" href="llms.txt" title="Guide for AI tools">
+<script type="module" src="assets/js/materials.js"></script>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the list</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Mouse Vault</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-home" href="index.html">Library</a>
+      <a href="collections/printables-755158.html">CAD forms</a>
+      <a href="sources.html">Sources</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Shell materials</h1>
+      <p class="lede">What the shell of each mouse is made of, and how we know.</p>
+    </header>
+
+    <section class="section" aria-label="How much is known">
+      <div class="metrics is-4" id="stats">
+        <div class="metric"><span class="label">Confirmed by the maker</span><span class="metric-v is-unknown">…</span></div>
+        <div class="metric"><span class="label">Partly confirmed</span><span class="metric-v is-unknown">…</span></div>
+        <div class="metric"><span class="label">Listed, not confirmed</span><span class="metric-v is-unknown">…</span></div>
+        <div class="metric"><span class="label">Not known</span><span class="metric-v is-unknown">…</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <form class="lib-tools" role="search" id="tools" onsubmit="return false">
+        <label class="search">
+          <span class="sr-only">Search mice and materials</span>
+          <input type="search" id="q" placeholder="Search by mouse, brand or material" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        </label>
+        <div class="lib-selects">
+          <label class="field"><span class="label">Brand</span>
+            <select class="select" id="brand"><option value="">All brands</option></select>
+          </label>
+          <label class="field"><span class="label">How we know</span>
+            <select class="select" id="evidence">
+              <option value="">Any</option>
+              <option value="manufacturer_verified">Confirmed by the maker</option>
+              <option value="manufacturer_partial">Partly confirmed</option>
+              <option value="secondary_only">Listed, not confirmed</option>
+              <option value="unresolved">Not known</option>
+            </select>
+          </label>
+        </div>
+      </form>
+      <div class="lib-meta">
+        <p class="lib-count" id="count" role="status">Loading the materials record…</p>
+        <div class="lib-meta-end"><button class="btn btn-quiet" type="button" id="clear" hidden>Clear filters</button></div>
+      </div>
+      <ul class="ledger" id="list"></ul>
+      <noscript><p class="note is-attention">This list needs JavaScript. The data is in <a href="shell-materials.json.gz">shell-materials.json.gz</a>, and each mouse’s text report under <a href="agent/index.md">agent/</a> names its material.</p></noscript>
+    </section>
+
+    <section class="section two-col">
+      <h2>Reading this list</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Confirmed by the maker</strong> means the maker’s own page names the material for this exact model.</li>
+          <li><strong>Partly confirmed</strong> means the maker names the material of some regions, such as the top shell, and says nothing about the rest.</li>
+          <li><strong>Listed, not confirmed</strong> means a product listing names a general material such as “plastic”. Plastic does not mean ABS.</li>
+          <li><strong>Not known</strong> means no reliable source was found.</li>
+        </ul>
+        <p>A confirmed material is a type, not a grade. It does not tell you the exact plastic, alloy or carbon layup, or how strong the finished part is.</p>
+        <p>Two mice that share a 3D file do not share a material claim: each model and colour is checked on its own. The data file is <a href="shell-materials.json.gz" download>shell-materials.json.gz</a>. <span id="updated"></span></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <nav aria-label="More">
+        <a href="sources.html">Sources and licences</a>
+        <a href="materials.html">Shell materials</a>
+        <a href="priorities.html">Shortlist</a>
+        <a href="archive.html">Scan archive</a>
+        <a href="llms.txt">For AI tools</a>
+      </nav>
+      <p>The 3D models belong to their makers and are shown here for study. The website code is MIT licensed. <a href="MODEL-NOTICES.txt">Model notices</a> · <a href="WEBSITE-LICENSE.txt">Website licence</a></p>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Colour theme">
+      <span class="label">Theme</span>
+      <button type="button" data-theme="auto">Auto</button>
+      <button type="button" data-theme="light">Light</button>
+      <button type="button" data-theme="dark">Dark</button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

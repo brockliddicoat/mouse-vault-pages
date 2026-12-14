@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shortlist · Mouse Vault</title>
+<meta name="description" content="Choose the mice you want finished, checked and made ready for stress tests. Your list is saved in your own browser.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="help" type="text/plain" href="llms.txt" title="Guide for AI tools">
+<script type="module" src="assets/js/shortlist.js"></script>
+</head>
+<body>
+<a class="skip" href="#add">Skip to the list of mice</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Mouse Vault</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-home" href="index.html">Library</a>
+      <a href="collections/printables-755158.html">CAD forms</a>
+      <a href="sources.html">Sources</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="label">What gets worked on next</span>
+      <h1>Shortlist</h1>
+      <p class="lede">Choose the mice you want finished, checked and made ready for stress tests, and put them in order. Your list is saved in this browser only.</p>
+    </header>
+
+    <section class="section two-col" id="shortlist" tabindex="-1">
+      <h2>Your shortlist <span class="num muted" id="pick-count"></span></h2>
+      <div class="stack-lg">
+        <p class="soft" id="pick-empty">Nothing chosen yet. Add a mouse from the list below, then put your choices in order here.</p>
+        <ol class="pick" id="pick-list"></ol>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" id="export" disabled>Save the list as a file</button>
+          <button class="btn" type="button" id="import">Load a saved list</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </div>
+        <p class="small muted" id="save-state" role="status">Kept in this browser. Save it as a file to share it or to keep a copy.</p>
+        <p class="note">Choosing a mouse does not start a stress test. It says which models to finish first: find the missing parts, check materials and joints, and build a mesh that can be solved.</p>
+      </div>
+    </section>
+
+    <section class="section" id="add">
+      <div class="section-head">
+        <h2>Add mice</h2>
+        <div class="segmented" id="scope" role="group" aria-label="Which brands to list">
+          <button type="button" data-scope="major" aria-pressed="true">Major brands</button>
+          <button type="button" data-scope="all" aria-pressed="false">All brands</button>
+        </div>
+      </div>
+      <form class="lib-tools" role="search" onsubmit="return false">
+        <label class="search">
+          <span class="sr-only">Search mice</span>
+          <input type="search" id="q" placeholder="Search by brand or name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        </label>
+        <div class="lib-selects">
+          <label class="field"><span class="label">Brand</span>
+            <select class="select" id="brand"><option value="">All major brands</option></select>
+          </label>
+          <label class="field"><span class="label">What we have</span>
+            <select class="select" id="have">
+              <option value="">Anything</option>
+              <option value="board">With circuit board</option>
+              <option value="parts">Shell and parts</option>
+              <option value="shape">Outside shape only</option>
+              <option value="none">No model yet</option>
+            </select>
+          </label>
+        </div>
+      </form>
+      <div class="lib-meta">
+        <p class="lib-count" id="count" role="status">Loading the list…</p>
+      </div>
+      <ul class="add-list" id="models"></ul>
+      <p class="more-row"><button class="btn" type="button" id="more" hidden>Show more</button></p>
+      <p class="note">“No model yet” is a request, not a file: the vault has no usable 3D model of that mouse. Outside-shape scans have nothing inside them. <span id="sim-state"></span></p>
+      <noscript><p class="note is-attention">The shortlist needs JavaScript. The list of mice it draws on is <a href="priority-catalog.json">priority-catalog.json</a>.</p></noscript>
+
+      <div class="bar" id="jump" hidden><a class="btn" href="#shortlist">Your shortlist <span class="num" id="jump-count">0</span></a></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <nav aria-label="More">
+        <a href="sources.html">Sources and licences</a>
+        <a href="materials.html">Shell materials</a>
+        <a href="priorities.html">Shortlist</a>
+        <a href="archive.html">Scan archive</a>
+        <a href="llms.txt">For AI tools</a>
+      </nav>
+      <p>The 3D models belong to their makers and are shown here for study. The website code is MIT licensed. <a href="MODEL-NOTICES.txt">Model notices</a> · <a href="WEBSITE-LICENSE.txt">Website licence</a></p>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Colour theme">
+      <span class="label">Theme</span>
+      <button type="button" data-theme="auto">Auto</button>
+      <button type="button" data-theme="light">Light</button>
+      <button type="button" data-theme="dark">Dark</button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

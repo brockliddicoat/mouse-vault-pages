@@ -1,0 +1,129 @@
+{
+  "generated": "2026-11-14T01:27:50.484888+00:00",
+  "collection": "printables-755158",
+  "form": "SoraV2",
+  "step_sha256": "ca261c148491f03ed0b41ac772a9acdcc8206639c1d9affd3cad8beb68c14530",
+  "files": [
+    {
+      "source_file_id": "3733466",
+      "form": "SoraV2",
+      "display_name": "Sorav2.step",
+      "archive_member": "SoraV2/sorav2.step",
+      "format": "STEP",
+      "bytes": 562463,
+      "sha256": "ca261c148491f03ed0b41ac772a9acdcc8206639c1d9affd3cad8beb68c14530",
+      "url": "cad/printables-755158/SoraV2/sorav2.step",
+      "source_created": "2024-05-20T19:06:33.638571+00:00"
+    },
+    {
+      "source_file_id": "3733467",
+      "form": "SoraV2",
+      "display_name": "Sorav2.f3d",
+      "archive_member": "SoraV2/sorav2.f3d",
+      "format": "F3D",
+      "bytes": 1590927,
+      "sha256": "cb024950a095c0fa4ce0e04f6c56455ba141de9e8b7e70a73f1b67dfc43685fa",
+      "url": "cad/printables-755158/SoraV2/sorav2.f3d",
+      "source_created": "2024-05-20T19:06:33.730565+00:00"
+    }
+  ],
+  "geometry": {
+    "units": "mm",
+    "axes": "Native STEP X/Y/Z; no manufacturer nose/up orientation is asserted. OpenCascade imports STEP length units into millimetres.",
+    "bounds_mm": {
+      "min": [
+        -30.880238295332006,
+        -59.513291260367,
+        -1.0000000022205138e-07
+      ],
+      "max": [
+        30.880238295332084,
+        60.770469350381845,
+        36.28463773816295
+      ]
+    },
+    "size_xyz_mm": [
+      61.76047659066409,
+      120.28376061074884,
+      36.28463783816295
+    ],
+    "solids": 2,
+    "shells": 2,
+    "faces": 39,
+    "edges": 95,
+    "vertices": 60,
+    "valid_brep": true,
+    "solid_volume_mm3": 17545.194678558135,
+    "solid_volume_centroid_mm": [
+      0.41370059413382815,
+      0.9369255089561204,
+      12.899601885383717
+    ],
+    "surface_area_mm2": 35902.2573654556,
+    "method": "OpenCascade analytic BRep bounds and mass properties; no mesh conversion, scaling to manufacturer dimensions, smoothing or repair. Solid form volume is not the volume of a production mouse shell."
+  },
+  "step_product_names": [
+    [
+      "Sorav2",
+      "Sorav2 v3"
+    ]
+  ],
+  "step_text_pages": [
+    {
+      "url": "agent/collections/printables-755158/sora-v2/step-1.md",
+      "first_line": 1,
+      "last_line": 1146,
+      "source_bytes": 63950
+    },
+    {
+      "url": "agent/collections/printables-755158/sora-v2/step-2.md",
+      "first_line": 1147,
+      "last_line": 1981,
+      "source_bytes": 63944
+    },
+    {
+      "url": "agent/collections/printables-755158/sora-v2/step-3.md",
+      "first_line": 1982,
+      "last_line": 2699,
+      "source_bytes": 63982
+    },
+    {
+      "url": "agent/collections/printables-755158/sora-v2/step-4.md",
+      "first_line": 2700,
+      "last_line": 3447,
+      "source_bytes": 63929
+    },
+    {
+      "url": "agent/collections/printables-755158/sora-v2/step-5.md",
+      "first_line": 3448,
+      "last_line": 4171,
+      "source_bytes": 63947
+    },
+    {
+      "url": "agent/collections/printables-755158/sora-v2/step-6.md",
+      "first_line": 4172,
+      "last_line": 4919,
+      "source_bytes": 63986
+    },
+    {
+      "url": "agent/collections/printables-755158/sora-v2/step-7.md",
+      "first_line": 4920,
+      "last_line": 5673,
+      "source_bytes": 63917
+    },
+    {
+      "url": "agent/collections/printables-755158/sora-v2/step-8.md",
+      "first_line": 5674,
+      "last_line": 6412,
+      "source_bytes": 63943
+    },
+    {
+      "url": "agent/collections/printables-755158/sora-v2/step-9.md",
+      "first_line": 6413,
+      "last_line": 7031,
+      "source_bytes": 50865
+    }
+  ],
+  "fusion_reading": "Original editable Fusion 360 archive is provided unchanged. The measured geometry here is from its companion STEP; the F3D feature timeline was not interpreted.",
+  "scope": "Approximate outer shape form. No PCB, screws, hinges, tensioners, shell ribs, production wall thickness or assembly completeness is established."
+}

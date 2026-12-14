@@ -1,0 +1,10 @@
+Xtrfy MZ1 printable scan derivative — Scout339 (@Scout339_201671)
+https://www.printables.com/model/113133-mouse-shape-tester-megapack
+https://www.printables.com/@Scout339_201671
+
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Scout339's hand-refined, one-piece printable exterior derived from a scan. This is not an FMM asset or an internal assembly. The author modified the scan for printing. The Vault preserves every supplied STL triangle and position; it adds no smoothing, filling, simplification or triangle removal. Unitless STL coordinates are interpreted as millimetres, without nominal-size fitting.
+
+Original STL is unchanged. The GLB conversion and scan-derived numerical drawings/height grids/triangle datasets remain CC BY-SA 4.0. Keep this attribution, license link and modification notice with copies. Website code retains its separate MIT license. Mouse names and design rights remain with their owners.

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · Mouse Vault</title>
+<meta name="description" content="There is nothing at this address. Search the library or go back to the start.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<!-- This page is shown for any missing address, at any depth, so its relative links may point at
+     the wrong folder. The few rules below keep it readable until the script at the end has found
+     the site's real root and corrected every link, including the style sheets. -->
+<style>
+  body { margin: 0; font: 400 1rem/1.5 "Inter", "Helvetica Neue", "Segoe UI", system-ui, sans-serif; background: #f5f5f2; color: #0d0d0d; }
+  @media (prefers-color-scheme: dark) { body { background: #0c0c0d; color: #efefec; } }
+  a { color: inherit; }
+  .wrap { max-width: 84rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Mouse Vault</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-home" href="index.html">Library</a>
+      <a href="collections/printables-755158.html">CAD forms</a>
+      <a href="sources.html">Sources</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="label">Page not found</span>
+      <h1>Nothing lives at this address</h1>
+      <p class="lede">The page may have moved when the site was redesigned, or the link may be mistyped.</p>
+      <div class="note is-attention" id="suggest" hidden></div>
+    </header>
+
+    <section class="section two-col">
+      <h2>Find a mouse</h2>
+      <div class="stack-lg">
+        <form class="search" action="index.html" method="get" role="search">
+          <label class="sr-only" for="q">Search the library</label>
+          <input type="search" id="q" name="q" placeholder="Search by brand or name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        </form>
+        <ul class="rows">
+          <li><span><a href="index.html">The library</a><span class="row-sub">Every mouse, with search and filters.</span></span></li>
+          <li><span><a href="archive.html">Scan archive</a><span class="row-sub">Find earlier exterior scans by name.</span></span></li>
+          <li><span><a href="sources.html">Sources and licences</a><span class="row-sub">Where the models came from and what you may do with them.</span></span></li>
+          <li><span><a href="agent/index.md">Every model as text</a><span class="row-sub">For AI tools and for reading without a 3D viewer.</span></span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <nav aria-label="More">
+        <a href="sources.html">Sources and licences</a>
+        <a href="materials.html">Shell materials</a>
+        <a href="priorities.html">Shortlist</a>
+        <a href="archive.html">Scan archive</a>
+        <a href="llms.txt">For AI tools</a>
+      </nav>
+      <p>The 3D models belong to their makers and are shown here for study. The website code is MIT licensed. <a href="MODEL-NOTICES.txt">Model notices</a> · <a href="WEBSITE-LICENSE.txt">Website licence</a></p>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Colour theme">
+      <span class="label">Theme</span>
+      <button type="button" data-theme="auto">Auto</button>
+      <button type="button" data-theme="light">Light</button>
+      <button type="button" data-theme="dark">Dark</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(async function () {
+  'use strict';
+  // 1. Find the folder the site lives in: the highest folder on this path that holds library-version.json.
+  var folders = location.pathname.split('/').slice(1, -1).slice(0, 6);
+  var root = null;
+  var candidate = '/';
+  for (var i = 0; i <= folders.length && root === null; i++) {
+    if (i > 0) candidate += folders[i - 1] + '/';
+    try {
+      var response = await fetch(candidate + 'library-version.json', { cache: 'no-store' });
+      var info = response.ok ? await response.json() : null;
+      if (info && typeof info.entries === 'number') root = candidate;
+    } catch (error) { /* not here; try one folder deeper */ }
+  }
+  if (root === null) return; // opened from disk, or the marker file is gone: the relative links stay as they are
+
+  // 2. Point every relative link, style sheet and form at that folder.
+  var relative = function (value) { return value && !/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(value); };
+  document.querySelectorAll('a[href], link[href]').forEach(function (element) {
+    var value = element.getAttribute('href');
+    if (relative(value)) element.setAttribute('href', root + value);
+  });
+  document.querySelectorAll('form[action]').forEach(function (form) {
+    if (relative(form.getAttribute('action'))) form.setAttribute('action', root + form.getAttribute('action'));
+  });
+  import(root + 'assets/js/site.js').catch(function () { /* the theme buttons simply stay idle */ });
+
+  // 3. If the address looks like one the earlier site used, or like a mouse's name, say where that is now.
+  var rest = decodeURIComponent(location.pathname.slice(root.length)).replace(/\/+$/, '');
+  var suggest = document.getElementById('suggest');
+  var offer = function (lead, href, words) {
+    var link = document.createElement('a');
+    link.href = root + href;
+    link.textContent = words;
+    var line = document.createElement('p');
+    line.append(lead + ' ', link, '.');
+    suggest.replaceChildren(line);
+    suggest.hidden = false;
+  };
+  var exists = async function (path) {
+    try { return (await fetch(root + path, { method: 'HEAD' })).ok; } catch (error) { return false; }
+  };
+  var match;
+  if (/^(api|editor)(\/|$)/.test(rest) || /^ai\/source/.test(rest)) {
+    offer('This address belonged to the earlier version of the site, which ran on a server. This copy is plain files; how it is built is on', 'source.html', 'the page about the website');
+  } else if ((match = /^ai\/scans\/([^/]+)/.exec(rest)) && await exists('agent/scans/' + match[1] + '.md')) {
+    offer('This shape scan is now a text report:', 'agent/scans/' + encodeURIComponent(match[1]) + '.md', 'agent/scans/' + match[1] + '.md');
+  } else if (/^ai\/scans$/.test(rest)) {
+    offer('The shape scans are now listed in', 'agent/scans/index.md', 'agent/scans/index.md');
+  } else if ((match = /^ai\/model\/([^/]+)/.exec(rest)) && await exists('agent/' + match[1] + '.md')) {
+    offer('This model is now a text report:', 'agent/' + encodeURIComponent(match[1]) + '.md', 'agent/' + match[1] + '.md');
+  } else if (/^ai(\/|$)/.test(rest)) {
+    offer('The text pages for AI tools now start at', 'agent/index.md', 'agent/index.md');
+  } else {
+    var slug = rest.split('/').pop().replace(/\.(html?|md|json|glb)$/i, '').toLowerCase();
+    if (slug && slug !== '404') {
+      try {
+        var catalog = await (await fetch(root + 'catalog.json')).json();
+        var model = catalog.models.find(function (entry) {
+          return entry.id.toLowerCase() === slug || entry.geometryId.toLowerCase() === slug || (entry.catalogAliases || []).some(function (alias) { return String(alias).toLowerCase() === slug; });
+        });
+        if (model) offer('Were you looking for the ' + model.name.split(/\s+·\s+/)[0] + '? Its page is', 'mouse.html?id=' + encodeURIComponent(model.id), 'here');
+      } catch (error) { /* no suggestion */ }
+    }
+  }
+})();
+</script>
+</body>
+</html>

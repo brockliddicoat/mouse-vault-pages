@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "collections": [
+    {
+      "id": "printables-755158",
+      "title": "Mouse shape forms STEP/F3D files",
+      "file_count": 14,
+      "form_count": 7,
+      "source_url": "https://www.printables.com/model/755158-mouse-shape-forms-stepf3d-files",
+      "author": {
+        "name": "TomHoyleDesign",
+        "handle": "TomHoyle_177431",
+        "url": "https://www.printables.com/@TomHoyle_177431"
+      },
+      "license": {
+        "name": "Creative Commons Attribution 4.0 International",
+        "spdx": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "credit_url": "cad/printables-755158/CREDIT-AND-LICENSE.txt"
+      },
+      "agent_url": "agent/collections/printables-755158.md",
+      "page_url": "collections/printables-755158.html"
+    }
+  ],
+  "generated": "2026-11-14T01:27:50.484888+00:00"
+}

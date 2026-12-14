@@ -1,0 +1,643 @@
+{
+  "generated": "2026-11-14T01:27:50.484888+00:00",
+  "schema_version": 1,
+  "id": "printables-755158",
+  "title": "Mouse shape forms STEP/F3D files",
+  "source_url": "https://www.printables.com/model/755158-mouse-shape-forms-stepf3d-files",
+  "author": {
+    "name": "TomHoyleDesign",
+    "handle": "TomHoyle_177431",
+    "url": "https://www.printables.com/@TomHoyle_177431"
+  },
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit_url": "cad/printables-755158/CREDIT-AND-LICENSE.txt"
+  },
+  "file_count": 14,
+  "form_count": 7,
+  "scope": "Approximate exterior CAD shape forms for modding, not internal mouse assemblies. STEP and F3D originals are unchanged. F3D timelines are not decoded by the text layer.",
+  "files": [
+    {
+      "source_file_id": "3733466",
+      "form": "SoraV2",
+      "display_name": "Sorav2.step",
+      "archive_member": "SoraV2/sorav2.step",
+      "format": "STEP",
+      "bytes": 562463,
+      "sha256": "ca261c148491f03ed0b41ac772a9acdcc8206639c1d9affd3cad8beb68c14530",
+      "url": "cad/printables-755158/SoraV2/sorav2.step",
+      "source_created": "2024-05-20T19:06:33.638571+00:00"
+    },
+    {
+      "source_file_id": "3733467",
+      "form": "SoraV2",
+      "display_name": "Sorav2.f3d",
+      "archive_member": "SoraV2/sorav2.f3d",
+      "format": "F3D",
+      "bytes": 1590927,
+      "sha256": "cb024950a095c0fa4ce0e04f6c56455ba141de9e8b7e70a73f1b67dfc43685fa",
+      "url": "cad/printables-755158/SoraV2/sorav2.f3d",
+      "source_created": "2024-05-20T19:06:33.730565+00:00"
+    },
+    {
+      "source_file_id": "3719758",
+      "form": "U2",
+      "display_name": "U2.step",
+      "archive_member": "U2/u2.step",
+      "format": "STEP",
+      "bytes": 422843,
+      "sha256": "e5002812f5a3b20a428b3bcbbd85db6f3e7b07e340542ee6c5b5c0cdb6202708",
+      "url": "cad/printables-755158/U2/u2.step",
+      "source_created": "2024-05-17T10:45:58.880097+00:00"
+    },
+    {
+      "source_file_id": "3719759",
+      "form": "U2",
+      "display_name": "U2.f3d",
+      "archive_member": "U2/u2.f3d",
+      "format": "F3D",
+      "bytes": 526322,
+      "sha256": "46d32c850c278e3e6e0b2592957e0ddfc0e8def951a4cc4ec5a0d927a04447fc",
+      "url": "cad/printables-755158/U2/u2.f3d",
+      "source_created": "2024-05-17T10:45:58.942309+00:00"
+    },
+    {
+      "source_file_id": "3207049",
+      "form": "StarlightSmall",
+      "display_name": "StarlightSmall.step",
+      "archive_member": "StarlightSmall/starlightsmall.step",
+      "format": "STEP",
+      "bytes": 176088,
+      "sha256": "84af6833ba7a26026d31a997990344908f8ffd0fadfbe826251a3f725957da17",
+      "url": "cad/printables-755158/StarlightSmall/starlightsmall.step",
+      "source_created": "2024-02-07T19:15:57.341916+00:00"
+    },
+    {
+      "source_file_id": "3207050",
+      "form": "StarlightSmall",
+      "display_name": "StarlightSmall.f3d",
+      "archive_member": "StarlightSmall/starlightsmall.f3d",
+      "format": "F3D",
+      "bytes": 3328425,
+      "sha256": "13e762e52c473f2830a4847ec472f6146413c9c0edb5c247b54610bc7aa04d88",
+      "url": "cad/printables-755158/StarlightSmall/starlightsmall.f3d",
+      "source_created": "2024-02-07T19:15:57.760356+00:00"
+    },
+    {
+      "source_file_id": "3206112",
+      "form": "Atlantis",
+      "display_name": "Atlantis.f3d",
+      "archive_member": "Atlantis/atlantis.f3d",
+      "format": "F3D",
+      "bytes": 2601338,
+      "sha256": "e6919265c9711f16212ba6402c74d9900454198081a7cd8fd059fea1f6d1a284",
+      "url": "cad/printables-755158/Atlantis/atlantis.f3d",
+      "source_created": "2024-02-07T15:14:26.871563+00:00"
+    },
+    {
+      "source_file_id": "3206113",
+      "form": "Atlantis",
+      "display_name": "Atlantis.step",
+      "archive_member": "Atlantis/atlantis.step",
+      "format": "STEP",
+      "bytes": 241840,
+      "sha256": "327c01ccf5077fcecf688c642a293ef0b33a1e7dbfaf1d39ca2a24c8e0e2bcc3",
+      "url": "cad/printables-755158/Atlantis/atlantis.step",
+      "source_created": "2024-02-07T15:14:26.895134+00:00"
+    },
+    {
+      "source_file_id": "3206114",
+      "form": "DAV3",
+      "display_name": "DAV3.f3d",
+      "archive_member": "DAV3/DAV3.f3d",
+      "format": "F3D",
+      "bytes": 863118,
+      "sha256": "c49113ba6deb2e08fb39122dcebeaa58af3be8a23165c517476f3f4ba0396e78",
+      "url": "cad/printables-755158/DAV3/DAV3.f3d",
+      "source_created": "2024-02-07T15:14:26.903811+00:00"
+    },
+    {
+      "source_file_id": "3206115",
+      "form": "DAV3",
+      "display_name": "DAV3.step",
+      "archive_member": "DAV3/dav3.step",
+      "format": "STEP",
+      "bytes": 194849,
+      "sha256": "652b3d10e776f317b4f972f2154a3e24c50c2f7e6f914bb95f78a07630211192",
+      "url": "cad/printables-755158/DAV3/dav3.step",
+      "source_created": "2024-02-07T15:14:26.911975+00:00"
+    },
+    {
+      "source_file_id": "3206116",
+      "form": "XM1",
+      "display_name": "xm1.step",
+      "archive_member": "XM1/xm1.step",
+      "format": "STEP",
+      "bytes": 162065,
+      "sha256": "5c27c7a3f9ee453dce50370f57f7f1baa3b9707023b6b23f72478c9aba74c033",
+      "url": "cad/printables-755158/XM1/xm1.step",
+      "source_created": "2024-02-07T15:14:26.920651+00:00"
+    },
+    {
+      "source_file_id": "3206117",
+      "form": "XM1",
+      "display_name": "Xm1.f3d",
+      "archive_member": "XM1/xm1.f3d",
+      "format": "F3D",
+      "bytes": 501067,
+      "sha256": "900a388aa3e8e384debd35d82f272b2f5d60e6ed57238ba8130b3d9e639754c2",
+      "url": "cad/printables-755158/XM1/xm1.f3d",
+      "source_created": "2024-02-07T15:14:26.929651+00:00"
+    },
+    {
+      "source_file_id": "3206118",
+      "form": "NP01s",
+      "display_name": "np01s.step",
+      "archive_member": "NP01s/np01s.step",
+      "format": "STEP",
+      "bytes": 322412,
+      "sha256": "91dd01265635c9d8681a351b98be97f30514be3cce184cec40e7db8556c757fe",
+      "url": "cad/printables-755158/NP01s/np01s.step",
+      "source_created": "2024-02-07T15:14:26.938944+00:00"
+    },
+    {
+      "source_file_id": "3206119",
+      "form": "NP01s",
+      "display_name": "np01s.f3d",
+      "archive_member": "NP01s/np01s.f3d",
+      "format": "F3D",
+      "bytes": 1349713,
+      "sha256": "78355f904f6fed75a9a2f54e4593fa9bc96296d6f62b81b202114cffb1e9b462",
+      "url": "cad/printables-755158/NP01s/np01s.f3d",
+      "source_created": "2024-02-07T15:14:26.946537+00:00"
+    }
+  ],
+  "forms": [
+    {
+      "form": "SoraV2",
+      "slug": "sora-v2",
+      "files": [
+        {
+          "source_file_id": "3733466",
+          "form": "SoraV2",
+          "display_name": "Sorav2.step",
+          "archive_member": "SoraV2/sorav2.step",
+          "format": "STEP",
+          "bytes": 562463,
+          "sha256": "ca261c148491f03ed0b41ac772a9acdcc8206639c1d9affd3cad8beb68c14530",
+          "url": "cad/printables-755158/SoraV2/sorav2.step",
+          "source_created": "2024-05-20T19:06:33.638571+00:00"
+        },
+        {
+          "source_file_id": "3733467",
+          "form": "SoraV2",
+          "display_name": "Sorav2.f3d",
+          "archive_member": "SoraV2/sorav2.f3d",
+          "format": "F3D",
+          "bytes": 1590927,
+          "sha256": "cb024950a095c0fa4ce0e04f6c56455ba141de9e8b7e70a73f1b67dfc43685fa",
+          "url": "cad/printables-755158/SoraV2/sorav2.f3d",
+          "source_created": "2024-05-20T19:06:33.730565+00:00"
+        }
+      ],
+      "agent_url": "agent/collections/printables-755158/sora-v2/index.md",
+      "geometry": {
+        "units": "mm",
+        "axes": "Native STEP X/Y/Z; no manufacturer nose/up orientation is asserted. OpenCascade imports STEP length units into millimetres.",
+        "bounds_mm": {
+          "min": [
+            -30.880238295332006,
+            -59.513291260367,
+            -1.0000000022205138e-07
+          ],
+          "max": [
+            30.880238295332084,
+            60.770469350381845,
+            36.28463773816295
+          ]
+        },
+        "size_xyz_mm": [
+          61.76047659066409,
+          120.28376061074884,
+          36.28463783816295
+        ],
+        "solids": 2,
+        "shells": 2,
+        "faces": 39,
+        "edges": 95,
+        "vertices": 60,
+        "valid_brep": true,
+        "solid_volume_mm3": 17545.194678558135,
+        "solid_volume_centroid_mm": [
+          0.41370059413382815,
+          0.9369255089561204,
+          12.899601885383717
+        ],
+        "surface_area_mm2": 35902.2573654556,
+        "method": "OpenCascade analytic BRep bounds and mass properties; no mesh conversion, scaling to manufacturer dimensions, smoothing or repair. Solid form volume is not the volume of a production mouse shell."
+      }
+    },
+    {
+      "form": "U2",
+      "slug": "u2",
+      "files": [
+        {
+          "source_file_id": "3719758",
+          "form": "U2",
+          "display_name": "U2.step",
+          "archive_member": "U2/u2.step",
+          "format": "STEP",
+          "bytes": 422843,
+          "sha256": "e5002812f5a3b20a428b3bcbbd85db6f3e7b07e340542ee6c5b5c0cdb6202708",
+          "url": "cad/printables-755158/U2/u2.step",
+          "source_created": "2024-05-17T10:45:58.880097+00:00"
+        },
+        {
+          "source_file_id": "3719759",
+          "form": "U2",
+          "display_name": "U2.f3d",
+          "archive_member": "U2/u2.f3d",
+          "format": "F3D",
+          "bytes": 526322,
+          "sha256": "46d32c850c278e3e6e0b2592957e0ddfc0e8def951a4cc4ec5a0d927a04447fc",
+          "url": "cad/printables-755158/U2/u2.f3d",
+          "source_created": "2024-05-17T10:45:58.942309+00:00"
+        }
+      ],
+      "agent_url": "agent/collections/printables-755158/u2/index.md",
+      "geometry": {
+        "units": "mm",
+        "axes": "Native STEP X/Y/Z; no manufacturer nose/up orientation is asserted. OpenCascade imports STEP length units into millimetres.",
+        "bounds_mm": {
+          "min": [
+            -32.575533444100714,
+            -61.46988123276395,
+            -0.015021680861041565
+          ],
+          "max": [
+            32.38096887600886,
+            63.21308995265509,
+            38.3584335334177
+          ]
+        },
+        "size_xyz_mm": [
+          64.95650232010956,
+          124.68297118541904,
+          38.37345521427874
+        ],
+        "solids": 1,
+        "shells": 1,
+        "faces": 16,
+        "edges": 38,
+        "vertices": 24,
+        "valid_brep": true,
+        "solid_volume_mm3": 178361.64049929398,
+        "solid_volume_centroid_mm": [
+          -0.21010898313926774,
+          0.7237361581019129,
+          15.082469783317512
+        ],
+        "surface_area_mm2": 19577.45239922849,
+        "method": "OpenCascade analytic BRep bounds and mass properties; no mesh conversion, scaling to manufacturer dimensions, smoothing or repair. Solid form volume is not the volume of a production mouse shell."
+      }
+    },
+    {
+      "form": "StarlightSmall",
+      "slug": "starlight-small",
+      "files": [
+        {
+          "source_file_id": "3207049",
+          "form": "StarlightSmall",
+          "display_name": "StarlightSmall.step",
+          "archive_member": "StarlightSmall/starlightsmall.step",
+          "format": "STEP",
+          "bytes": 176088,
+          "sha256": "84af6833ba7a26026d31a997990344908f8ffd0fadfbe826251a3f725957da17",
+          "url": "cad/printables-755158/StarlightSmall/starlightsmall.step",
+          "source_created": "2024-02-07T19:15:57.341916+00:00"
+        },
+        {
+          "source_file_id": "3207050",
+          "form": "StarlightSmall",
+          "display_name": "StarlightSmall.f3d",
+          "archive_member": "StarlightSmall/starlightsmall.f3d",
+          "format": "F3D",
+          "bytes": 3328425,
+          "sha256": "13e762e52c473f2830a4847ec472f6146413c9c0edb5c247b54610bc7aa04d88",
+          "url": "cad/printables-755158/StarlightSmall/starlightsmall.f3d",
+          "source_created": "2024-02-07T19:15:57.760356+00:00"
+        }
+      ],
+      "agent_url": "agent/collections/printables-755158/starlight-small/index.md",
+      "geometry": {
+        "units": "mm",
+        "axes": "Native STEP X/Y/Z; no manufacturer nose/up orientation is asserted. OpenCascade imports STEP length units into millimetres.",
+        "bounds_mm": {
+          "min": [
+            -29.67222334988079,
+            -62.717898861324,
+            -0.018030906863179038
+          ],
+          "max": [
+            29.672223349881136,
+            53.55746822597714,
+            35.69192600613657
+          ]
+        },
+        "size_xyz_mm": [
+          59.34444669976193,
+          116.27536708730113,
+          35.70995691299975
+        ],
+        "solids": 1,
+        "shells": 1,
+        "faces": 8,
+        "edges": 16,
+        "vertices": 10,
+        "valid_brep": true,
+        "solid_volume_mm3": 141532.70197525967,
+        "solid_volume_centroid_mm": [
+          1.6546378074285744e-06,
+          -3.756713758284426,
+          13.811074320793754
+        ],
+        "surface_area_mm2": 16634.72200531661,
+        "method": "OpenCascade analytic BRep bounds and mass properties; no mesh conversion, scaling to manufacturer dimensions, smoothing or repair. Solid form volume is not the volume of a production mouse shell."
+      }
+    },
+    {
+      "form": "Atlantis",
+      "slug": "atlantis",
+      "files": [
+        {
+          "source_file_id": "3206112",
+          "form": "Atlantis",
+          "display_name": "Atlantis.f3d",
+          "archive_member": "Atlantis/atlantis.f3d",
+          "format": "F3D",
+          "bytes": 2601338,
+          "sha256": "e6919265c9711f16212ba6402c74d9900454198081a7cd8fd059fea1f6d1a284",
+          "url": "cad/printables-755158/Atlantis/atlantis.f3d",
+          "source_created": "2024-02-07T15:14:26.871563+00:00"
+        },
+        {
+          "source_file_id": "3206113",
+          "form": "Atlantis",
+          "display_name": "Atlantis.step",
+          "archive_member": "Atlantis/atlantis.step",
+          "format": "STEP",
+          "bytes": 241840,
+          "sha256": "327c01ccf5077fcecf688c642a293ef0b33a1e7dbfaf1d39ca2a24c8e0e2bcc3",
+          "url": "cad/printables-755158/Atlantis/atlantis.step",
+          "source_created": "2024-02-07T15:14:26.895134+00:00"
+        }
+      ],
+      "agent_url": "agent/collections/printables-755158/atlantis/index.md",
+      "geometry": {
+        "units": "mm",
+        "axes": "Native STEP X/Y/Z; no manufacturer nose/up orientation is asserted. OpenCascade imports STEP length units into millimetres.",
+        "bounds_mm": {
+          "min": [
+            -32.58089134068999,
+            -63.91311427293257,
+            -1.0000000055511151e-07
+          ],
+          "max": [
+            32.580899606089886,
+            59.94519503391261,
+            37.967753696992325
+          ]
+        },
+        "size_xyz_mm": [
+          65.16179094677987,
+          123.85830930684517,
+          37.967753796992326
+        ],
+        "solids": 1,
+        "shells": 1,
+        "faces": 14,
+        "edges": 32,
+        "vertices": 20,
+        "valid_brep": true,
+        "solid_volume_mm3": 180117.35347164018,
+        "solid_volume_centroid_mm": [
+          -0.005219252408297975,
+          -1.9723122308913337,
+          14.598727012671823
+        ],
+        "surface_area_mm2": 19815.64038754524,
+        "method": "OpenCascade analytic BRep bounds and mass properties; no mesh conversion, scaling to manufacturer dimensions, smoothing or repair. Solid form volume is not the volume of a production mouse shell."
+      }
+    },
+    {
+      "form": "DAV3",
+      "slug": "dav3",
+      "files": [
+        {
+          "source_file_id": "3206114",
+          "form": "DAV3",
+          "display_name": "DAV3.f3d",
+          "archive_member": "DAV3/DAV3.f3d",
+          "format": "F3D",
+          "bytes": 863118,
+          "sha256": "c49113ba6deb2e08fb39122dcebeaa58af3be8a23165c517476f3f4ba0396e78",
+          "url": "cad/printables-755158/DAV3/DAV3.f3d",
+          "source_created": "2024-02-07T15:14:26.903811+00:00"
+        },
+        {
+          "source_file_id": "3206115",
+          "form": "DAV3",
+          "display_name": "DAV3.step",
+          "archive_member": "DAV3/dav3.step",
+          "format": "STEP",
+          "bytes": 194849,
+          "sha256": "652b3d10e776f317b4f972f2154a3e24c50c2f7e6f914bb95f78a07630211192",
+          "url": "cad/printables-755158/DAV3/dav3.step",
+          "source_created": "2024-02-07T15:14:26.911975+00:00"
+        }
+      ],
+      "agent_url": "agent/collections/printables-755158/dav3/index.md",
+      "geometry": {
+        "units": "mm",
+        "axes": "Native STEP X/Y/Z; no manufacturer nose/up orientation is asserted. OpenCascade imports STEP length units into millimetres.",
+        "bounds_mm": {
+          "min": [
+            -34.13010287074329,
+            -65.25555304848766,
+            -0.16598338808075894
+          ],
+          "max": [
+            33.346964199696714,
+            63.62634317138185,
+            42.503173830167405
+          ]
+        },
+        "size_xyz_mm": [
+          67.47706707044,
+          128.8818962198695,
+          42.669157218248166
+        ],
+        "solids": 1,
+        "shells": 1,
+        "faces": 11,
+        "edges": 26,
+        "vertices": 17,
+        "valid_brep": true,
+        "solid_volume_mm3": 198750.01083322233,
+        "solid_volume_centroid_mm": [
+          0.5902417260025172,
+          -1.447414519526697,
+          15.905084560368573
+        ],
+        "surface_area_mm2": 20740.16009185471,
+        "method": "OpenCascade analytic BRep bounds and mass properties; no mesh conversion, scaling to manufacturer dimensions, smoothing or repair. Solid form volume is not the volume of a production mouse shell."
+      }
+    },
+    {
+      "form": "XM1",
+      "slug": "xm1",
+      "files": [
+        {
+          "source_file_id": "3206116",
+          "form": "XM1",
+          "display_name": "xm1.step",
+          "archive_member": "XM1/xm1.step",
+          "format": "STEP",
+          "bytes": 162065,
+          "sha256": "5c27c7a3f9ee453dce50370f57f7f1baa3b9707023b6b23f72478c9aba74c033",
+          "url": "cad/printables-755158/XM1/xm1.step",
+          "source_created": "2024-02-07T15:14:26.920651+00:00"
+        },
+        {
+          "source_file_id": "3206117",
+          "form": "XM1",
+          "display_name": "Xm1.f3d",
+          "archive_member": "XM1/xm1.f3d",
+          "format": "F3D",
+          "bytes": 501067,
+          "sha256": "900a388aa3e8e384debd35d82f272b2f5d60e6ed57238ba8130b3d9e639754c2",
+          "url": "cad/printables-755158/XM1/xm1.f3d",
+          "source_created": "2024-02-07T15:14:26.929651+00:00"
+        }
+      ],
+      "agent_url": "agent/collections/printables-755158/xm1/index.md",
+      "geometry": {
+        "units": "mm",
+        "axes": "Native STEP X/Y/Z; no manufacturer nose/up orientation is asserted. OpenCascade imports STEP length units into millimetres.",
+        "bounds_mm": {
+          "min": [
+            -33.16166465598057,
+            -61.37146378444271,
+            0.0014447292745065198
+          ],
+          "max": [
+            33.16166465598121,
+            61.49420249088893,
+            37.42940975253412
+          ]
+        },
+        "size_xyz_mm": [
+          66.32332931196179,
+          122.86566627533165,
+          37.42796502325962
+        ],
+        "solids": 1,
+        "shells": 1,
+        "faces": 9,
+        "edges": 24,
+        "vertices": 17,
+        "valid_brep": true,
+        "solid_volume_mm3": 174412.31051377524,
+        "solid_volume_centroid_mm": [
+          0.001971975571572409,
+          -1.368837355484594,
+          14.163047821554628
+        ],
+        "surface_area_mm2": 19412.81118291376,
+        "method": "OpenCascade analytic BRep bounds and mass properties; no mesh conversion, scaling to manufacturer dimensions, smoothing or repair. Solid form volume is not the volume of a production mouse shell."
+      }
+    },
+    {
+      "form": "NP01s",
+      "slug": "np01s",
+      "files": [
+        {
+          "source_file_id": "3206118",
+          "form": "NP01s",
+          "display_name": "np01s.step",
+          "archive_member": "NP01s/np01s.step",
+          "format": "STEP",
+          "bytes": 322412,
+          "sha256": "91dd01265635c9d8681a351b98be97f30514be3cce184cec40e7db8556c757fe",
+          "url": "cad/printables-755158/NP01s/np01s.step",
+          "source_created": "2024-02-07T15:14:26.938944+00:00"
+        },
+        {
+          "source_file_id": "3206119",
+          "form": "NP01s",
+          "display_name": "np01s.f3d",
+          "archive_member": "NP01s/np01s.f3d",
+          "format": "F3D",
+          "bytes": 1349713,
+          "sha256": "78355f904f6fed75a9a2f54e4593fa9bc96296d6f62b81b202114cffb1e9b462",
+          "url": "cad/printables-755158/NP01s/np01s.f3d",
+          "source_created": "2024-02-07T15:14:26.946537+00:00"
+        }
+      ],
+      "agent_url": "agent/collections/printables-755158/np01s/index.md",
+      "geometry": {
+        "units": "mm",
+        "axes": "Native STEP X/Y/Z; no manufacturer nose/up orientation is asserted. OpenCascade imports STEP length units into millimetres.",
+        "bounds_mm": {
+          "min": [
+            -32.0984530690946,
+            -60.596979969686494,
+            -1e-07
+          ],
+          "max": [
+            31.99392013606251,
+            60.0642927565867,
+            36.946519518891215
+          ]
+        },
+        "size_xyz_mm": [
+          64.09237320515712,
+          120.6612727262732,
+          36.946519618891216
+        ],
+        "solids": 1,
+        "shells": 1,
+        "faces": 9,
+        "edges": 28,
+        "vertices": 21,
+        "valid_brep": true,
+        "solid_volume_mm3": 168195.99773677456,
+        "solid_volume_centroid_mm": [
+          0.3128717125690072,
+          0.5519543739345573,
+          14.531628238680375
+        ],
+        "surface_area_mm2": 18530.071798820205,
+        "method": "OpenCascade analytic BRep bounds and mass properties; no mesh conversion, scaling to manufacturer dimensions, smoothing or repair. Solid form volume is not the volume of a production mouse shell."
+      }
+    }
+  ],
+  "archive": {
+    "name": "Complete original Printables download pack",
+    "url": "cad/printables-755158/original-printables-pack.zip",
+    "bytes": 11405666,
+    "sha256": "454a17f976232f7aa9d57eadfa4049dc85506df96403d2a4754f66aa600a2987"
+  },
+  "auxiliary_files": [
+    {
+      "name": "Original Printables description PDF",
+      "url": "cad/printables-755158/original-description.pdf",
+      "bytes": 138159,
+      "sha256": "f99f1f66003b773eff48ea82e974d2bbd924d6e645d442b99606074bd8cca31f"
+    }
+  ],
+  "agent_url": "agent/collections/printables-755158.md",
+  "page_url": "collections/printables-755158.html"
+}

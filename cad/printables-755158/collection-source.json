@@ -1,0 +1,337 @@
+{
+  "model": {
+    "id": "755158",
+    "slug": "mouse-shape-forms-stepf3d-files",
+    "name": "Mouse shape forms STEP/F3D files",
+    "authorship": "author",
+    "club": false,
+    "excludeCommercialUsage": false,
+    "price": null,
+    "eduProject": null,
+    "ratingAvg": "5.0000000000",
+    "myRating": null,
+    "ratingCount": 1,
+    "description": "<p>Mouse forms are fairly close to the original, I have included the F3D file in case people want to make their own custom shapes from an existing mouse</p><p>Mouse forms were made using <a href=\"https://www.printables.com/model/113133-mouse-shape-tester-megapack\">https://www.printables.com/model/113133-mouse-shape-tester-megapack</a> as reference.&nbsp;<br><br>Thank to <a href=\"https://x.com/kxyss_\">https://x.com/kxyss_</a> for the SoraV2 scan</p>",
+    "category": {
+      "id": "27",
+      "path": [
+        {
+          "id": "21",
+          "name": "Gadgets",
+          "nameEn": "Gadgets",
+          "description": "Everyone loves smart gadgets. Use 3D printing to make amazing items for audio, photo & video, computers, and phones. Top models are ready to download for free.",
+          "__typename": "CategoryType"
+        },
+        {
+          "id": "27",
+          "name": "Computers",
+          "nameEn": "Computers",
+          "description": "Tons of laptop and PC gaming 3D printable accessories and components of all kinds will amaze you. Make great projects with Raspberry Pi and other tech gadgets.",
+          "__typename": "CategoryType"
+        }
+      ],
+      "__typename": "CategoryType"
+    },
+    "modified": "2024-05-20T19:06:42.777779+00:00",
+    "firstPublish": "2024-02-07T18:56:19.854522+00:00",
+    "datePublished": "2024-05-20T19:06:42.761068+00:00",
+    "dateCreatedThingiverse": null,
+    "nsfw": false,
+    "aiGenerated": false,
+    "politicalContent": false,
+    "summary": "Some mouse shape forms I created for use in modding, maybe someone can find these useful.",
+    "likesCount": 24,
+    "makesCount": 1,
+    "liked": null,
+    "printDuration": null,
+    "numPieces": 0,
+    "weight": null,
+    "nozzleDiameters": null,
+    "usedMaterial": null,
+    "layerHeights": null,
+    "mmu": false,
+    "materials": [],
+    "dateFeatured": null,
+    "downloadCount": 367,
+    "displayCount": 1433,
+    "filesCount": 14,
+    "privateCollectionsCount": 12,
+    "publicCollectionsCount": 4,
+    "pdfFilePath": "media/prints/755158/pdfs/755158-mouse-shape-forms-stepf3d-files-67bdd855-42c6-4565-b520-34b65e6c0da9.pdf",
+    "commentCount": 2,
+    "userGcodeCount": 0,
+    "remixCount": 0,
+    "canBeRated": false,
+    "addMakePermission": null,
+    "printer": null,
+    "image": {
+      "id": "2752165",
+      "filePath": "media/prints/755158/images/5893167_dc858c36-24af-4a70-be5e-eeb73e2353a7_7fdd818e-9f4c-40aa-a644-b5b47c3d7ca6/screenshot-2024-02-07-185422.png",
+      "rotation": 0,
+      "imageHash": "NggOBIDniHiHaIePhGcqeLBxBw==",
+      "imageWidth": 1147,
+      "imageHeight": 709,
+      "__typename": "PrintImageType"
+    },
+    "images": [
+      {
+        "id": "2752165",
+        "filePath": "media/prints/755158/images/5893167_dc858c36-24af-4a70-be5e-eeb73e2353a7_7fdd818e-9f4c-40aa-a644-b5b47c3d7ca6/screenshot-2024-02-07-185422.png",
+        "rotation": 0,
+        "imageHash": "NggOBIDniHiHaIePhGcqeLBxBw==",
+        "imageWidth": 1147,
+        "imageHeight": 709,
+        "__typename": "PrintImageType"
+      }
+    ],
+    "imagesCount": 1,
+    "tags": [],
+    "thingiverseLink": null,
+    "filesType": null,
+    "previewFile": {
+      "id": "3733466",
+      "filePreviewPath": "media/prints/755158/previews/017852e9-8a63-4611-a2a5-57211fc9a0d9.png",
+      "__typename": "STLType"
+    },
+    "license": {
+      "id": "1",
+      "disallowRemixing": false,
+      "__typename": "LicenseType"
+    },
+    "remixParents": [],
+    "remixDescription": null,
+    "easyprintProjects": [],
+    "__typename": "PrintType",
+    "eligibleForNomination": false,
+    "publishApprovalRequired": false,
+    "publishRequests": [],
+    "priceBeforeSale": null,
+    "user": {
+      "id": "177431",
+      "handle": "TomHoyle_177431",
+      "verified": false,
+      "dateVerified": null,
+      "publicUsername": "TomHoyleDesign",
+      "avatarFilePath": "media/auth/avatars/18/18f4d9e6-bba5-4e4a-ad2a-20f0ac6816b8.png",
+      "badgesProfileLevel": {
+        "profileLevel": 10,
+        "__typename": "BadgesProfileLevelType"
+      },
+      "__typename": "UserType",
+      "isFollowedByMe": false,
+      "isHiddenForMe": false,
+      "canBeFollowed": true,
+      "billingAccountType": "personal",
+      "lowestTierPrice": null,
+      "designer": false,
+      "stripeAccountActive": null,
+      "membership": null
+    },
+    "contests": [],
+    "contestsResults": [],
+    "prusameterPoints": null,
+    "latestContestResult": null,
+    "referencingArticles": []
+  },
+  "files": {
+    "id": "755158",
+    "filesType": null,
+    "gcodes": [],
+    "stls": [
+      {
+        "id": "3733466",
+        "created": "2024-05-20T19:06:33.638571+00:00",
+        "name": "Sorav2.step",
+        "folder": "SoraV2",
+        "note": "",
+        "fileSize": 562463,
+        "filePreviewPath": "media/prints/755158/previews/017852e9-8a63-4611-a2a5-57211fc9a0d9.png",
+        "order": 0,
+        "formatColor": null,
+        "__typename": "STLType"
+      },
+      {
+        "id": "3733467",
+        "created": "2024-05-20T19:06:33.730565+00:00",
+        "name": "Sorav2.f3d",
+        "folder": "SoraV2",
+        "note": "",
+        "fileSize": 1590927,
+        "filePreviewPath": "",
+        "order": 1,
+        "formatColor": null,
+        "__typename": "STLType"
+      },
+      {
+        "id": "3719758",
+        "created": "2024-05-17T10:45:58.880097+00:00",
+        "name": "U2.step",
+        "folder": "U2",
+        "note": "",
+        "fileSize": 422843,
+        "filePreviewPath": "media/prints/755158/previews/45d870a0-10ef-428b-8a53-2b279a5ffd00.png",
+        "order": 2,
+        "formatColor": null,
+        "__typename": "STLType"
+      },
+      {
+        "id": "3719759",
+        "created": "2024-05-17T10:45:58.942309+00:00",
+        "name": "U2.f3d",
+        "folder": "U2",
+        "note": "",
+        "fileSize": 526322,
+        "filePreviewPath": "",
+        "order": 3,
+        "formatColor": null,
+        "__typename": "STLType"
+      },
+      {
+        "id": "3207049",
+        "created": "2024-02-07T19:15:57.341916+00:00",
+        "name": "StarlightSmall.step",
+        "folder": "StarlightSmall",
+        "note": "",
+        "fileSize": 176088,
+        "filePreviewPath": "media/prints/755158/previews/e8f5af5b-a803-4ddb-8840-42da5af759e5.png",
+        "order": 4,
+        "formatColor": null,
+        "__typename": "STLType"
+      },
+      {
+        "id": "3207050",
+        "created": "2024-02-07T19:15:57.760356+00:00",
+        "name": "StarlightSmall.f3d",
+        "folder": "StarlightSmall",
+        "note": "",
+        "fileSize": 3328425,
+        "filePreviewPath": "",
+        "order": 5,
+        "formatColor": null,
+        "__typename": "STLType"
+      },
+      {
+        "id": "3206112",
+        "created": "2024-02-07T15:14:26.871563+00:00",
+        "name": "Atlantis.f3d",
+        "folder": "Atlantis",
+        "note": "",
+        "fileSize": 2601338,
+        "filePreviewPath": "",
+        "order": 6,
+        "formatColor": null,
+        "__typename": "STLType"
+      },
+      {
+        "id": "3206113",
+        "created": "2024-02-07T15:14:26.895134+00:00",
+        "name": "Atlantis.step",
+        "folder": "Atlantis",
+        "note": "",
+        "fileSize": 241840,
+        "filePreviewPath": "media/prints/755158/previews/e66721bc-195c-4b05-88fb-7971f13908bb.png",
+        "order": 7,
+        "formatColor": null,
+        "__typename": "STLType"
+      },
+      {
+        "id": "3206114",
+        "created": "2024-02-07T15:14:26.903811+00:00",
+        "name": "DAV3.f3d",
+        "folder": "DAV3",
+        "note": "",
+        "fileSize": 863118,
+        "filePreviewPath": "",
+        "order": 8,
+        "formatColor": null,
+        "__typename": "STLType"
+      },
+      {
+        "id": "3206115",
+        "created": "2024-02-07T15:14:26.911975+00:00",
+        "name": "DAV3.step",
+        "folder": "DAV3",
+        "note": "",
+        "fileSize": 194849,
+        "filePreviewPath": "media/prints/755158/previews/4fb27a45-8664-4575-b782-85517468b936.png",
+        "order": 9,
+        "formatColor": null,
+        "__typename": "STLType"
+      },
+      {
+        "id": "3206116",
+        "created": "2024-02-07T15:14:26.920651+00:00",
+        "name": "xm1.step",
+        "folder": "XM1",
+        "note": "",
+        "fileSize": 162065,
+        "filePreviewPath": "media/prints/755158/previews/0d4d7024-0597-4b69-b386-e95b6e21b4b2.png",
+        "order": 10,
+        "formatColor": null,
+        "__typename": "STLType"
+      },
+      {
+        "id": "3206117",
+        "created": "2024-02-07T15:14:26.929651+00:00",
+        "name": "Xm1.f3d",
+        "folder": "XM1",
+        "note": "",
+        "fileSize": 501067,
+        "filePreviewPath": "",
+        "order": 11,
+        "formatColor": null,
+        "__typename": "STLType"
+      },
+      {
+        "id": "3206118",
+        "created": "2024-02-07T15:14:26.938944+00:00",
+        "name": "np01s.step",
+        "folder": "NP01s",
+        "note": "",
+        "fileSize": 322412,
+        "filePreviewPath": "media/prints/755158/previews/20711fc4-56cf-4e56-a886-92f6d5da14ff.png",
+        "order": 12,
+        "formatColor": null,
+        "__typename": "STLType"
+      },
+      {
+        "id": "3206119",
+        "created": "2024-02-07T15:14:26.946537+00:00",
+        "name": "np01s.f3d",
+        "folder": "NP01s",
+        "note": "",
+        "fileSize": 1349713,
+        "filePreviewPath": "",
+        "order": 13,
+        "formatColor": null,
+        "__typename": "STLType"
+      }
+    ],
+    "slas": [],
+    "otherFiles": [],
+    "downloadPacks": [
+      {
+        "id": "3865028",
+        "name": "",
+        "fileSize": 11405666,
+        "fileType": "MODEL_FILES",
+        "__typename": "PrintDownloadPackFileType"
+      },
+      {
+        "id": "3865029",
+        "name": "",
+        "fileSize": 11405666,
+        "fileType": "OTHER_FILES",
+        "__typename": "PrintDownloadPackFileType"
+      }
+    ],
+    "__typename": "PrintType"
+  },
+  "license": {
+    "id": "1",
+    "name": "Creative Commons — Attribution",
+    "abbreviation": "CC-BY",
+    "content": "<a rel=\"license\" target=\"_blank\" href=\"http://creativecommons.org/licenses/by/4.0/\"><img alt=\"Creative Commons License\" style=\"border-width:0\" src=\"https://i.creativecommons.org/l/by/4.0/88x31.png\" align=\"right\"/></a>\r\n<br>\r\nThis work is licensed under a \r\n</br>\r\n <a rel=\"license\" target=\"_blank\" href=\"http://creativecommons.org/licenses/by/4.0/\">Creative Commons (4.0 International License)<br><h6>Attribution</h6></a>\r\n<hr>\r\n<div><span style=\"color:#cb2c2c; font-weight:bold;\">✖ </span> | Sharing without ATTRIBUTION  </div>\r\n<div><span style=\"color:#5daf0b; font-weight:bold;\">✔ </span> | Remix Culture allowed  </div>\r\n<div><span style=\"color:#5daf0b; font-weight:bold;\">✔ </span> | Commercial Use  </div>\r\n<div><span style=\"color:#5daf0b; font-weight:bold;\">✔ </span> | Free Cultural Works  </div>\r\n<div><span style=\"color:#5daf0b; font-weight:bold;\">✔ </span> | Meets Open Definition  </div>",
+    "disallowRemixing": false
+  }
+}

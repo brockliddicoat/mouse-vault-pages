@@ -1,0 +1,34 @@
+import './site.js';
+import { fetchJSON, h, $, url, foldWords, matchWords, fmt } from './data.js';
+
+const query = $('#q'), list = $('#archived'), more = $('#more');
+query.value = new URLSearchParams(location.search).get('q') || '';
+const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+let matches = [];
+
+function showMore() {
+  const start = list.childElementCount;
+  for (const m of matches.slice(start, start + 40)) {
+    const link = url('mouse.html?id=' + encodeURIComponent(m.id));
+    list.append(h('li', h('span', h('a', {href: link}, m.name),
+      h('span.row-sub', m.source + ' · ' + fmt.one(m.lengthMm) + ' mm long')),
+      h('span.row-end', 'STL')));
+  }
+  more.hidden = list.childElementCount >= matches.length;
+}
+more.addEventListener('click', showMore);
+
+fetchJSON('archive.json').then(({models}) => {
+  models.sort((a,b) => collator.compare(a.name,b.name));
+  for (const m of models) m.words = foldWords([m.name, m.id, ...(m.aliases || [])].join(' '));
+  function search() {
+    const typed = foldWords(query.value);
+    matches = models.filter(m => matchWords(m.words, typed));
+    $('#count').textContent = fmt.int(matches.length) + ' of ' + fmt.int(models.length) + ' archived names';
+    history.replaceState(null, '', query.value ? '?q=' + encodeURIComponent(query.value) : location.pathname);
+    list.replaceChildren();
+    showMore();
+  }
+  query.addEventListener('input', search);
+  search();
+}).catch(() => { $('#count').textContent = 'Unable to load the scan archive. Please reload the page.'; });

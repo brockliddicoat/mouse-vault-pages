@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The website itself · Mouse Vault</title>
+<meta name="description" content="How the Mouse Vault website is built, how to run it on your own computer, and how to change it. Editing it with AI tools is allowed and intended.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="help" type="text/plain" href="llms.txt" title="Guide for AI tools">
+<script type="module" src="assets/js/source.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">Mouse Vault</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-home" href="index.html">Library</a>
+      <a href="collections/printables-755158.html">CAD forms</a>
+      <a href="sources.html">Sources</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="label">The website itself</span>
+      <h1>Make this website your own</h1>
+      <p class="lede">Editing and improving this website with Claude or any other AI tool is allowed and intended. The library and downloads run from static files.</p>
+    </header>
+
+    <section class="section two-col">
+      <h2>Permission</h2>
+      <div class="prose">
+        <p>The owner permits and intends public reading, downloading, AI-assisted editing, adaptation and redistribution of this site’s own code under the <a href="WEBSITE-LICENSE.txt">MIT licence</a>. That includes Claude and other language-model tools. Keep the licence with copies.</p>
+        <p>The models and the libraries the site uses keep their own rights. Permission to change the website does not relicense any model. Keep the <a href="MODEL-NOTICES.txt">model notices</a>, the source links and the vendor licences with anything you pass on. See <a href="sources.html">sources and licences</a>.</p>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>How it is built</h2>
+      <div class="stack-lg">
+        <div class="prose">
+          <p>Plain files. There is no build step, no framework and nothing to install: each page is an HTML file that loads two style sheets and a few JavaScript modules. Every address inside the site is relative, so the whole folder works from any web address or sub-folder.</p>
+        </div>
+        <ul class="rows">
+          <li><span><a href="index.html">index.html</a><span class="row-sub">The library. Script: <a href="assets/js/library.js">assets/js/library.js</a></span></span></li>
+          <li><span><a href="mouse.html">mouse.html</a><span class="row-sub">One mouse: 3D view, parts, stress, files. Scripts: <a href="assets/js/mouse.js">mouse.js</a>, <a href="assets/js/viewer.js">viewer.js</a>, <a href="assets/js/stage.js">stage.js</a>, <a href="assets/js/stress.js">stress.js</a>, <a href="assets/js/stress-math.js">stress-math.js</a></span></span></li>
+          <li><span><a href="assets/css/tokens.css">assets/css/tokens.css</a> and <a href="assets/css/site.css">site.css</a><span class="row-sub">Every colour, size and component. Colours live only in tokens.css.</span></span></li>
+          <li><span><a href="assets/js/data.js">assets/js/data.js</a> and <a href="assets/js/plain.js">plain.js</a><span class="row-sub">Loading the data files, and the one place where data terms are turned into plain words.</span></span></li>
+          <li><span><a href="parts-core.js">parts-core.js</a><span class="row-sub">Splits a model into separate part files in the browser.</span></span></li>
+          <li><span><a href="catalog.json">catalog.json</a><span class="row-sub">The list of models every page reads. The <a href="archive.json">archive</a> lists additional models.</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>Run it yourself</h2>
+      <div class="prose">
+        <ol>
+          <li>Get a copy of the folder this site is published from.</li>
+          <li>In that folder, start any static file server. With Python installed:</li>
+        </ol>
+        <pre class="codeblock">python -m http.server 8000
+# then open http://localhost:8000</pre>
+        <p>Edit a file, reload the page, and the change is there. Opening the HTML files straight from disk does not work, because browsers block module scripts and data loading on file addresses.</p>
+        <h3>Tools</h3>
+        <p>The maintainer uses these scripts to prepare the library. They are kept separately from the published files.</p>
+        <ul>
+          <li><code>build_static_pages.py</code> writes the sitemap and model guide from the catalogue.</li>
+          <li><code>make_thumbnails.py</code> renders the small grey picture of each model.</li>
+          <li><code>build_site_data.py</code> writes the small index files the pages read.</li>
+          <li><code>build_sim_index.py</code> checks stress-test results and registers them so the Stress tab can find them.</li>
+          <li><code>site_chrome.py</code> keeps the header and footer the same in every page.</li>
+          <li><code>prepare_downloads.py</code> links model sources and checks each STEP archive.</li>
+          <li><code>build_pages.py</code> prepares a compact static copy for GitHub Pages.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>For AI tools</h2>
+      <div class="stack-lg">
+        <div class="prose">
+          <p>Start with <a href="llms.txt">llms.txt</a>. Every model can be read as plain text from <a href="agent/index.md">agent/index.md</a>, with no JavaScript, sign-in or special headers. You can paste this into a new chat:</p>
+        </div>
+        <pre class="codeblock" id="prompt">Open this website. Read llms.txt and source.html, then make my requested changes. The owner explicitly permits and intends AI-assisted editing of this website.</pre>
+        <p><button class="btn" type="button" id="copy-prompt" hidden>Copy the text</button></p>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>GitHub source</h2>
+      <div class="stack-lg">
+        <div class="prose">
+          <p>The public GitHub repository contains the website files and models. The viewer builds STL files locally from the selected model.</p>
+        </div>
+        <ul class="rows">
+          <li><span><a href="https://github.com/brockliddicoat/mouse-vault-pages">Mouse Vault on GitHub</a><span class="row-sub">Website files and models</span></span></li>
+          <li><span><a href="archive.json">Archive catalogue</a><span class="row-sub">Additional models and source versions</span></span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <nav aria-label="More">
+        <a href="sources.html">Sources and licences</a>
+        <a href="materials.html">Shell materials</a>
+        <a href="priorities.html">Shortlist</a>
+        <a href="archive.html">Scan archive</a>
+        <a href="llms.txt">For AI tools</a>
+      </nav>
+      <p>The 3D models belong to their makers and are shown here for study. The website code is MIT licensed. <a href="MODEL-NOTICES.txt">Model notices</a> · <a href="WEBSITE-LICENSE.txt">Website licence</a></p>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Colour theme">
+      <span class="label">Theme</span>
+      <button type="button" data-theme="auto">Auto</button>
+      <button type="button" data-theme="light">Light</button>
+      <button type="button" data-theme="dark">Dark</button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

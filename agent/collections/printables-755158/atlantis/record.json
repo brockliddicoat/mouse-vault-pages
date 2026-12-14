@@ -1,0 +1,99 @@
+{
+  "generated": "2026-11-14T01:27:50.484888+00:00",
+  "collection": "printables-755158",
+  "form": "Atlantis",
+  "step_sha256": "327c01ccf5077fcecf688c642a293ef0b33a1e7dbfaf1d39ca2a24c8e0e2bcc3",
+  "files": [
+    {
+      "source_file_id": "3206112",
+      "form": "Atlantis",
+      "display_name": "Atlantis.f3d",
+      "archive_member": "Atlantis/atlantis.f3d",
+      "format": "F3D",
+      "bytes": 2601338,
+      "sha256": "e6919265c9711f16212ba6402c74d9900454198081a7cd8fd059fea1f6d1a284",
+      "url": "cad/printables-755158/Atlantis/atlantis.f3d",
+      "source_created": "2024-02-07T15:14:26.871563+00:00"
+    },
+    {
+      "source_file_id": "3206113",
+      "form": "Atlantis",
+      "display_name": "Atlantis.step",
+      "archive_member": "Atlantis/atlantis.step",
+      "format": "STEP",
+      "bytes": 241840,
+      "sha256": "327c01ccf5077fcecf688c642a293ef0b33a1e7dbfaf1d39ca2a24c8e0e2bcc3",
+      "url": "cad/printables-755158/Atlantis/atlantis.step",
+      "source_created": "2024-02-07T15:14:26.895134+00:00"
+    }
+  ],
+  "geometry": {
+    "units": "mm",
+    "axes": "Native STEP X/Y/Z; no manufacturer nose/up orientation is asserted. OpenCascade imports STEP length units into millimetres.",
+    "bounds_mm": {
+      "min": [
+        -32.58089134068999,
+        -63.91311427293257,
+        -1.0000000055511151e-07
+      ],
+      "max": [
+        32.580899606089886,
+        59.94519503391261,
+        37.967753696992325
+      ]
+    },
+    "size_xyz_mm": [
+      65.16179094677987,
+      123.85830930684517,
+      37.967753796992326
+    ],
+    "solids": 1,
+    "shells": 1,
+    "faces": 14,
+    "edges": 32,
+    "vertices": 20,
+    "valid_brep": true,
+    "solid_volume_mm3": 180117.35347164018,
+    "solid_volume_centroid_mm": [
+      -0.005219252408297975,
+      -1.9723122308913337,
+      14.598727012671823
+    ],
+    "surface_area_mm2": 19815.64038754524,
+    "method": "OpenCascade analytic BRep bounds and mass properties; no mesh conversion, scaling to manufacturer dimensions, smoothing or repair. Solid form volume is not the volume of a production mouse shell."
+  },
+  "step_product_names": [
+    [
+      "LamzuAtlantis",
+      "LamzuAtlantis v13"
+    ]
+  ],
+  "step_text_pages": [
+    {
+      "url": "agent/collections/printables-755158/atlantis/step-1.md",
+      "first_line": 1,
+      "last_line": 943,
+      "source_bytes": 63997
+    },
+    {
+      "url": "agent/collections/printables-755158/atlantis/step-2.md",
+      "first_line": 944,
+      "last_line": 1675,
+      "source_bytes": 63979
+    },
+    {
+      "url": "agent/collections/printables-755158/atlantis/step-3.md",
+      "first_line": 1676,
+      "last_line": 2414,
+      "source_bytes": 63996
+    },
+    {
+      "url": "agent/collections/printables-755158/atlantis/step-4.md",
+      "first_line": 2415,
+      "last_line": 3043,
+      "source_bytes": 49868
+    }
+  ],
+  "fusion_reading": "Original editable Fusion 360 archive is provided unchanged. The measured geometry here is from its companion STEP; the F3D feature timeline was not interpreted.",
+  "scope": "Approximate outer shape form. No PCB, screws, hinges, tensioners, shell ribs, production wall thickness or assembly completeness is established."
+}

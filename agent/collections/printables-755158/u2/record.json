@@ -1,0 +1,117 @@
+{
+  "generated": "2026-11-14T01:27:50.484888+00:00",
+  "collection": "printables-755158",
+  "form": "U2",
+  "step_sha256": "e5002812f5a3b20a428b3bcbbd85db6f3e7b07e340542ee6c5b5c0cdb6202708",
+  "files": [
+    {
+      "source_file_id": "3719758",
+      "form": "U2",
+      "display_name": "U2.step",
+      "archive_member": "U2/u2.step",
+      "format": "STEP",
+      "bytes": 422843,
+      "sha256": "e5002812f5a3b20a428b3bcbbd85db6f3e7b07e340542ee6c5b5c0cdb6202708",
+      "url": "cad/printables-755158/U2/u2.step",
+      "source_created": "2024-05-17T10:45:58.880097+00:00"
+    },
+    {
+      "source_file_id": "3719759",
+      "form": "U2",
+      "display_name": "U2.f3d",
+      "archive_member": "U2/u2.f3d",
+      "format": "F3D",
+      "bytes": 526322,
+      "sha256": "46d32c850c278e3e6e0b2592957e0ddfc0e8def951a4cc4ec5a0d927a04447fc",
+      "url": "cad/printables-755158/U2/u2.f3d",
+      "source_created": "2024-05-17T10:45:58.942309+00:00"
+    }
+  ],
+  "geometry": {
+    "units": "mm",
+    "axes": "Native STEP X/Y/Z; no manufacturer nose/up orientation is asserted. OpenCascade imports STEP length units into millimetres.",
+    "bounds_mm": {
+      "min": [
+        -32.575533444100714,
+        -61.46988123276395,
+        -0.015021680861041565
+      ],
+      "max": [
+        32.38096887600886,
+        63.21308995265509,
+        38.3584335334177
+      ]
+    },
+    "size_xyz_mm": [
+      64.95650232010956,
+      124.68297118541904,
+      38.37345521427874
+    ],
+    "solids": 1,
+    "shells": 1,
+    "faces": 16,
+    "edges": 38,
+    "vertices": 24,
+    "valid_brep": true,
+    "solid_volume_mm3": 178361.64049929398,
+    "solid_volume_centroid_mm": [
+      -0.21010898313926774,
+      0.7237361581019129,
+      15.082469783317512
+    ],
+    "surface_area_mm2": 19577.45239922849,
+    "method": "OpenCascade analytic BRep bounds and mass properties; no mesh conversion, scaling to manufacturer dimensions, smoothing or repair. Solid form volume is not the volume of a production mouse shell."
+  },
+  "step_product_names": [
+    [
+      "zowieu2",
+      "zowieu2 v3"
+    ]
+  ],
+  "step_text_pages": [
+    {
+      "url": "agent/collections/printables-755158/u2/step-1.md",
+      "first_line": 1,
+      "last_line": 975,
+      "source_bytes": 63923
+    },
+    {
+      "url": "agent/collections/printables-755158/u2/step-2.md",
+      "first_line": 976,
+      "last_line": 1687,
+      "source_bytes": 63945
+    },
+    {
+      "url": "agent/collections/printables-755158/u2/step-3.md",
+      "first_line": 1688,
+      "last_line": 2388,
+      "source_bytes": 63956
+    },
+    {
+      "url": "agent/collections/printables-755158/u2/step-4.md",
+      "first_line": 2389,
+      "last_line": 3098,
+      "source_bytes": 63948
+    },
+    {
+      "url": "agent/collections/printables-755158/u2/step-5.md",
+      "first_line": 3099,
+      "last_line": 3783,
+      "source_bytes": 63923
+    },
+    {
+      "url": "agent/collections/printables-755158/u2/step-6.md",
+      "first_line": 3784,
+      "last_line": 4499,
+      "source_bytes": 63965
+    },
+    {
+      "url": "agent/collections/printables-755158/u2/step-7.md",
+      "first_line": 4500,
+      "last_line": 4983,
+      "source_bytes": 39183
+    }
+  ],
+  "fusion_reading": "Original editable Fusion 360 archive is provided unchanged. The measured geometry here is from its companion STEP; the F3D feature timeline was not interpreted.",
+  "scope": "Approximate outer shape form. No PCB, screws, hinges, tensioners, shell ribs, production wall thickness or assembly completeness is established."
+}

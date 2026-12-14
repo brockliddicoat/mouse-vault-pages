@@ -1,0 +1,117 @@
+Generated: 2026-11-26T04:03:52.187164+00:00
+
+# AI-only shape scan archive
+
+560 exterior entries (556 historical scan lookup names + 2 licensed printable scan derivatives + 2 shape-test models), 228 distinct preserved geometry files. Shared-file aliases are explicitly recorded; these are not 560 independently scanned designs. These entries are separate from the human browsing catalog. Exterior geometry only; internal construction is unavailable.
+
+[Methods](METHODS.md) · [JSON catalog](catalog.json) · [Search/read scans as HTML](../../archive.html) · [Main agent index](../index.md)
+
+- `vaxee-xe-v2` | VAXEE XE v2 | VAXEE | exterior scan | vaxee-xe-v2.md
+- `vaxee-xe-wireless` | VAXEE XE Wireless | VAXEE | exterior scan | vaxee-xe-wireless.md
+- `vaxee-xe-wireless-4k` | VAXEE XE Wireless 4K | VAXEE | exterior scan | vaxee-xe-wireless-4k.md
+- `vaxee-xe-s-wireless-4k` | VAXEE XE-S Wireless 4K | VAXEE | exterior scan | vaxee-xe-s-wireless-4k.md
+- `vaxee-zygen-np-01` | VAXEE ZYGEN NP-01 | VAXEE | exterior scan | vaxee-zygen-np-01.md
+- `vaxee-zygen-np-01-wireless-4k` | VAXEE ZYGEN NP-01 Wireless 4K | VAXEE | exterior scan | vaxee-zygen-np-01-wireless-4k.md
+- `vaxee-zygen-np-01s` | VAXEE ZYGEN NP-01S | VAXEE | exterior scan | vaxee-zygen-np-01s.md
+- `vaxee-zygen-np-01s-v2-wireless` | VAXEE ZYGEN NP-01S v2 | VAXEE | exterior scan | vaxee-zygen-np-01s-v2-wireless.md
+- `vaxee-zygen-np-01s-wireless` | VAXEE ZYGEN NP-01S Wireless | VAXEE | exterior scan | vaxee-zygen-np-01s-wireless.md
+- `vaxee-zygen-np-01s-wireless-4k` | VAXEE ZYGEN NP-01S Wireless 4K | VAXEE | exterior scan | vaxee-zygen-np-01s-wireless-4k.md
+- `vaxee-x-ninjutso-sora-4k` | VAXEE × Ninjutso Sora 4K | VAXEE × Ninjutso | exterior reference from Ninjutso Sora V1 | vaxee-x-ninjutso-sora-4k.md
+- `vgn-dragonfly-3-master` | VGN Dragonfly 3 Master | VGN | exterior scan | vgn-dragonfly-3-master.md
+- `vgn-dragonfly-3-master-gt` | VGN Dragonfly 3 Master GT | VGN | exterior scan | vgn-dragonfly-3-master-gt.md
+- `vgn-dragonfly-3-master-plus` | VGN Dragonfly 3 Master+ | VGN | exterior scan | vgn-dragonfly-3-master-plus.md
+- `vgn-dragonfly-3-pro` | VGN Dragonfly 3 Pro | VGN | exterior scan | vgn-dragonfly-3-pro.md
+- `vgn-dragonfly-3-pro-max` | VGN Dragonfly 3 Pro Max | VGN | exterior scan | vgn-dragonfly-3-pro-max.md
+- `vgn-dragonfly-3-se` | VGN Dragonfly 3 SE | VGN | exterior scan | vgn-dragonfly-3-se.md
+- `vgn-dragonfly-3-turbo` | VGN Dragonfly 3 Turbo | VGN | exterior scan | vgn-dragonfly-3-turbo.md
+- `vgn-dragonfly-3-turbo-plus` | VGN Dragonfly 3 Turbo+ | VGN | exterior scan | vgn-dragonfly-3-turbo-plus.md
+- `vgn-dragonfly-f2-master` | VGN Dragonfly F2 Master | VGN | exterior scan | vgn-dragonfly-f2-master.md
+- `vgn-dragonfly-f2-master-gt` | VGN Dragonfly F2 Master GT | VGN | exterior scan | vgn-dragonfly-f2-master-gt.md
+- `vgn-dragonfly-f2-master-plus` | VGN Dragonfly F2 Master+ | VGN | exterior scan | vgn-dragonfly-f2-master-plus.md
+- `vgn-dragonfly-f2-pro-max` | VGN Dragonfly F2 Pro Max | VGN | exterior scan | vgn-dragonfly-f2-pro-max.md
+- `vgn-dragonfly-f2-turbo` | VGN Dragonfly F2 Turbo | VGN | exterior scan | vgn-dragonfly-f2-turbo.md
+- `vgn-dragonfly-f2-turbo-plus` | VGN Dragonfly F2 Turbo+ | VGN | exterior scan | vgn-dragonfly-f2-turbo-plus.md
+- `vgn-dragonfly-f2-ultra` | VGN Dragonfly F2 Ultra | VGN | exterior scan | vgn-dragonfly-f2-ultra.md
+- `vgn-dragonfly-king` | VGN Dragonfly King | VGN | exterior scan | vgn-dragonfly-king.md
+- `vgn-y2-master` | VGN Y2 Master | VGN | exterior scan | vgn-y2-master.md
+- `vgn-y2-master-plus` | VGN Y2 Master+ | VGN | exterior scan | vgn-y2-master-plus.md
+- `vgn-y2-pro` | VGN Y2 Pro | VGN | exterior scan | vgn-y2-pro.md
+- `vgn-y2-pro-max` | VGN Y2 Pro Max | VGN | exterior scan | vgn-y2-pro-max.md
+- `vgn-y2-ultra` | VGN Y2 Ultra | VGN | exterior scan | vgn-y2-ultra.md
+- `vgn-y2-v2-master-gt` | VGN Y2 V2 Master GT | VGN | exterior scan | vgn-y2-v2-master-gt.md
+- `vgn-y2-v2-plus` | VGN Y2 V2 Plus | VGN | exterior scan | vgn-y2-v2-plus.md
+- `vgn-y2-v2-pro` | VGN Y2 V2 Pro | VGN | exterior scan | vgn-y2-v2-pro.md
+- `vgn-y2-v2-pro-max` | VGN Y2 V2 Pro Max | VGN | exterior scan | vgn-y2-v2-pro-max.md
+- `vxe-mad-r` | VXE MAD R | VXE | exterior scan | vxe-mad-r.md
+- `vxe-mad-r-major` | VXE MAD R Major | VXE | exterior scan | vxe-mad-r-major.md
+- `vxe-r1` | VXE R1 | VXE | exterior scan | vxe-r1.md
+- `vxe-r1-nearlink` | VXE R1 Nearlink | VXE | exterior scan | vxe-r1-nearlink.md
+- `vxe-r1-pro` | VXE R1 Pro | VXE | exterior scan | vxe-r1-pro.md
+- `vxe-r1-pro-max` | VXE R1 Pro Max | VXE | exterior scan | vxe-r1-pro-max.md
+- `vxe-r1-s` | VXE R1 S | VXE | exterior scan | vxe-r1-s.md
+- `vxe-r1-se` | VXE R1 SE | VXE | exterior scan | vxe-r1-se.md
+- `vxe-r1-se-plus` | VXE R1 SE+ | VXE | exterior scan | vxe-r1-se-plus.md
+- `vxe-v3` | VXE V3 | VXE | exterior scan | vxe-v3.md
+- `vxe-v3-pro` | VXE V3 Pro | VXE | exterior scan | vxe-v3-pro.md
+- `waizowl-ogm-cloud` | Waizowl Cloud | Waizowl | exterior scan | waizowl-ogm-cloud.md
+- `waizowl-cloud-ultra` | Waizowl Cloud Ultra | Waizowl | exterior scan | waizowl-cloud-ultra.md
+- `waizowl-ogm-cloud-v2` | Waizowl Cloud V2 | Waizowl | exterior scan | waizowl-ogm-cloud-v2.md
+- `waizowl-ogm-cloud-xs` | Waizowl Cloud XS | Waizowl | exterior scan | waizowl-ogm-cloud-xs.md
+- `waizowl-ogm-one` | Waizowl OGM One | Waizowl | exterior scan | waizowl-ogm-one.md
+- `waizowl-ogm-pro` | Waizowl OGM Pro | Waizowl | exterior scan | waizowl-ogm-pro.md
+- `waizowl-ogm-pro-v2` | Waizowl OGM Pro V2 | Waizowl | exterior scan | waizowl-ogm-pro-v2.md
+- `waizowl-triaina` | Waizowl Triaina | Waizowl | exterior scan | waizowl-triaina.md
+- `wlmouse-beast-miao` | WLMOUSE Beast Miao | WLMOUSE | exterior scan | wlmouse-beast-miao.md
+- `wlmouse-beast-x` | WLMOUSE Beast X | WLMOUSE | exterior scan | wlmouse-beast-x.md
+- `wlmouse-beast-x-8k` | WLMOUSE Beast X 8K | WLMOUSE | exterior scan | wlmouse-beast-x-8k.md
+- `wlmouse-beast-x-max` | WLMOUSE Beast X Max | WLMOUSE | exterior scan | wlmouse-beast-x-max.md
+- `wlmouse-beast-x-mini` | WLMOUSE Beast X Mini | WLMOUSE | exterior scan | wlmouse-beast-x-mini.md
+- `wlmouse-beast-x-mini-pro` | WLMOUSE Beast X Mini Pro | WLMOUSE | exterior scan | wlmouse-beast-x-mini-pro.md
+- `wlmouse-beast-x-pro` | WLMOUSE Beast X Pro | WLMOUSE | exterior scan | wlmouse-beast-x-pro.md
+- `wlmouse-huan` | WLMOUSE Huan | WLMOUSE | exterior scan | wlmouse-huan.md
+- `wlmouse-strider` | WLMOUSE Strider | WLMOUSE | exterior scan | wlmouse-strider.md
+- `wlmouse-sword-x` | WLMOUSE Sword X | WLMOUSE | exterior scan | wlmouse-sword-x.md
+- `wlmouse-ying` | WLMOUSE Ying | WLMOUSE | exterior scan | wlmouse-ying.md
+- `wlmouse-ying-magnesium` | WLMOUSE Ying Magnesium | WLMOUSE | exterior scan | wlmouse-ying-magnesium.md
+- `xbab-xa25` | XBAB XA25 | XBAB | exterior scan | xbab-xa25.md
+- `official-xbab-xa25-shape-tester` | XBAB XA25 · solid shape tester | XBAB | exterior shape-test model (not a scan) | official-xbab-xa25-shape-tester.md
+- `printables-scout339-xtrfy-mz1` | Xtrfy MZ1 · Scout339 printable scan derivative | Xtrfy | author-refined printable scan derivative | printables-scout339-xtrfy-mz1.md
+- `zaopin-z2` | Zaopin Z2 | Zaopin | exterior scan | zaopin-z2.md
+- `zaopin-z2-max` | Zaopin Z2 Max | Zaopin | exterior scan | zaopin-z2-max.md
+- `zaopin-z2-mini` | Zaopin Z2 Mini | Zaopin | exterior scan | zaopin-z2-mini.md
+- `zaopin-z2-mini-4k` | Zaopin Z2 Mini 4K | Zaopin | exterior scan | zaopin-z2-mini-4k.md
+- `zaopin-z2-mini-max-8k` | Zaopin Z2 Mini Max 8K | Zaopin | exterior scan | zaopin-z2-mini-max-8k.md
+- `zaopin-zpw` | Zaopin ZPW | Zaopin | exterior scan | zaopin-zpw.md
+- `zaopin-zpw-max` | Zaopin ZPW Max | Zaopin | exterior scan | zaopin-zpw-max.md
+- `zowie-ec1-b` | Zowie EC1-B | Zowie | exterior scan | zowie-ec1-b.md
+- `zowie-ec1-b-v2` | Zowie EC1-B V2 | Zowie | exterior scan | zowie-ec1-b-v2.md
+- `zowie-ec1-c` | Zowie EC1-C | Zowie | exterior scan | zowie-ec1-c.md
+- `zowie-ec1-cw` | Zowie EC1-CW | Zowie | exterior scan | zowie-ec1-cw.md
+- `zowie-ec1-dw` | Zowie EC1-DW | Zowie | exterior scan | zowie-ec1-dw.md
+- `zowie-ec2-b` | Zowie EC2-B | Zowie | exterior scan | zowie-ec2-b.md
+- `zowie-ec2-b-v2` | Zowie EC2-B V2 | Zowie | exterior scan | zowie-ec2-b-v2.md
+- `zowie-ec2-c` | Zowie EC2-C | Zowie | exterior scan | zowie-ec2-c.md
+- `zowie-ec2-cw` | Zowie EC2-CW | Zowie | exterior scan | zowie-ec2-cw.md
+- `zowie-ec2-dw` | Zowie EC2-DW | Zowie | exterior scan | zowie-ec2-dw.md
+- `zowie-ec3-c` | Zowie EC3-C | Zowie | exterior scan | zowie-ec3-c.md
+- `zowie-ec3-cw` | Zowie EC3-CW | Zowie | exterior scan | zowie-ec3-cw.md
+- `zowie-ec3-dw` | Zowie EC3-DW | Zowie | exterior scan | zowie-ec3-dw.md
+- `zowie-fk1-b` | Zowie FK1-B | Zowie | exterior scan | zowie-fk1-b.md
+- `zowie-fk1-b-v2` | Zowie FK1-B V2 | Zowie | exterior scan | zowie-fk1-b-v2.md
+- `zowie-fk1-c` | Zowie FK1-C | Zowie | exterior scan | zowie-fk1-c.md
+- `zowie-fk1-dw` | Zowie FK1-DW | Zowie | exterior scan | zowie-fk1-dw.md
+- `zowie-fk2-b` | Zowie FK2-B | Zowie | exterior scan | zowie-fk2-b.md
+- `zowie-fk2-b-v2` | Zowie FK2-B V2 | Zowie | exterior scan | zowie-fk2-b-v2.md
+- `zowie-fk2-c` | Zowie FK2-C | Zowie | exterior scan | zowie-fk2-c.md
+- `zowie-fk2-dw` | Zowie FK2-DW | Zowie | exterior scan | zowie-fk2-dw.md
+- `zowie-s2-b` | Zowie S2-B | Zowie | exterior scan | zowie-s2-b.md
+- `zowie-s2-b-v2` | Zowie S2-B V2 | Zowie | exterior scan | zowie-s2-b-v2.md
+- `zowie-s2-c` | Zowie S2-C | Zowie | exterior scan | zowie-s2-c.md
+- `zowie-s2-dw` | Zowie S2-DW | Zowie | exterior scan | zowie-s2-dw.md
+- `zowie-u2-dw` | Zowie U2-DW | Zowie | exterior scan | zowie-u2-dw.md
+- `zowie-za12-b` | Zowie ZA12-B | Zowie | exterior scan | zowie-za12-b.md
+- `zowie-za12-c` | Zowie ZA12-C | Zowie | exterior scan | zowie-za12-c.md
+- `zowie-za12-dw` | Zowie ZA12-DW | Zowie | exterior scan | zowie-za12-dw.md
+- `zowie-za13-b` | Zowie ZA13-B | Zowie | exterior scan | zowie-za13-b.md
+- `zowie-za13-c` | Zowie ZA13-C | Zowie | exterior scan | zowie-za13-c.md
+- `zowie-za13-dw` | Zowie ZA13-DW | Zowie | exterior scan | zowie-za13-dw.md

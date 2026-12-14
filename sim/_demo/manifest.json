@@ -1,0 +1,222 @@
+{
+ "schema": 0,
+ "model": "_demo",
+ "demo": true,
+ "title": "Test piece: an arch on a plate",
+ "generated_by": "tools/make_demo_sim.py",
+ "frame": {
+  "up": "z",
+  "forward": "y",
+  "units": "mm"
+ },
+ "mesh": {
+  "positions": "surface.pos.f32",
+  "indices": "surface.idx.u32",
+  "part_of_vertex": "surface.part.u16",
+  "vertices": 6668,
+  "triangles": 12032
+ },
+ "parts": [
+  {
+   "id": "arch",
+   "name": "Arch",
+   "role": "shell",
+   "material": "abs",
+   "mass_g": 21.32
+  },
+  {
+   "id": "plate",
+   "name": "Base plate",
+   "role": "shell",
+   "material": "abs",
+   "mass_g": 16.02
+  }
+ ],
+ "cases": [
+  {
+   "id": "press_top",
+   "title": "Press down on the top",
+   "desc": "A fingertip presses straight down on the top of the arch. The plate sits flat on a table.",
+   "force_N": 50.0,
+   "fields": {
+    "vm": "press_top.vm.f32",
+    "u": "press_top.u.f32"
+   },
+   "peak_vm_MPa": 14.684,
+   "peak_u_mm": 0.42,
+   "min_safety": 2.724,
+   "break_load_N": 136.2,
+   "weak": [
+    {
+     "p": [
+      -25.0,
+      0.0,
+      44.0
+     ],
+     "part": "arch",
+     "vm": 14.684,
+     "safety": 2.724,
+     "note": "Inside of the arch, right under the finger"
+    },
+    {
+     "p": [
+      -25.0,
+      45.0,
+      2.0
+     ],
+     "part": "arch",
+     "vm": 9.516,
+     "safety": 4.203,
+     "note": "Where the front foot meets the plate"
+    },
+    {
+     "p": [
+      -25.0,
+      -45.0,
+      2.0
+     ],
+     "part": "arch",
+     "vm": 9.516,
+     "safety": 4.203,
+     "note": "Where the rear foot meets the plate"
+    },
+    {
+     "p": [
+      -25.0,
+      -45.0,
+      2.0
+     ],
+     "part": "plate",
+     "vm": 2.742,
+     "safety": 14.585,
+     "note": "The plate, under a foot"
+    }
+   ]
+  },
+  {
+   "id": "push_side",
+   "title": "Push the arch backwards",
+   "desc": "A sideways push on the front shoulder of the arch, towards the back. The plate is held down.",
+   "force_N": 20.0,
+   "fields": {
+    "vm": "push_side.vm.f32",
+    "u": "push_side.u.f32"
+   },
+   "peak_vm_MPa": 16.978,
+   "peak_u_mm": 0.61,
+   "min_safety": 2.356,
+   "break_load_N": 47.12,
+   "weak": [
+    {
+     "p": [
+      -25.0,
+      -45.0,
+      2.0
+     ],
+     "part": "arch",
+     "vm": 16.978,
+     "safety": 2.356,
+     "note": "Rear foot, outer skin: it is being bent over"
+    },
+    {
+     "p": [
+      -25.0,
+      31.82,
+      33.82
+     ],
+     "part": "arch",
+     "vm": 7.198,
+     "safety": 5.557,
+     "note": "The shoulder, under the push"
+    },
+    {
+     "p": [
+      -25.0,
+      45.0,
+      2.0
+     ],
+     "part": "arch",
+     "vm": 5.858,
+     "safety": 6.828,
+     "note": "Front foot, being pulled up"
+    },
+    {
+     "p": [
+      -25.0,
+      -45.0,
+      2.0
+     ],
+     "part": "plate",
+     "vm": 3.494,
+     "safety": 11.448,
+     "note": "The plate, under the rear foot"
+    }
+   ]
+  },
+  {
+   "id": "twist",
+   "title": "Twist it",
+   "desc": "Down on the left of the top and up on the right, like wringing it. The plate is held down.",
+   "force_N": 10.0,
+   "fields": {
+    "vm": "twist.vm.f32",
+    "u": "twist.u.f32"
+   },
+   "peak_vm_MPa": 9.35,
+   "peak_u_mm": 0.3338,
+   "min_safety": 4.278,
+   "break_load_N": 42.78,
+   "weak": [
+    {
+     "p": [
+      -25.0,
+      45.0,
+      2.0
+     ],
+     "part": "arch",
+     "vm": 9.35,
+     "safety": 4.278,
+     "note": "Front foot, at its outer corner"
+    },
+    {
+     "p": [
+      -25.0,
+      -45.0,
+      2.0
+     ],
+     "part": "arch",
+     "vm": 9.35,
+     "safety": 4.278,
+     "note": "Rear foot, at its outer corner"
+    },
+    {
+     "p": [
+      -25.0,
+      0.0,
+      47.0
+     ],
+     "part": "arch",
+     "vm": 5.5,
+     "safety": 7.273,
+     "note": "Edge of the top"
+    }
+   ]
+  }
+ ],
+ "repairs": [],
+ "quality": {
+  "kind": "made-up demo, not a simulation",
+  "surface_vertices": 6668,
+  "surface_triangles": 12032,
+  "volume_check_mm3": {
+   "arch": 20495.2,
+   "arch_formula": 20498.9,
+   "plate": 15400.0,
+   "plate_formula": 15400.0
+  }
+ },
+ "caveats": [
+  "Every number here is invented from simple formulas so the page has something to show. It is not a simulation of anything.",
+  "The shape is a test piece, not a mouse."
+ ]
+}
