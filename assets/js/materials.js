@@ -2,9 +2,9 @@
 // Reads catalog.json (the mice) and shell-materials.json.gz (the materials record).
 // State lives in the address: ?q=&brand=&evidence=
 
-import './site.js?v=mv48';
+import './site.js?v=mv49';
 import { loadCatalog, fetchJSON, url, fmt, h, $, foldWords, matchWords } from './data.js';
-import { productName, labelText, displayName, familyWord, provenanceWord, clean, words } from './plain.js?v=mv48';
+import { productName, labelText, displayName, familyWord, provenanceWord, clean, words } from './plain.js?v=mv49';
 
 const STATUSES = ['manufacturer_verified', 'manufacturer_partial', 'secondary_only', 'unresolved'];
 const HOW = {

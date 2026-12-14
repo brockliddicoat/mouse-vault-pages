@@ -2,9 +2,9 @@
 // paths through a 1 mm volume of the current mesh, including newly exposed faces.
 // Unlike a screen-space probe this also sees the underside and hidden parts.
 // Once motion stops the worker can refine the same view against the triangles.
-import { blue, blueGLSL, blueTile, viewSeed } from './sampling.js?v=mv48';
-import { finishGLSL } from './finishes.js?v=mv48';
-import { THREE } from './stage.js?v=mv48';
+import { blue, blueGLSL, blueTile, viewSeed } from './sampling.js?v=mv49';
+import { finishGLSL } from './finishes.js?v=mv49';
+import { THREE } from './stage.js?v=mv49';
 
 const NX = 128, NY = 160, NZ = 64, PLANE = NX*NY;
 const vertex = `

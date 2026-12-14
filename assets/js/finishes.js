@@ -1,7 +1,7 @@
 // Physical coordinates in mm, anchored to the undeformed part. These are
-// representative finishes. Board artwork does not encode an actual circuit.
+// representative finishes. Boards have a plain, unpopulated surface.
 export const palette = [
-  '#38383a','#242426','#434244','#146046','#f6f5ee','#303135',
+  '#38383a','#242426','#434244','#224339','#f6f5ee','#303135',
   '#242326','#325060','#e5e1d7','#999b9f','#949598','#8a8c90',
 ];
 
@@ -34,30 +34,9 @@ export const finishGLSL = `
     float fine=grit(p*8.7), g=grit(p*3.1);
     float amplitude=.06;
     if(kind==3) {
-      vec2 cell=floor(p.xy/10.);
-      int tag=(int(cell.x)*13+int(cell.y)*19+23)&31;
-      vec2 d=mod(p.xy,10.)-5.;
-      if((tag&2)>0)d=d.yx;
-      vec2 a=abs(d);
-      float via=length(d-vec2(3.85,-3.55));
-      float route=p.x+clamp(p.y,-12.,-6.)-clamp(p.y,5.,10.)+clamp(p.y,25.,29.);
-      float trace=abs(fract(route*1.62)-.5);
-      albedo=vec3(.005,.071,.047)*(.78+.98*step(trace,.13));
-      rough=.35;
-      if(tag<7 && a.x<2.5 && a.y<2.) {
-        albedo=vec3(.011,.012,.014);
-        rough=.49;
-        if(length(d-vec2(-1.95,1.45))<.23)albedo=vec3(.39);
-        if(a.x<1.31 && abs(d.y-.34)<.34 && fract(d.y*4.)>.6)albedo=vec3(.13);
-      } else if(tag>=7 && tag<23 && a.y<1.74 && a.x<1.28 && abs(fract(d.y*.85)-.5)<.32) {
-        if(a.x>.73){albedo=vec3(.6,.61,.58);metal=.74;rough=.21;}
-        else albedo=tag<15 ? vec3(.014) : vec3(.37,.22,.09);
-      } else if(via<.36 || (tag<7 && a.x<2.36 && a.y<2.8 && fract(d.x*1.55)>.44)) {
-        albedo=via<.14 ? vec3(.006) : vec3(.83,.47,.095);
-        metal=.78; rough=.23;
-      } else if(tag<7 && abs(max(a.x-2.95,a.y-3.22))<.074) {
-        albedo=vec3(.76,.82,.79);
-      }
+      albedo=vec3(.016,.053,.041);
+      metal=.0; rough=.58;
+      return vec3(0.);
     } else if(kind==6){
       float rib=cos(60.*atan(p.z,p.y));
       albedo*=.42+.76*smoothstep(-.65,-.12,rib);
@@ -106,29 +85,9 @@ export function coat(o,id,x,y,z) {
   const f=grain(x*8.7,y*8.7,z*8.7),g=grain(x*3.1,y*3.1,z*3.1);
   let amount=.06, tone=1+f*.17+g*.09;
   if(id===3) {
-    const tag=(Math.floor(x/10)*13+Math.floor(y/10)*19+23)&31;
-    let u=fract(x/10)*10-5, v=fract(y/10)*10-5;
-    if(tag&2){const temp=u;u=v;v=temp;}
-    const a=Math.abs(u),b=Math.abs(v),via=(u-3.85)**2+(v+3.55)**2;
-    o.rough=.35;
-    if(tag<7 && a<2.5 && b<2) {
-      o.r=o.g=o.b=(u+1.95)**2+(v-1.45)**2<.053 ? .39 : .012;
-      if(a<1.31 && Math.abs(v-.34)<.34 && fract(v*4)>.6)o.r=o.g=o.b=.13;
-      o.rough=.49;
-    } else if(tag>=7 && tag<23 && b<1.74 && a<1.28 && Math.abs(fract(v*.85)-.5)<.32) {
-      if(a>.73){o.r=.6;o.g=.61;o.b=.58;o.metal=.74;o.rough=.21;}
-      else if(tag<15)o.r=o.g=o.b=.014;
-      else {o.r=.37;o.g=.22;o.b=.09;}
-    } else if(via<.13 || tag<7 && a<2.36 && b<2.8 && fract(u*1.55)>.44) {
-      o.r=.83; o.g=.47; o.b=.095; o.metal=.78; o.rough=.23;
-      if(via<.02)o.r=o.g=o.b=.006;
-    } else if(tag<7 && Math.abs(Math.max(a-2.95,b-3.22))<.074){
-      o.r=.76;o.g=.82;o.b=.79;
-    } else {
-      o.r=.005; o.g=.071; o.b=.047;
-      const route=x+Math.max(-12,Math.min(-6,y))-Math.max(5,Math.min(10,y))+Math.max(25,Math.min(29,y));
-      tone*=Math.abs(fract(route*1.62)-.5)<.13 ? 1.76 : .78;
-    }
+    o.r=.016; o.g=.053; o.b=.041;
+    o.metal=0; o.rough=.58;
+    return;
   } else if(id===6) {
     tone*=Math.cos(60*Math.atan2(z,y))<-.32 ? .42 : 1.18;
     o.rough=.79; amount=.12;

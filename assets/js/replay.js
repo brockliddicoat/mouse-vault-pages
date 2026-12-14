@@ -1,10 +1,10 @@
 import { h, fetchJSON, url } from './data.js';
-import { THREE } from './stage.js?v=mv48';
-import { loadPress, loadCrush } from './replay-mesh.js?v=mv48';
-import { makeRig, disposeTree } from './press-rig.js?v=mv48';
-import { PathView } from './path-view.js?v=mv48';
-import { LiveLight } from './live-light.js?v=mv48';
-import { FractureView } from './fracture-view.js?v=mv48';
+import { THREE } from './stage.js?v=mv49';
+import { loadPress, loadCrush } from './replay-mesh.js?v=mv49';
+import { makeRig, disposeTree } from './press-rig.js?v=mv49';
+import { PathView } from './path-view.js?v=mv49';
+import { LiveLight } from './live-light.js?v=mv49';
+import { FractureView } from './fracture-view.js?v=mv49';
 
 const names = {hump_pad:'Palm Press', hump_press:'Flat Press', grip_pistons:'Side Grip', press:'Crush', pistons:'Squeeze'};
 const button = (label, fn, style='') => h('button.btn'+style, {type:'button', onclick:fn}, label);
@@ -52,7 +52,7 @@ export class ReplayPanel {
     this.tracedStress = render === 'path-stress';
     this.base = 'sim/replays/'+encodeURIComponent(replay)+'/';
     const signal = this.life.signal;
-    const run = this.run = await fetchJSON(this.base+'run.json?v=mv48', {signal});
+    const run = this.run = await fetchJSON(this.base+'run.json?v=mv49', {signal});
     if (run.geometry !== replay) throw new Error('The study uses a different model.');
     this.press = await loadPress(run, this.base, signal);
     signal.throwIfAborted();
@@ -220,7 +220,7 @@ export class ReplayPanel {
           h('p',method),
           (crush || t.limit) ? h('p','The red ring marks the predicted starting location on the undeformed shell. It can also mark a surface inside the model.') : null,
           reviewedLoad ? h('p','The stress view shows the solver mesh. Blue is low stress, red is the material limit and gray marks areas excluded from the calculation.') : null,
-          h('p','During playback, rays sample a 1 mm grid. Pause to trace the full mesh. The surface finishes and circuit patterns are illustrative.'),
+          h('p','During playback, rays sample a 1 mm grid. Pause to trace the full mesh. The finishes are illustrative. The model omits batteries and board-mounted components.'),
           crush ? h('p','Highlights mark exposed fracture faces and detached pieces. X-Ray Trails also shows hidden pieces and their recent paths through the shell. The wide press plate is shown transparent. Flight plays in slow motion.') : null,
           crush ? h('p','The first crack starts '+t.location+'. The press and grip studies use different contact and material assumptions.') :
             h('p','Motion magnification affects only displacement on screen. Force and model dimensions stay unchanged.')))),

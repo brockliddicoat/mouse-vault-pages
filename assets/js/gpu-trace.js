@@ -1,8 +1,8 @@
 // Progressive full-triangle paths for WebGL 2. No readbacks or CPU pixel copies.
 // A threaded BVH is uploaded once per pose. Orbiting only resets accumulation.
-import { THREE } from './stage.js?v=mv48';
-import { blueGLSL, blueTile } from './sampling.js?v=mv48';
-import { finishGLSL } from './finishes.js?v=mv48';
+import { THREE } from './stage.js?v=mv49';
+import { blueGLSL, blueTile } from './sampling.js?v=mv49';
+import { finishGLSL } from './finishes.js?v=mv49';
 
 const vertexShader=`
   varying vec2 screen;

@@ -50,13 +50,18 @@ export function indexMeshes(THREE,root,associations=new Map()){
 function matches(record,s){return ['nodeIndex','meshIndex','primitiveIndex','instanceIndex'].every(k=>s[k]==null||record[k]===Number(s[k]))}
 function ranges(s){const a=s.faceRanges||[];if(!a.length)return null;return Array.isArray(a[0])?a:Array.from({length:a.length/2},(_,i)=>[a[i*2],a[i*2+1]])}
 export function labelPart(part,detail){
+ const {board,substrate}=part.record.mesh.geometry.userData || {};
+ if(substrate || (board && part.faces.every(f=>board.pcb[f])))return {label:'PCB Footprint',role:'pcb',evidence:'geometry'};
  let best=null,bestCount=0;
  for(const c of detail?.components||[]){
   let count=0;
   for(const s of c.selectors||(c.selector?[c.selector]:[])){
    if(!matches(part.record,s))continue;const rs=ranges(s);
    if(!rs){count=part.faceCount;break}
-   for(const f of part.faces)if(rs.some(([start,n])=>f>=start&&f<start+n))count++;
+   for(const face of part.faces){
+    const f=board ? board.sourceFaces[face] : face;
+    if(rs.some(([start,n])=>f>=start&&f<start+n))count++;
+   }
   }
   if(count>bestCount){bestCount=count;best=c}
  }
@@ -69,20 +74,21 @@ export async function separateParts(records,detail,options={}){
   options.progress?.(`Mesh ${i+1} of ${records.length}`);
   const record = records[i];
   const islands = await splitMesh(record, options);
-  const contacts = (detail?.components || []).filter(c => c.separateAtContact && matches(record, c.selector));
+  const {board,substrate} = record.mesh.geometry.userData || {};
+  const contacts = substrate ? [] : (detail?.components || []).filter(c => c.separateAtContact && matches(record, c.selector));
   const groups = [];
   if (!contacts.length) groups.push(...islands);
   else {
     // A point-connected island can contain both halves of a housing. Respect
     // the same reviewed boundaries in the ZIP as in the exploded view.
-    const owner = new Int32Array(islands.reduce((n, p) => n + p.faceCount, 0)).fill(-1);
+    const owner = new Int32Array(board?.total ?? islands.reduce((n, p) => n + p.faceCount, 0)).fill(-1);
     contacts.forEach((c, id) => {
       for (const [start,count] of ranges(c.selector)) owner.fill(id, start, start + count);
     });
     for (const island of islands) {
       const pieces = new Map();
       for (const face of island.faces) {
-        const key = owner[face];
+        const key = owner[board ? board.sourceFaces[face] : face];
         if (!pieces.has(key)) pieces.set(key, []);
         pieces.get(key).push(face);
       }
@@ -106,7 +112,7 @@ export function binarySTL(THREE,part){
  return bytes;
 }
 export function partManifest(model,parts){
- return {schemaVersion:1,kind:'separated_geometric_parts',modelId:model.id,geometryId:model.geometryId,sourceUrl:model.url,sourceSha256:model.assetRevision,assemblyCategory:model.category,units:'mm',coordinates:'Common assembly coordinates; original world transforms retained; global meter-to-mm conversion when needed. No individual centering.',separation:'Source mesh boundaries, exact position connectivity and reviewed contact separations. This is not a manufacturing BOM; one physical part may have multiple surfaces.',allDeliveredTrianglesIncludedOnce:true,sourceTriangles:parts.reduce((s,p)=>s+p.faceCount,0),generatedParts:false,license:'Model rights remain with the original authors. See the source page and bundled notices.',parts:parts.map(p=>({id:p.id,fileName:p.fileName,label:p.label,role:p.role,triangles:p.faceCount,meshIndex:p.record.meshIndex,primitiveIndex:p.record.primitiveIndex,nodeIndex:p.record.nodeIndex,evidence:p.evidence}))};
+ return {schemaVersion:1,kind:'separated_geometric_parts',modelId:model.id,geometryId:model.geometryId,sourceUrl:model.url,sourceSha256:model.assetRevision,assemblyCategory:model.category,units:'mm',coordinates:'Common assembly coordinates; original world transforms retained; global meter-to-mm conversion when needed. No individual centering.',separation:'Source mesh boundaries, exact position connectivity and reviewed contact separations. This is not a manufacturing BOM; one physical part may have multiple surfaces.',allDeliveredTrianglesIncludedOnce:true,sourceTriangles:parts.reduce((s,p)=>s+p.faceCount,0),generatedParts:parts.some(p=>p.record.mesh.geometry.userData?.substrate),...(model.boardVariant ? {variant:'Electronics removed. Fused board outlines are reconstructed from substrate sections.',batteryRemoved:model.boardVariant[3]} : {}),license:'Model rights remain with the original authors. See the source page and bundled notices.',parts:parts.map(p=>({id:p.id,fileName:p.fileName,label:p.label,role:p.role,triangles:p.faceCount,meshIndex:p.record.meshIndex,primitiveIndex:p.record.primitiveIndex,nodeIndex:p.record.nodeIndex,evidence:p.evidence}))};
 }
 const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=(n&1)?0xedb88320^(n>>>1):n>>>1;return n>>>0});
 export function crc32(bytes){let crc=0xffffffff;for(const b of bytes)crc=crcTable[(crc^b)&255]^(crc>>>8);return (crc^0xffffffff)>>>0}
@@ -130,7 +136,7 @@ export function createZipStore(){
 }
 export function zipStore(entries){const zip=createZipStore();for(const entry of entries)zip.add(entry);return zip.finish()}
 export async function partsZip(THREE,model,parts,progress=()=>{},notices=''){
- const zip=createZipStore();for(const entry of [{name:'manifest.json',bytes:encoder.encode(JSON.stringify(partManifest(model,parts),null,2)+'\n')},{name:'README.txt',bytes:encoder.encode('Separated geometric surfaces from Mouse Vault. Binary STL, millimeters, shared assembly coordinates. Every delivered triangle is included once. No missing parts generated. Geometric surfaces are not a manufacturing BOM. Model rights remain with their original authors.\nSource page: '+model.sourceUrl+'\n\n'+notices)}])zip.add(entry);
+ const zip=createZipStore();for(const entry of [{name:'manifest.json',bytes:encoder.encode(JSON.stringify(partManifest(model,parts),null,2)+'\n')},{name:'README.txt',bytes:encoder.encode('Separated geometric surfaces from Mouse Vault. Binary STL, millimeters, shared assembly coordinates. Every delivered triangle is included once. '+(model.boardVariant ? 'Electronics removed. Fused boards use their midsection outline. '+(model.boardVariant[3] ? 'Battery omitted. ' : '') : '')+'Geometric surfaces are not a manufacturing BOM. Model rights remain with their original authors.\nSource page: '+model.sourceUrl+'\n\n'+notices)}])zip.add(entry);
  // Yield between parts to keep controls and status updates responsive.
  for(let i=0;i<parts.length;i++){zip.add({name:'parts/'+parts[i].fileName,bytes:binarySTL(THREE,parts[i])});if(i%10===0){progress(`Packing part ${i+1} of ${parts.length}`);await tick()}}
  return zip.finish();

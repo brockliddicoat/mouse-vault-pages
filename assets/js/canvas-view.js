@@ -2,7 +2,7 @@
 // Rasterize only on demand. Limit pixel and texture memory independently of mesh detail.
 import { Matrix3, Matrix4, Plane, FrontSide } from '../../vendor/three.module.js';
 
-import { coat } from './finishes.js?v=mv48';
+import { coat } from './finishes.js?v=mv49';
 const stride = 8;
 const finish={};
 

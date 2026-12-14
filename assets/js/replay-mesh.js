@@ -1,12 +1,13 @@
 // Recorded surfaces use millimetres, with the nose along +Y and height along +Z.
 // A single parent transform takes this coordinate system into the viewer.
-import { THREE } from './stage.js?v=mv48';
+import { THREE } from './stage.js?v=mv49';
 import { url, loadCatalog } from './data.js';
-import { materialFor, palette } from './finishes.js?v=mv48';
+import { materialFor, palette } from './finishes.js?v=mv49';
+import { bareBoard } from './bare-board.js?v=mv49';
 import { loadGLB } from './model-file.js';
 
 async function reader(base, spec, signal) {
-  const res = await fetch(url(base + spec.file+'?v=mv48'), {signal});
+  const res = await fetch(url(base + spec.file+'?v=mv49'), {signal});
   if (!res.ok) throw new Error('Could not open the recorded motion.');
   let bytes = await res.arrayBuffer();
   if (new DataView(bytes).getUint16(0) === 0x1f8b) {
@@ -90,10 +91,14 @@ async function detailed(run, base, signal) {
   if (!model || model.geometryId !== run.geometry) throw new Error('Recorded model does not match.');
   const {vertices:n, scale:s, offset:o, data} = run.surface;
   const [gltf, read] = await Promise.all([loadGLB(model), reader(base, data, signal)]);
-  const geom = gltf.scene.getObjectByProperty('isMesh', true).geometry;
+  await bareBoard(gltf,model);
+  const main=gltf.scene.getObjectByProperty('isMesh',true);
+  const geom=main.geometry;
+  const plates=gltf.footprints || [];
+  const added=plates.reduce((count,p)=>count+p.geometry.attributes.position.count,0);
   const {position:p, normal:m} = geom.attributes;
   if (p.count !== n) throw new Error('The model has changed since this study.');
-  const xyz = new Float32Array(n*3), normal = m && new Float32Array(n*3);
+  const xyz=new Float32Array((n+added)*3), normal=m && new Float32Array(xyz.length);
   for (let i=0, j=0; i<n; i++, j+=3) {
     xyz[j] = p.getX(i)*s[0]+o[0];
     xyz[j+1] = p.getZ(i)*s[1]+o[1];
@@ -104,15 +109,53 @@ async function detailed(run, base, signal) {
       normal[j+2] = m.getY(i)*Math.sign(s[2]);
     }
   }
-  const index = geom.index.array;
-  if (s[0]*s[1] > 0) {
-    for (let i=0; i<index.length; i+=3) [index[i], index[i+1]] = [index[i+1], index[i]];
+  const original=geom.index.array;
+  const index=new Uint32Array(original.length+added);
+  index.set(original);
+  if (s[0]*s[1]>0) {
+    for (let i=0; i<original.length; i+=3) [index[i], index[i+1]] = [index[i+1], index[i]];
   }
-  const map = read(Uint16Array,n), roles = read(Uint8Array,n);
+  const map=new Uint16Array(n+added).fill(65535);
+  const roles=new Uint8Array(n+added).fill(3);
+  map.set(read(Uint16Array,n));
+  roles.set(read(Uint8Array,n));
+  const board=geom.userData.board;
+  if(board)for(let i=0;i<original.length;i++)if(board.pcb[Math.floor(i/3)])roles[original[i]]=3;
+  if(added){
+    // Convert the section back to this study's coordinate system. Reuse
+    // displacement bindings from nearby board vertices. No new load data.
+    const transform=new THREE.Matrix4().set(s[0],0,0,o[0], 0,0,s[1],o[1], 0,s[2],0,o[2], 0,0,0,1)
+      .multiply(main.matrixWorld.clone().invert());
+    const toNormal=new THREE.Matrix3().getNormalMatrix(transform);
+    const flip=transform.determinant()<0;
+    const near=[];
+    for(let i=0;i<n;i++)if(roles[i]===3 && map[i]!==65535)near.push(i);
+    let v=n,k=original.length;
+    const position=new THREE.Vector3(),bindings=new Map();
+    for(const {geometry} of plates) {
+      const attr=geometry.attributes;
+      for(let i=0;i<attr.position.count;i++,v++,k++){
+        position.fromBufferAttribute(attr.position,i).applyMatrix4(transform).toArray(xyz,3*v);
+        const {x,y,z}=position;
+        const key=x+','+y+','+z;
+        if(!bindings.has(key)){
+          let best=3.5**2,match=65535;
+          for(const j of near){
+            const d=(x-xyz[3*j])**2+(y-xyz[3*j+1])**2+(z-xyz[3*j+2])**2;
+            if(d<best){best=d;match=map[j];}
+          }
+          bindings.set(key,match);
+        }
+        map[v]=bindings.get(key);
+        if(normal)position.fromBufferAttribute(attr.normal,i).applyNormalMatrix(toNormal).toArray(normal,3*v);
+        index[k]=v+(flip ? [1,-1,0][i%3] : 0);
+      }
+    }
+  }
   const product = surface(xyz, index, normal);
   product.ids.set(roles);
   const wheel = new THREE.Box3(), pt = new THREE.Vector3();
-  for (let i=0; i<n; i++) {
+  for (let i=0; i<n+added; i++) {
     product.colors.set(finish(roles[i]), 3*i);
     if (roles[i]===6) wheel.expandByPoint(pt.fromArray(xyz,3*i));
   }

@@ -1,15 +1,16 @@
 // The model on the stage: load a GLB, shade the separate surfaces, split it into parts,
 // cut through it, pull it apart, pick a part.
-// Source geometry is never changed; parts are views onto the same vertex data.
+// Keep the source for export. The viewer and parts use the cleaned geometry.
 
-import { materialFor, partFinish } from './finishes.js?v=mv48';
-import { THREE, threeQuarter, tokenColor } from './stage.js?v=mv48';
+import { bareBoard } from './bare-board.js?v=mv49';
+import { materialFor, partFinish } from './finishes.js?v=mv49';
+import { THREE, threeQuarter, tokenColor } from './stage.js?v=mv49';
 import { loadGLB } from './model-file.js';
 import { originalMeshes } from './stl.js';
 import { planExplosion } from './explode.js';
-import { indexMeshes } from '../../parts-core.js';
+import { indexMeshes } from '../../parts-core.js?v=mv49';
 import { weldByPosition, splitIslands, indexByGroup } from './islands.js';
-import { roleWord, candidateRole, evidenceWords, partMaterial } from './plain.js?v=mv48';
+import { roleWord, candidateRole, evidenceWords, partMaterial } from './plain.js?v=mv49';
 
 const AXES = { x: 0, y: 1, z: 2 };
 const MAX_PIECES = 40;          // unidentified pieces listed one by one; the rest are lumped together
@@ -70,6 +71,8 @@ export class ModelView {
     this.model = model;
     const gltf = await loadGLB(model, onProgress);
     this.stlSources = originalMeshes(gltf.scene);
+    await bareBoard(gltf,model);
+    this.boardSources = gltf.footprints ? originalMeshes(gltf.scene) : null;
     const root = gltf.scene;
     if (model.zUp) root.rotateX(-Math.PI / 2);
     this.associations = gltf.parser?.associations || new Map();
@@ -146,7 +149,8 @@ export class ModelView {
    */
   async buildParts(detail, shell, candidates = []) {
     if (!this.root) return this.parts;
-    const components = (detail?.components || []).filter((component) => component.role !== 'boss');
+    const components = (detail?.components || []).filter(component => component.role!=='boss' &&
+      !(this.boardSources && component.role?.startsWith('pcb')));
     const sized = components
       .map((component) => ({ component, faces: selectorsOf(component).reduce((sum, s) => sum + rangesOf(s).reduce((n, r) => n + r[1], 0), 0) }))
       .sort((a, b) => b.faces - a.faces);
@@ -167,22 +171,30 @@ export class ModelView {
       }
       const faceCount = Math.floor(index.length / 3);
       if (!faceCount) continue;
-      const owner = new Int32Array(faceCount).fill(-1);
+      const {board,substrate}=geometry.userData;
+      const originalCount=board?.total ?? faceCount;
+      const originalOwners = new Int32Array(originalCount).fill(-1);
       const groupKeys = [];
-      sized.forEach(({ component }, order) => {
+      if(!substrate)sized.forEach(({ component }, order) => {
         let used = false;
         for (const selector of selectorsOf(component)) {
           if (!matches(record, selector)) continue;
           const ranges = rangesOf(selector);
-          if (!ranges.length) { owner.fill(order); used = true; continue; }
+          if (!ranges.length) { originalOwners.fill(order); used = true; continue; }
           for (const [start, count] of ranges) {
-            const from = Math.max(0, start), to = Math.min(faceCount, start + count);
-            if (to > from) { owner.fill(order, from, to); used = true; }
+            const from = Math.max(0, start), to = Math.min(originalCount, start + count);
+            if (to > from) { originalOwners.fill(order, from, to); used = true; }
           }
         }
         if (used) groupKeys[order] = `c:${component.id}`;
       });
 
+      const owner=board ? new Int32Array(faceCount) : originalOwners;
+      groupKeys[sized.length]='c:substrate';
+      if(substrate)owner.fill(sized.length);
+      if(board)for(let j=0;j<faceCount;j++) {
+        owner[j]=board.pcb[j] ? sized.length : originalOwners[board.sourceFaces[j]];
+      }
       // free faces → separate pieces
       let free = 0;
       for (let f = 0; f < faceCount; f++) if (owner[f] === -1) free++;
@@ -242,6 +254,8 @@ export class ModelView {
     // describe the parts
     const parts = [];
     const byComponent = new Map(components.map((component) => [`c:${component.id}`, component]));
+    byComponent.set('c:substrate',{role:'pcb',displayName:'PCB Footprint',
+      evidence:{kind:'geometry_inference',note:'Bare board with the original mounting holes and cutouts.'}});
     const pieces = [];
     for (const entry of drafts.values()) {
       const size = entry.box.getSize(new THREE.Vector3());
@@ -265,7 +279,7 @@ export class ModelView {
       if (at >= 0) {
         const guess = candidateRole(unused[at].role);
         unused.splice(at, 1);
-        if (guess) { piece.guess = guess; }
+        if (guess && !(this.boardSources && guess.role?.startsWith('pcb'))) piece.guess = guess;
       }
     }
     pieces.sort((a, b) => Math.max(b.size.x, b.size.y, b.size.z) - Math.max(a.size.x, a.size.y, a.size.z));

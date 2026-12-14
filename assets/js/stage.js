@@ -1,4 +1,4 @@
-import { CanvasView } from './canvas-view.js?v=mv48';
+import { CanvasView } from './canvas-view.js?v=mv49';
 // The 3D stage: one canvas, one camera, studio lights that travel with the camera,
 // free orbit, and drawing only when something changed.
 // "The model is lit like a studio object: matte light-grey material on the paper background,

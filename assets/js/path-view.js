@@ -1,6 +1,6 @@
-import { viewSeed } from './sampling.js?v=mv48';
-import { GpuTrace } from './gpu-trace.js?v=mv48';
-import { THREE } from './stage.js?v=mv48';
+import { viewSeed } from './sampling.js?v=mv49';
+import { GpuTrace } from './gpu-trace.js?v=mv49';
+import { THREE } from './stage.js?v=mv49';
 
 // Snapshot just the visible triangles. Transfer copies so playback and the
 // original download buffers remain usable while the worker refines this view.
@@ -120,7 +120,7 @@ export class PathView {
         this.status.textContent='Live Path Tracing, Refinement Unavailable';
       };
       try {
-        const worker=this.worker=new Worker(new URL('./path-worker.js?v=mv48', import.meta.url),{type:'module'});
+        const worker=this.worker=new Worker(new URL('./path-worker.js?v=mv49', import.meta.url),{type:'module'});
         worker.onerror=()=>{if(this.worker===worker) failed();};
         worker.onmessage=({data})=>{
           if(this.worker!==worker)return;

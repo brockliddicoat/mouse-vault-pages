@@ -1,9 +1,10 @@
 // One mouse: the 3D view and the tabs (View, Simulation, Files, About).
 // URL: mouse.html?id=<catalogue id>#<tab>
 
+import { boards } from './board-index.js?v=mv49';
 import { loadCatalog, findModel, fetchOptional, url, fmt, h, $, $$, metric } from './data.js';
-import { kindOf, displayName, productName, labelText, boardWords, screwWords, roleWord, ROLE_ORDER, clean, words, shellEvidenceLine } from './plain.js?v=mv48';
-import { copyText, saveBlob, toast } from './site.js?v=mv48';
+import { kindOf, displayName, productName, labelText, boardWords, screwWords, roleWord, ROLE_ORDER, clean, words, shellEvidenceLine } from './plain.js?v=mv49';
+import { copyText, saveBlob, toast } from './site.js?v=mv49';
 
 const TABS = ['view', 'stress', 'files', 'about'];
 function requestedTab() {
@@ -76,6 +77,13 @@ async function init() {
 }
 
 // ---------- header ----------
+function cleanDownload(model) {
+  const layout=boards[model.geometryId];
+  if(!layout)return model.download;
+  return {format:'STL',generated:true,clean:true,bytes:84+50*layout[1],
+    fileName:model.id+(layout[2]?'-bare-pcb':'-clean')+'-mm.stl'};
+}
+
 function bindDownload(link, file, model = state.model) {
   if (!file.generated) {
     link.href = url(file.url);
@@ -103,8 +111,18 @@ function bindDownload(link, file, model = state.model) {
         const { modelBytes } = await import('./model-file.js');
         blob = new Blob([await modelBytes(model)], { type: 'model/gltf-binary' });
       } else {
-        const { wholeSTL } = await import('./stl.js');
-        blob = await wholeSTL(model, model === state.model ? state.view?.stlSources : null, fraction => {
+        const { wholeSTL, originalMeshes } = await import('./stl.js');
+        let sources=model===state.model ? state.view?.[file.clean ? 'boardSources':'stlSources'] : null;
+        if(file.clean && !sources){
+          const [{loadGLB},{bareBoard}]=await Promise.all([
+            import('./model-file.js'),import('./bare-board.js?v=mv49'),
+          ]);
+          const gltf=await loadGLB(model);
+          await bareBoard(gltf,model);
+          sources=originalMeshes(gltf.scene);
+        }
+        const exportModel=file.clean ? {...model,triangles:boards[model.geometryId][1]} : model;
+        blob = await wholeSTL(exportModel, sources, fraction => {
           label.textContent = 'Preparing STL, ' + Math.floor(fraction * 100) + '%';
         });
         if (blob.size !== file.bytes) throw new Error('Incomplete STL');
@@ -132,14 +150,15 @@ function showSources(current, options) {
     host.textContent = 'Other sources could not load. Reload to try again.';
     return;
   }
-  const stats = m => fmt.int(m.triangles) + ' Triangles, ' + fmt.one(m.lengthMm) + ' mm';
+  const stats = m => fmt.int(boards[m.geometryId]?.[1] ?? m.triangles) + ' Triangles, ' + fmt.one(m.lengthMm) + ' mm';
   const row = m => {
     const name = sourceName(m);
     const variant = m.findMyMouse?.configuration || displayName(m).qualifier;
     const label = variant && !variant.startsWith('official') ? name + ', ' + labelText(productName(variant)) : name;
+    const file=cleanDownload(m);
     const button = bindDownload(h('a.btn', {
-      'aria-label': 'Download ' + m.download.format + ' from ' + label + ' for ' + m.name,
-    }, 'Download ' + m.download.format), m.download, m);
+      'aria-label': 'Download ' + file.format + ' from ' + label + ' for ' + m.name,
+    }, 'Download ' + file.format), file, m);
     return h('div.source-choice',
       h('div', h('a', { href: url('mouse.html?id=' + encodeURIComponent(m.id)), title: 'View ' + m.name }, label),
         h('span.num', stats(m))),
@@ -162,17 +181,24 @@ function fillHeader(model) {
   $('meta[name="description"]')?.setAttribute('content', title + ' 3D model. ' + kind.sentence);
   $('#m-name').textContent = title;
   $('#m-brand').textContent = model.source ? sourceName(model) : '';
-  const file = model.download;
+  const file=cleanDownload(model);
   const button = $('#model-download');
   bindDownload(button, file);
   const label = 'Download ' + file.format;
-  const detail = file.container ? 'ZIP' : 'mm';
+  const detail = file.clean && boards[model.geometryId][2] ? 'Bare PCB, mm' : file.container ? 'ZIP' : 'mm';
   $('#download-label').textContent = label;
   $('#download-size').textContent = detail + ', ' + fmt.megabytes(file.bytes);
   button.setAttribute('aria-label', label + ' for ' + model.name + ', ' + detail + ', ' + fmt.megabytes(file.bytes));
   button.title = file.container ? 'Original STEP Assembly with the Keychron Licence' : 'Whole Model in Millimetres';
   button.hidden = false;
-  const contents = model.identifiedScrews
+  if(file.clean && model.download.format==='STEP'){
+    button.after(bindDownload(h('a.btn.btn-quiet','Download Original STEP'),model.download));
+  }
+  const layout=boards[model.geometryId];
+  const contents = layout?.[2]
+    ? (layout[3] ? 'The model shows the shell and bare circuit board without the battery.' : 'The model shows the shell and bare circuit board.') + ' The original assembly is under Files.'
+    : layout?.[3] ? 'The battery is omitted from the viewer and STL. The original assembly is under Files.'
+    : model.identifiedScrews
     ? `Shell, circuit board and ${model.identifiedScrews} screw${model.identifiedScrews === 1 ? '' : 's'}. Small parts may be missing.`
     : kind.sentence;
   $('#m-lede').textContent = `${qualifier ? `${qualifier.replace(/^./, (c) => c.toUpperCase())}. ` : ''}${contents}`;
@@ -209,7 +235,7 @@ async function startStage(model, side) {
   text.textContent = `Loading Model, ${fmt.megabytes(model.bytes)}`;
   let modules;
   try {
-    modules = await Promise.all([import('./stage.js?v=mv48'), import('./viewer.js?v=mv48')]);
+    modules = await Promise.all([import('./stage.js?v=mv49'), import('./viewer.js?v=mv49')]);
     const [{ Stage, THREE, tokenColor }, { ModelView }] = modules;
     state.three = THREE;
     state.stage = new Stage(host);
@@ -241,7 +267,7 @@ async function startStage(model, side) {
   state.view.onSelect = (id) => selectPart(id);
   bindViewControls();
   await side.catch(() => {});
-  if (model.triangles <= AUTO_SPLIT_LIMIT) await splitParts();
+  if (model.triangles <= AUTO_SPLIT_LIMIT || state.view.boardSources) await splitParts();
   else renderParts(true);
 }
 
@@ -249,7 +275,7 @@ async function splitParts() {
   const lede = $('#parts-lede');
   lede.textContent = 'Loading Parts…';
   try {
-    const { candidatesFrom } = await import('./viewer.js?v=mv48');
+    const { candidatesFrom } = await import('./viewer.js?v=mv49');
     const names = (state.agentFiles?.files || []).map(([name]) => name).filter((name) => /^parts-\d+\.json(?:\.gz)?$/.test(name)).slice(0, 4);
     const files = await Promise.all(names.map((name) => fetchOptional(`agent/${state.model.id}/${name}`)));
     state.parts = await state.view.buildParts(state.detail, state.shell, candidatesFrom(files));
@@ -397,7 +423,7 @@ function renderParts(askFirst = false) {
   const guessed = parts.filter((part) => part.guessed).length;
   lede.textContent = 'Select a part to highlight it. Uncheck it to hide it.' +
     (guessed ? ' Some part names are estimates based on shape.' : '') +
-    (parts.some(p=>/pcb|circuit board/i.test(p.role+' '+p.name)) ? ' Finishes and circuit patterns are illustrative.' : '');
+    (parts.some(p=>p.role==='pcb') ? ' The board is shown without mounted components.' : '');
   $('#show-all').hidden = false;
 
   const order = (role) => { const at = ROLE_ORDER.indexOf(role); return at < 0 ? ROLE_ORDER.length : at; };
@@ -458,12 +484,12 @@ function renderFacts() {
   const others = (state.catalog.byGeometry.get(model.geometryId) || []).filter((other) => other.id !== model.id);
   const fact = (term, value, unknown = false) => h('div', h('dt', term), h(`dd${unknown ? '.is-unknown' : ''}`, value));
   const rows = [
-    fact('Circuit Board', labelText(boardWords(model.pcbStatus))),
+    fact('Circuit Board', boards[model.geometryId]?.[2] ? 'Bare PCB' : labelText(boardWords(model.pcbStatus))),
     fact('Screws', `${screwWords(model.screwStatus)}${entry?.fastenerCount ? ` (${entry.fastenerCount} in the File)` : ''}`),
-    fact('Battery', entry ? (entry.batteryCount ? 'Unconfirmed, ' + entry.batteryCount + (entry.batteryCount === 1 ? ' Possible Battery' : ' Possible Batteries') : 'None Identified') : 'Not Checked', !entry),
+    fact('Battery', boards[model.geometryId]?.[3] ? 'Original File Only' : entry ? 'None Identified' : 'Not Checked', !entry && !boards[model.geometryId]?.[3]),
     fact('Shell Material', shell ? [labelText(shell.what), shell.how ? h('span.row-sub', shell.how) : null] : 'Unknown', !shell),
     fact('Size', model.unitCalibration ? 'Approximate. The model was scaled to the published length because its units were unclear.' : 'Measured from the model in millimetres.'),
-    fact('Detail', `${fmt.int(model.triangles)} Triangles`),
+    fact('Detail', `${fmt.int(boards[model.geometryId]?.[1] ?? model.triangles)} Triangles`),
   ];
   if (others.length) rows.push(fact('Shared Geometry', others.map((other, i) => [i ? ', ' : '', h('a', { href: url(`mouse.html?id=${encodeURIComponent(other.id)}`) }, productName(other.name))])));
   $('#facts').replaceChildren(...rows);
@@ -498,7 +524,7 @@ async function openStress() {
     state.stressStatus = 'loading';
     host.replaceChildren(h('p.panel-lede', 'Looking for a Stress Test of This Model…'));
     try {
-      const { findSimulation, StressPanel } = await import('./stress.js?v=mv48');
+      const { findSimulation, StressPanel } = await import('./stress.js?v=mv49');
       const found = await findSimulation(state.model);
       // Trial notes and demo links do not depend on decoding a large mesh.
       if (found) await stageReady;
@@ -506,7 +532,7 @@ async function openStress() {
         state.stressStatus = 'none';
         renderNoStress(host, !!found);
       } else {
-        const Panel = found.replay ? (await import('./replay.js?v=mv48')).ReplayPanel : StressPanel;
+        const Panel = found.replay ? (await import('./replay.js?v=mv49')).ReplayPanel : StressPanel;
         const panel = new Panel({ stage: state.stage, host, overlay: $('#stage-overlay'), legendHost: $('#stage-legend') });
         await panel.open(found);
         state.stress = panel;
@@ -569,14 +595,22 @@ function renderFiles() {
   if (state.indexEntry?.detailUrl) {
     rows.unshift(h('li', h('span', h('a', { href: url(state.indexEntry.detailUrl), download: '' }, 'Parts and Screws Record'), h('span.row-sub', 'Part, fastener and battery data.')), h('span.row-end', '.json.gz')));
   }
+  const clean=cleanDownload(model);
   const extra = [model.meshDownload, ...(model.scaleDownloads || []).filter(file => file.format !== model.download.format)].filter(Boolean);
   for (const file of extra) {
     rows.unshift(h('li', bindDownload(h('a', {}, 'Download ' + file.format + ' (mm)'), file), h('span.row-end', fmt.megabytes(file.bytes))));
   }
-  rows.unshift(h('li', bindDownload(h('a', {}, 'Viewer GLB'), { url: model.url, format: 'GLB', fileName: fileName.replace(/\.gz$/, ''), generated: model.url.endsWith('.gz') }), h('span.row-end', fmt.megabytes(model.bytes))));
+  rows.unshift(h('li', bindDownload(h('a', {}, clean.clean ? 'Original GLB' : 'Viewer GLB'), { url: model.url, format: 'GLB', fileName: fileName.replace(/\.gz$/, ''), generated: model.url.endsWith('.gz') }), h('span.row-end', fmt.megabytes(model.bytes))));
   host.replaceChildren(
+    ...(clean.clean ? [h('section.block',
+      h('h2', boards[model.geometryId][2] ? 'Model with Bare PCB' : 'Cleaned Model'),
+      h('p',bindDownload(h('a.btn.btn-primary',{},'Download STL',h('span.num',fmt.megabytes(clean.bytes))),clean)),
+      h('p.panel-lede','The STL matches the assembled view in millimetres.' +
+        (boards[model.geometryId][3] ? ' The battery is omitted.' : '') +
+        (boards[model.geometryId][2] ? ' Where components were fused to the board, its outline was rebuilt from a cross section.' : '')),
+    )] : []),
     h('section.block',
-      h('h2', 'Full Model'),
+      h('h2', clean.clean ? 'Original Model' : 'Full Model'),
       h('p', bindDownload(h('a.btn.btn-primary', {}, 'Download ' + model.download.format, h('span.num', fmt.megabytes(model.download.bytes))), model.download)),
       h('p.panel-lede', model.download.container
         ? 'ZIP with the original STEP assembly and Keychron licence.'
@@ -601,7 +635,7 @@ function renderFiles() {
 
     h('section.block',
       h('h2', 'File Integrity'),
-      h('p.panel-lede', 'SHA-256 checksum of the viewer GLB.'),
+      h('p.panel-lede', clean.clean ? 'SHA-256 checksum of the original GLB.' : 'SHA-256 checksum of the viewer GLB.'),
       h('pre.codeblock.num', model.assetRevision || 'Not Recorded'),
       model.assetRevision ? h('p', h('button.btn.btn-quiet', { type: 'button', onclick: () => copyText(model.assetRevision, 'Checksum Copied') }, 'Copy Checksum')) : null,
     ),
@@ -614,11 +648,11 @@ async function makeZip(button, status) {
   // export in the file's own coordinates: undo the centring (and any turn) that the viewer applies
   const restore = state.view.toFileCoordinates();
   try {
-    const core = await import('../../parts-core.js');
+    const core = await import('../../parts-core.js?v=mv49');
     status.textContent = 'Separating the Parts…';
     const parts = await core.separateParts(state.view.records, state.detail, { progress: (text) => { status.textContent = text; } });
     const notices = await fetch(url('MODEL-NOTICES.txt')).then((response) => (response.ok ? response.text() : '')).catch(() => '');
-    const blob = await core.partsZip(state.three, state.model, parts, (text) => { status.textContent = text; }, notices);
+    const blob = await core.partsZip(state.three, state.view.boardSources ? {...state.model,boardVariant:boards[state.model.geometryId],triangles:boards[state.model.geometryId][1]} : state.model, parts, (text) => { status.textContent = text; }, notices);
     saveBlob(blob, `${state.model.id}-parts.zip`);
     status.textContent = `Saved ${fmt.int(parts.length)} STL files, ${fmt.megabytes(blob.size)}.`;
   } catch (error) {

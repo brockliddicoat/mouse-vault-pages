@@ -1,5 +1,5 @@
 // Parametric fixtures. The moving contact faces follow the study in millimetres.
-import { THREE } from './stage.js?v=mv48';
+import { THREE } from './stage.js?v=mv49';
 
 export function disposeTree(group) {
   group?.removeFromParent();

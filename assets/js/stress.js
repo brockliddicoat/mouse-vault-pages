@@ -5,9 +5,9 @@
 //   sim/<catalogue id>/manifest.json + little-endian binary arrays next to it.
 // The arithmetic lives in stress-math.js; this file is loading, drawing and wording.
 
-import { THREE, tokenColor, threeQuarter } from './stage.js?v=mv48';
+import { THREE, tokenColor, threeQuarter } from './stage.js?v=mv49';
 import { url, fetchJSON, fetchOptional, fmt, h } from './data.js';
-import { labelText, readMaterialLibrary, simPartName, materialGroupWord, clean } from './plain.js?v=mv48';
+import { labelText, readMaterialLibrary, simPartName, materialGroupWord, clean } from './plain.js?v=mv49';
 import { niceCeil, peaksByPart, peakMagnitude, evaluate, atForce, totalMass, exaggeration, ramp } from './stress-math.js';
 
 const G = 9.81; // N per kg, for "about 14 kg of push"
@@ -21,7 +21,7 @@ export async function findSimulation(model) {
   else {
     // sim/index.json (written by tools/build_sim_index.py) lists what exists, so a model without
     // a stress test costs no failed requests. Without the index, the folders are simply tried.
-    const index = await fetchOptional('sim/index.json?v=mv48');
+    const index = await fetchOptional('sim/index.json?v=mv49');
     const entry = index?.models?.[model.geometryId];
     if (entry?.type === 'replay') return entry.id === model.id ? {replay:model.geometryId} : null;
     if (index?.models) slugs = slugs.filter((slug) => Object.hasOwn(index.models, slug));

@@ -65,7 +65,7 @@ if (menu && theme) {
 // Logo comparisons are opt-in and only apply to the preview URL.
 if (document.body.classList.contains('page-logos') ||
     (document.body.classList.contains('page-home') && new URLSearchParams(location.search).has('mark'))) {
-  import('./logos.js?v=mv48');
+  import('./logos.js?v=mv49');
 }
 
 let toastTimer = 0;

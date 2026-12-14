@@ -1,4 +1,4 @@
-import { THREE } from './stage.js?v=mv48';
+import { THREE } from './stage.js?v=mv49';
 
 // Project the solver's exposed faces, including ones behind a button or tool.
 // The overlay and trails use world coordinates from this frame, at real scale.

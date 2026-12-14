@@ -1,6 +1,6 @@
 // Shared triangle hierarchy for both paths. Only the fallback traces on the CPU.
-import { blue } from './sampling.js?v=mv48';
-import { coat } from './finishes.js?v=mv48';
+import { blue } from './sampling.js?v=mv49';
+import { coat } from './finishes.js?v=mv49';
 let pos, normal, tint, metal, rough, indices, order, boxes, nodes;
 let reference, surface;
 const PI = Math.PI, finish={};

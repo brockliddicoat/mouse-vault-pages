@@ -17,9 +17,9 @@
   a { color: inherit; }
   .wrap { max-width: 84rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
 </style>
-<link rel="icon" href="assets/favicon.svg?v=mv48" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css?v=mv48">
-<link rel="stylesheet" href="assets/css/site.css?v=mv48">
+<link rel="icon" href="assets/favicon.svg?v=mv49" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css?v=mv49">
+<link rel="stylesheet" href="assets/css/site.css?v=mv49">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the Text</a>
@@ -111,7 +111,7 @@
   document.querySelectorAll('form[action]').forEach(function (form) {
     if (relative(form.getAttribute('action'))) form.setAttribute('action', root + form.getAttribute('action'));
   });
-  import(root + 'assets/js/site.js?v=mv48').catch(function () { /* the theme buttons simply stay idle */ });
+  import(root + 'assets/js/site.js?v=mv49').catch(function () { /* the theme buttons simply stay idle */ });
 
   // 3. If the address looks like one the earlier site used, or like a mouse's name, say where that is now.
   var rest = location.pathname.slice(root.length).replace(/\/+$/, '');
