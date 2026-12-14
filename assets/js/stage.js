@@ -18,7 +18,7 @@ export function tokenColor(name, fallback = '#888888') {
   return color;
 }
 
-export const OBJECT_GREY = '#dededa'; // the --paper-3 grey of tokens.css, the same grey as the thumbnails
+export const OBJECT_GREY = '#c9cbce'; // Neutral finish for the model in both themes.
 
 // Light levels: [ambient, key, fill, rim]. With a matte material, ambient + key of about 3.1 (pi)
 // shows a surface facing the key light at its own colour.

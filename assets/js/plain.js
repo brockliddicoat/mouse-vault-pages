@@ -7,18 +7,18 @@
 export const KINDS = {
   board: {
     key: 'board',
-    label: 'With circuit board',
-    sentence: 'The shell, inner parts and circuit board are in this file. Screws and small parts may be missing or not yet checked.',
+    label: 'With PCB',
+    sentence: 'Includes the shell and circuit board. Some screws and smaller parts may be missing.',
   },
   parts: {
     key: 'parts',
-    label: 'Shell and parts',
-    sentence: 'The shell and some inner parts are in this file. No circuit board was found in it.',
+    label: 'Shell and Parts',
+    sentence: 'Includes the shell and some internal parts. No circuit board identified.',
   },
   shape: {
     key: 'shape',
-    label: 'Outside shape only',
-    sentence: 'The file shows the exterior. No separate internal assembly has been identified.',
+    label: 'Exterior Only',
+    sentence: 'Exterior scan with no separate internal parts.',
   },
 };
 export const KIND_ORDER = ['board', 'parts', 'shape'];
@@ -31,12 +31,44 @@ export function kindOf(model) {
 
 /** One short line for cards and lists. */
 export function kindLine(model) {
-  if (model.category === 'full') return 'Complete, every part checked';
-  if (model.identifiedScrews) return `PCB · ${model.identifiedScrews} screw${model.identifiedScrews === 1 ? '' : 's'}`;
-  return kindOf(model).label;
+  if (model.category === 'full') return 'Complete Assembly';
+  if (model.identifiedScrews) return `PCB / ${model.identifiedScrews} Screw${model.identifiedScrews === 1 ? '' : 's'}`;
+  return kindOf(model).key === 'board' ? 'Assembly with PCB' : kindOf(model).label;
+}
+
+// Normalize separators only for display. Source names can still use the original
+// delimiter to mark a variant, and downloads retain their original filenames.
+const separate = value => String(value ?? '').replace(/\s+[·•⋅]\s+/g, ' / ');
+
+// Labels from the assembly or material records can contain model codes, SI
+// symbols and mixed-case names. Leave their spelling and complete sentences alone.
+const SMALL_WORDS = new Set('a an and as at by for from in into nor of on or over per the to via with'.split(' '));
+const UNITS = new Set('mm mm² mm³ cm kg g mg m s kPa MPa GPa Hz mAh'.split(' '));
+export function labelText(value) {
+  const text = separate(value).trim();
+  if (/[.!?](?:\s|$)/.test(text) || text.includes('://')) return text;
+  return text.replace(/\b[a-zA-Z][\w’']*/g, (word, offset) => {
+    if (UNITS.has(word)) return word;
+    if (offset && SMALL_WORDS.has(word) && offset + word.length !== text.length &&
+        !text.slice(0, offset).trimEnd().endsWith('/')) return word;
+    return word[0].toUpperCase() + word.slice(1);
+  });
 }
 
 // ---------- names ----------
+// Only change known words in display labels. Preserve model codes, filenames,
+// source records and the original spelling used by searches and bookmarked URLs.
+const PRODUCT_WORDS = new Set((
+  'AIM1 ASUS AULA CRDRAKO MAMBASNAKE MCHOSE RAWM SOLAKAKA UNIUS WALLHACK WLMOUSE ZOWIE ' +
+  'AKITSU CARPE GHERO GHOST INZONE LAMZU OUTSET OYREIN PALMLAB REJECT SVEN VARO VAXEE ZYGEN ' +
+  'ARIA BLITZ BUZZ CLOUD DEX HELIOS HELIX HERO HUANO IGNIX IRIS LIGHTSPEED LUMI LYCAN MAX ' +
+  'ONE PRO SABRE SERIES SUPERLIGHT SUPERSTRIKE ULTIMATE ULTRALIGHT VANTA VERSION WIRELESS YARI ZENITH ZERO'
+).split(' '));
+const SPELLING = { WLMOUSE: 'WLmouse', MCHOSE: 'Mchose', GHERO: 'Ghero', Deathadder: 'DeathAdder' };
+export function productName(value) {
+  return separate(value).replace(/\b(?:[A-Z][A-Z0-9]+|Deathadder)\b/g, word =>
+    SPELLING[word] || (PRODUCT_WORDS.has(word) ? word[0] + word.slice(1).toLowerCase() : word));
+}
 /** "Attack Shark R5 Turbo" → { name: "R5 Turbo", qualifier: "" }; "Logitech G203 · official parts" → { name: "G203", qualifier: "official parts" } */
 export function displayName(model) {
   const [first, ...rest] = String(model.name || model.id).split(/\s+·\s+/);
@@ -45,36 +77,29 @@ export function displayName(model) {
   if (brand && name.toLowerCase().startsWith(brand.toLowerCase() + ' ') && name.length > brand.length + 1) {
     name = name.slice(brand.length + 1).trim();
   }
-  return { name, qualifier: rest.join(' · ').trim() };
-}
-
-export function sourceLine(model) {
-  const source = String(model.source || '').trim();
-  if (!source) return 'Source not recorded';
-  if (/official/i.test(source)) return `From the maker's own files (${source.replace(/\s+official.*$/i, '')})`;
-  return `From ${source}`;
+  return { name: productName(name), qualifier: productName(rest.join(' / ').trim()) };
 }
 
 // ---------- circuit board and screws ----------
 const BOARD = {
-  positively_identified: 'In the file, checked by a person',
-  present_geometric_representation: 'In the file',
-  not_identified: 'Not found in the file',
-  not_observed: 'Not seen in the file',
-  not_verified: 'Not confirmed',
-  not_confirmed: 'Not confirmed',
-  not_separately_modeled: 'Not modelled (outside scan)',
-  not_present_in_supplied_file: 'Not in the supplied file',
+  positively_identified: 'In the File, Checked by a Person',
+  present_geometric_representation: 'In the File',
+  not_identified: 'Not Found in the File',
+  not_observed: 'Not Seen in the File',
+  not_verified: 'Not Confirmed',
+  not_confirmed: 'Not Confirmed',
+  not_separately_modeled: 'Not Modelled (Outside Scan)',
+  not_present_in_supplied_file: 'Not in the Supplied File',
 };
-export const boardWords = (status) => BOARD[status] || words(status) || 'Not known';
+export const boardWords = (status) => BOARD[status] || words(status) || 'Not Known';
 
 const SCREWS = {
-  present_geometry: 'In the file',
-  missing_supported_mounts: 'Missing from the file; the holes and posts show where they go',
-  unresolved: 'Not confirmed. Screws may be missing from the file',
-  no_pcb: 'Not verified in this file',
+  present_geometry: 'In the File',
+  missing_supported_mounts: 'Missing. The mounting holes and posts show where the screws go.',
+  unresolved: 'Not confirmed. Screws may be missing from the file.',
+  no_pcb: 'Not Verified in This File',
 };
-export const screwWords = (status) => SCREWS[status] || words(status) || 'Not known';
+export const screwWords = (status) => SCREWS[status] || words(status) || 'Not Known';
 
 // ---------- part roles ----------
 const ROLES = {
@@ -202,7 +227,7 @@ const MOJIBAKE = [
 export function clean(value) {
   let text = String(value ?? '');
   for (const [bad, good] of MOJIBAKE) text = text.replaceAll(bad, good);
-  return text;
+  return separate(text);
 }
 export const words = (value) => clean(value).replaceAll('_', ' ').trim();
 
@@ -246,10 +271,10 @@ export function shellEvidenceLine(shell) {
   const specific = clean(shell.specificMaterial || '');
   const what = specific && specific.toLowerCase() !== String(shell.materialFamily || '').toLowerCase().replaceAll('_', ' ') && specific.toLowerCase() !== (family || '').toLowerCase()
     ? `${family || 'Material'} (${specific})`
-    : family || 'Not known';
+    : family || 'Not Known';
   const how = {
     manufacturer_verified: 'The maker confirms this.',
-    manufacturer_partial: 'The maker confirms part of this; some regions are not covered.',
+    manufacturer_partial: 'The maker confirms the material for some regions only.',
     secondary_only: 'From a product listing, not confirmed by the maker.',
     unresolved: 'No reliable source found.',
   }[shell.status] || '';

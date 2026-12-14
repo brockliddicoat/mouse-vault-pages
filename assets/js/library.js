@@ -2,17 +2,17 @@
 // three plain-words filters for what a file contains, and sorting by name, size or weight.
 // The page state lives in the address (?q=&brand=&show=&sort=&view=) so a view can be shared.
 
-import './site.js';
+import './site.js?v=26d14';
 import { loadCatalog, fetchOptional, url, fmt, h, $, foldWords, matchWords } from './data.js';
-import { KINDS, KIND_ORDER, kindOf, kindLine, displayName } from './plain.js';
+import { KINDS, KIND_ORDER, kindOf, kindLine, displayName, productName, labelText } from './plain.js?v=26d14';
 
 const SORTS = {
-  name: { label: 'Name, A to Z' },
-  longest: { label: 'Longest first', key: (m) => -m.lengthMm },
-  shortest: { label: 'Shortest first', key: (m) => m.lengthMm },
-  widest: { label: 'Widest first', key: (m) => -m.widthMm },
-  lightest: { label: 'Lightest first', key: (m) => m.weightG, weight: true },
-  heaviest: { label: 'Heaviest first', key: (m) => (m.weightG === null ? null : -m.weightG), weight: true },
+  name: { label: 'Name A–Z' },
+  longest: { label: 'Longest First', key: (m) => -m.lengthMm },
+  shortest: { label: 'Shortest First', key: (m) => m.lengthMm },
+  widest: { label: 'Widest First', key: (m) => -m.widthMm },
+  lightest: { label: 'Lightest First', key: (m) => m.weightG, weight: true },
+  heaviest: { label: 'Heaviest First', key: (m) => (m.weightG === null ? null : -m.weightG), weight: true },
 };
 
 const params = new URLSearchParams(location.search);
@@ -26,7 +26,7 @@ const state = {
 
 const els = {
   q: $('#q'), brand: $('#brand'), sort: $('#sort'), chips: $('#chips'), count: $('#count'), clear: $('#clear'),
-  results: $('#results'), viewButtons: [...document.querySelectorAll('#view button')], lede: $('#lede'),
+  results: $('#results'), viewButtons: [...document.querySelectorAll('#view button')],
 };
 
 let models = [];
@@ -35,7 +35,7 @@ const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
 
 start().catch((error) => {
   console.error(error);
-  els.results.replaceChildren(h('div.empty', h('h2', 'The library could not be loaded'), h('p', 'Check your connection and reload this page.'), h('p', h('a.btn', { href: url('catalog.json') }, 'Open the model index'))));
+  els.results.replaceChildren(h('div.empty', h('h2', 'The Library Could Not Be Loaded'), h('p', 'Check your connection and reload this page.'), h('p', h('a.btn', { href: url('catalog.json') }, 'Open the Model Index'))));
   els.count.textContent = '';
 });
 
@@ -46,25 +46,32 @@ async function start() {
     return { ...model, short: name, qualifier, kind: kindOf(model).key, hay: foldWords(`${model.source} ${(model.otherSources || []).join(' ')} ${model.otherSources?.some(id => !id.startsWith('official-') && !id.startsWith('fmm-scan-')) ? 'EloShapes' : ''} ${kindOf(model).key === 'board' ? 'PCB circuit board assembly' : ''} ${model.screwStatus === 'present_geometry' ? 'screw screws' : ''} ${model.brand} ${model.name} ${model.id} ${[...(model.catalogAliases || []), ...(model.aliases || [])].join(" ")}`) };
   });
   tested = new Set(models.filter((model) => model.id in (sims.models || {}) || model.geometryId in (sims.models || {})).map((model) => model.id));
-  els.lede.textContent = fmt.int(models.length) + ' models. Choose a mouse to explore its shape or download its STL or STEP file.';
 
   // brand menu, with counts
+  // Collapse spelling variants such as UNIUS and Unius into one menu option.
   const brands = new Map();
+  const canonical = new Map();
+  for (const model of models) {
+    const key = model.brand.toLowerCase();
+    if (!canonical.has(key)) canonical.set(key, model.brand);
+    model.brand = canonical.get(key);
+  }
+  state.brand = canonical.get(state.brand.toLowerCase()) || '';
   for (const model of models) brands.set(model.brand, (brands.get(model.brand) || 0) + 1);
   els.brand.replaceChildren(
-    h('option', { value: '' }, `All brands (${brands.size})`),
-    ...[...brands].sort((a, b) => collator.compare(a[0], b[0])).map(([brand, count]) => h('option', { value: brand }, `${brand} (${count})`)),
+    h('option', { value: '' }, 'All Brands'),
+    ...[...brands].sort((a, b) => collator.compare(a[0], b[0])).map(([brand, count]) => h('option', { value: brand }, `${productName(brand)} (${count})`)),
   );
-  if (state.brand && !brands.has(state.brand)) state.brand = '';
   els.sort.replaceChildren(...Object.entries(SORTS).map(([key, sort]) => h('option', { value: key }, sort.label)));
 
-  // the plain-words filters
-  const counts = Object.fromEntries(KIND_ORDER.map((key) => [key, models.filter((model) => model.kind === key).length]));
-  const chip = (key, label, count, title) => h('button.chip', { type: 'button', 'aria-pressed': 'false', dataset: { show: key }, title, onclick: () => { state.show = key; apply(); } }, label, h('span.num', String(count)));
+  const chip = (key, label, title) => h('button', {
+    type: 'button', 'aria-pressed': 'false', dataset: { show: key }, title,
+    onclick: () => { state.show = key; apply(); },
+  }, label);
   els.chips.replaceChildren(...[
-    chip('', 'All', models.length, 'Every model in the library'),
-    ...KIND_ORDER.map((key) => chip(key, KINDS[key].label, counts[key], KINDS[key].sentence)),
-    tested.size ? chip('tested', 'Stress-tested', tested.size, 'Models with a stress test you can explore') : null,
+    chip('', 'All', 'All Models'),
+    ...KIND_ORDER.map((key) => chip(key, KINDS[key].label, KINDS[key].sentence)),
+    tested.size ? chip('tested', 'Stress Tests', 'Models with Stress Tests') : null,
   ].filter(Boolean));
   if (state.show === 'tested' && !tested.size) state.show = '';
 
@@ -106,8 +113,11 @@ function apply(push = true) {
   for (const button of els.viewButtons) button.setAttribute('aria-pressed', String(button.dataset.view === state.view));
   const filtered = !!(state.q || state.brand || state.show);
   els.clear.hidden = !filtered;
-  const noun = list.length === 1 ? 'mouse' : 'mice';
-  els.count.textContent = `${fmt.int(list.length)} ${noun}${filtered ? ` of ${fmt.int(models.length)}` : ''}${sort.weight && unknown ? ` · ${unknown} with no listed weight are at the end` : ''}`;
+  els.count.textContent = fmt.int(list.length) + (list.length === 1 ? ' Model' : ' Models');
+  $('#archive-search').hidden = !state.q.trim();
+  const note = $('#sort-note');
+  note.hidden = !sort.weight || !unknown;
+  note.textContent = unknown === 1 ? 'One mouse with no listed weight appears last.' : unknown + ' mice with no listed weight appear last.';
 
   if (push) {
     const next = new URLSearchParams();
@@ -122,7 +132,7 @@ function apply(push = true) {
 
   if (!list.length) {
     els.results.className = '';
-    els.results.replaceChildren(h('div.empty', h('h2', 'Nothing matches'), h('p', 'Try fewer words or another brand, or clear the filters.'), h('p', h('button.btn', { type: 'button', onclick: () => els.clear.click() }, 'Clear filters'))));
+    els.results.replaceChildren(h('div.empty', h('h2', 'No Matching Mice'), h('p', 'Try a shorter name or remove a filter.')));
     return;
   }
   els.results.className = state.view === 'list' ? 'list' : 'grid';
@@ -132,15 +142,23 @@ function apply(push = true) {
 const link = (model) => url(`mouse.html?id=${encodeURIComponent(model.id)}`);
 const thumb = (model) => (model.thumb
   ? h('img', { src: url(model.thumb), alt: '', loading: 'lazy', decoding: 'async', width: '480', height: '360' })
-  : h('span.no-thumb', 'No picture yet'));
-const whatLine = (model) => `${model.findMyMouse ? 'FMM · ' : ''}${kindLine(model)}${tested.has(model.id) ? ' · stress-tested' : ''}`;
+  : h('span.no-thumb', 'No Picture Yet'));
+const modelDetails = (model) => {
+  const source = model.findMyMouse ? 'FindMyMouse' : model.source === 'EloShapes' ? 'EloShapes' : model.download?.format;
+  return [kindLine(model), source, tested.has(model.id) && 'Stress Test'].filter(Boolean);
+};
+
+function detailLabels(details) {
+  return details.map((text, index) => h('span', index ? h('span.divider', ' / ') : null, text));
+}
 
 function card(model) {
+  const details = modelDetails(model);
+  if (model.qualifier) details.push(labelText(model.qualifier));
   return h('a.card', { href: link(model) },
     h('span.card-thumb', thumb(model)),
-    h('span.card-brand', model.brand),
-    h('span.card-name', model.short),
-    h('span.card-line', model.qualifier ? `${whatLine(model)} · ${model.qualifier}` : whatLine(model)),
+    h('span.card-name', productName(model.brand) + ' ' + model.short),
+    h('span.card-line', detailLabels(details)),
     h('span.card-nums.num',
       h('span', `${fmt.int(model.lengthMm)} × ${fmt.int(model.widthMm)} × ${fmt.int(model.heightMm)}`, h('span.u', ' mm')),
       model.weightG === null ? null : h('span', fmt.short(model.weightG), h('span.u', ' g')),
@@ -150,8 +168,8 @@ function card(model) {
 
 function listHead() {
   return h('div.list-head.label', { 'aria-hidden': 'true' },
-    h('span.c-thumb'), h('span.c-name', 'Mouse'), h('span.c-what', 'In the file'),
-    h('span.c-num', 'Length mm'), h('span.c-num', 'Width mm'), h('span.c-num', 'Height mm'), h('span.c-num', 'Weight g'));
+    h('span.c-thumb'), h('span.c-name', 'Mouse'), h('span.c-what', 'Model Type'),
+    h('span.c-num', 'Length (mm)'), h('span.c-num', 'Width (mm)'), h('span.c-num', 'Height (mm)'), h('span.c-num', 'Weight (g)'));
 }
 
 // One row. On a phone it reads as three short lines beside the picture; on a wide screen the
@@ -159,12 +177,12 @@ function listHead() {
 function row(model) {
   return h('a.list-row', { href: link(model) },
     h('span.c-thumb', thumb(model)),
-    h('span.c-name', h('strong', `${model.brand} ${model.short}`), model.qualifier ? h('span', model.qualifier) : null),
-    h('span.c-what', whatLine(model)),
+    h('span.c-name', h('strong', `${productName(model.brand)} ${model.short}`), model.qualifier ? h('span', labelText(model.qualifier)) : null),
+    h('span.c-what', detailLabels(modelDetails(model))),
     h('span.c-num.num', fmt.one(model.lengthMm)),
     h('span.c-num.num', fmt.one(model.widthMm)),
     h('span.c-num.num', fmt.one(model.heightMm)),
-    model.weightG === null ? h('span.c-num.is-unknown', 'not listed') : h('span.c-num.num', fmt.short(model.weightG)),
+    model.weightG === null ? h('span.c-num.is-unknown', 'Not Listed') : h('span.c-num.num', fmt.short(model.weightG)),
     h('span.c-size.num',
       h('span', `${fmt.int(model.lengthMm)} × ${fmt.int(model.widthMm)} × ${fmt.int(model.heightMm)}`, h('span.u', ' mm')),
       model.weightG === null ? null : h('span', fmt.short(model.weightG), h('span.u', ' g'))),

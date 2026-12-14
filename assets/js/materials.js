@@ -2,9 +2,9 @@
 // Reads catalog.json (the mice) and shell-materials.json.gz (the materials record).
 // State lives in the address: ?q=&brand=&evidence=
 
-import './site.js';
+import './site.js?v=26d14';
 import { loadCatalog, fetchJSON, url, fmt, h, $, foldWords, matchWords } from './data.js';
-import { displayName, familyWord, provenanceWord, clean, words } from './plain.js';
+import { productName, labelText, displayName, familyWord, provenanceWord, clean, words } from './plain.js?v=26d14';
 
 const STATUSES = ['manufacturer_verified', 'manufacturer_partial', 'secondary_only', 'unresolved'];
 const HOW = {
@@ -27,7 +27,7 @@ let rows = [];
 start().catch((error) => {
   console.error(error);
   els.count.textContent = '';
-  els.list.replaceChildren(h('li', h('div.empty', h('h2', 'The materials record could not be loaded'), h('p', 'Check the connection and reload the page.'))));
+  els.list.replaceChildren(h('li', h('div.empty', h('h2', 'The Materials Record Could Not Be Loaded'), h('p', 'Check the connection and reload the page.'))));
 });
 
 async function start() {
@@ -54,8 +54,8 @@ async function start() {
   const brands = new Map();
   for (const row of rows) brands.set(row.model.brand, (brands.get(row.model.brand) || 0) + 1);
   els.brand.replaceChildren(
-    h('option', { value: '' }, `All brands (${brands.size})`),
-    ...[...brands].sort((a, b) => collator.compare(a[0], b[0])).map(([brand, count]) => h('option', { value: brand }, `${brand} (${count})`)),
+    h('option', { value: '' }, `All Brands (${brands.size})`),
+    ...[...brands].sort((a, b) => collator.compare(a[0], b[0])).map(([brand, count]) => h('option', { value: brand }, `${productName(brand)} (${count})`)),
   );
   if (!brands.has(state.brand)) state.brand = '';
   const date = fmt.date(record.updatedAt);
@@ -83,11 +83,11 @@ function apply(push = true) {
     (!state.evidence || row.status === state.evidence) &&
     matchWords(row.hay, typed));
   const filtered = !!(state.q || state.brand || state.evidence);
-  els.count.textContent = filtered ? `${fmt.int(shown.length)} of ${fmt.int(rows.length)} mice` : `${fmt.int(rows.length)} mice`;
+  els.count.textContent = filtered ? `${fmt.int(shown.length)} of ${fmt.int(rows.length)} Mice` : `${fmt.int(rows.length)} Mice`;
   els.clear.hidden = !filtered;
   els.list.replaceChildren(...(shown.length
     ? shown.map(line)
-    : [h('li', h('div.empty', h('h2', 'Nothing matches'), h('p', 'Try fewer words or another brand, or clear the filters.')))]));
+    : [h('li', h('div.empty', h('h2', 'Nothing Matches'), h('p', 'Try fewer words or another brand, or clear the filters.')))]));
   if (push) {
     const next = new URLSearchParams();
     if (state.q) next.set('q', state.q);
@@ -108,13 +108,13 @@ function line(row) {
   const known = !!family && status !== 'unresolved';
   // the material as a tag, the same way a part shows it on a mouse page
   const tag = known
-    ? h('span.tag', family, h('span.q', provenanceWord(status)))
-    : h('span.tag.is-unknown', 'Material not known');
+    ? h('span.tag', labelText(family), h('span.q', labelText(provenanceWord(status))))
+    : h('span.tag.is-unknown', 'Material Not Known');
   const exact = specific && specific.toLowerCase() !== String(entry?.materialFamily || '').toLowerCase().replaceAll('_', ' ') && specific.toLowerCase() !== (family || '').toLowerCase()
     ? sentence(specific)
     : null;
   const regions = (entry?.regions || []).filter((region) => region.scope || region.partScope).map((region) => {
-    const what = familyWord(region.materialFamily) || 'not known';
+    const what = familyWord(region.materialFamily) || 'Not Known';
     const how = region.status ? ` (${provenanceWord(region.status)})` : '';
     return h('li', `${sentence(words(region.scope || region.partScope))}: ${what.toLowerCase()}${how}`);
   });
@@ -136,9 +136,9 @@ function line(row) {
 
   return h('li',
     h('div.l-name',
-      h('a', { href: url(`mouse.html?id=${encodeURIComponent(model.id)}`) }, `${model.brand} ${row.short}`),
-      row.qualifier ? h('span.l-sub', row.qualifier) : null),
-    h('div.l-what', tag, exact ? h('p.l-how', exact) : null, regions.length ? h('ul.l-regions', regions) : null),
-    h('div.l-links', links.length ? [h('span.label', links.length === 1 ? 'Source' : 'Sources'), links] : h('span.muted', 'No source found')),
+      h('a', { href: url(`mouse.html?id=${encodeURIComponent(model.id)}`) }, `${productName(model.brand)} ${row.short}`),
+      row.qualifier ? h('span.l-sub', labelText(row.qualifier)) : null),
+    h('div.l-what', tag, exact ? h('p.l-how', labelText(exact)) : null, regions.length ? h('ul.l-regions', regions) : null),
+    h('div.l-links', links.length ? [h('span.label', links.length === 1 ? 'Source' : 'Sources'), links] : h('span.muted', 'No Source Found')),
     details);
 }

@@ -3,99 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>About · Mouse Vault</title>
-<meta name="description" content="What Mouse Vault is, what its labels mean, and how sure we are about what it shows.">
+<title>About / Mouse Vault</title>
+<meta name="description" content="How to use the model viewer and interpret measurements, part names and stress simulations.">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="help" type="text/plain" href="llms.txt" title="Guide for AI tools">
-<script type="module" src="assets/js/site.js"></script>
+<link rel="icon" href="assets/favicon.svg?v=26d14" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css?v=26d14">
+<link rel="stylesheet" href="assets/css/site.css?v=26d14">
+<link rel="help" type="text/plain" href="llms.txt" title="Data Guide">
+<script type="module" src="assets/js/site.js?v=26d14"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the text</a>
+<a class="skip" href="#main">Skip to the Text</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="wordmark" href="index.html">Mouse Vault</a>
-    <nav class="site-nav" aria-label="Main">
+    <a class="wordmark" href="index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(30 16 16)"><rect x="5" y="1" width="22" height="30" rx="11" fill="currentColor"/><path d="M5 14h22M16 1v13" fill="none" stroke="var(--paper,white)" stroke-width="1.8"/><rect x="13.4" y="5" width="5.2" height="7.5" rx="2.6" fill="var(--paper,white)" stroke="currentColor" stroke-width="1.5"/></g></svg>Mouse Vault</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
       <a class="nav-home" href="index.html">Library</a>
-      <a href="collections/printables-755158.html">CAD forms</a>
+      <a href="collections/printables-755158.html">CAD Shapes</a>
+      <a href="archive.html">Scan Archive</a>
       <a href="sources.html">Sources</a>
       <a href="about.html" aria-current="page">About</a>
     </nav>
+    <details class="appearance">
+      <summary title="Theme" aria-label="Theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></summary>
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" data-theme="auto">System</button>
+        <button type="button" data-theme="light">Light</button>
+        <button type="button" data-theme="dark">Dark</button>
+      </div>
+    </details>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Menu" aria-controls="site-nav" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
 </header>
 
 <main id="main">
   <div class="wrap">
     <header class="page-head">
-      <h1>About</h1>
-      <p class="lede">Mouse Vault is a library of computer mice as 3D models, kept so that anyone can look inside one, measure it, and work out how strong it is.</p>
+      <h1>About Mouse Vault</h1>
+      <p class="lede">Mouse Vault collects scans, CAD files and measurements of computer mice. The library includes everything from a single exterior scan to assemblies with individual switches and screws.</p>
     </header>
 
     <section class="section two-col">
-      <h2>What you can do</h2>
+      <h2>Inside a Model</h2>
       <div class="prose">
-        <ul>
-          <li><strong>Look.</strong> Turn a model around, cut through it along its width, length or height, and pull the parts apart where the file has them as separate pieces.</li>
-          <li><strong>Read.</strong> Each mouse lists its parts in plain words, what each part is made of, and how we know.</li>
-          <li><strong>Take.</strong> Choose Download STL or Download STEP on the mouse page. When several versions exist, each source has its own download. The Files tab also has the GLB and separate parts.</li>
-          <li><strong>Test.</strong> Where a mouse has a stress test, press on it and see where it would give way first, then try other materials.</li>
-        </ul>
-        <p><a class="btn btn-primary" href="index.html">Open the library</a></p>
+        <p>To check how the side buttons sit against the board, for example, open a model with a PCB and move the <strong>Pull Apart</strong> slider. Select a part in the list to highlight it, or uncheck the box to hide it.</p>
+        <p>Some models combine the top shell and bottom rim into a single piece. When that happens, use <strong>Cross Section</strong> to see how they meet.</p>
       </div>
     </section>
 
     <section class="section two-col">
-      <h2>What the labels mean</h2>
+      <h2>Model Types</h2>
       <dl class="facts">
-        <div><dt>With circuit board</dt><dd>The shell, inner parts and circuit board are in the file. Screws and small parts may be missing or not yet checked.</dd></div>
-        <div><dt>Shell and parts</dt><dd>The shell and some inner parts are in the file. No circuit board was found in it.</dd></div>
-        <div><dt>Outside shape only</dt><dd>The file shows the exterior. No separate internal assembly has been identified.</dd></div>
+        <div><dt>With PCB</dt><dd>Includes a printed circuit board. Small parts and screws may be missing.</dd></div>
+        <div><dt>Shell and Parts</dt><dd>Includes some internal parts. No circuit board identified.</dd></div>
+        <div><dt>Exterior Only</dt><dd>Shows the outer shape. There are no separate internal parts to inspect.</dd></div>
       </dl>
     </section>
 
     <section class="section two-col">
-      <h2>How sure we are</h2>
+      <h2>Downloads</h2>
       <div class="prose">
-        <p>The models are useful, and they are not perfect. This is what stands behind what you see.</p>
-        <ul>
-          <li><strong>Sizes</strong> are measured from the 3D file, not from a real mouse on a bench.</li>
-          <li><strong>Weights</strong> are listed product weights taken from EloShapes. Nothing was weighed here. Where no weight was found it is left out, not guessed.</li>
-          <li><strong>Parts</strong> are named when the data identifies them, with a note of how: named in the maker’s file, checked by a person, or worked out from the shape. Looser matches are marked as a guess. The rest are listed as not identified.</li>
-          <li><strong>Materials</strong> say where they were read: confirmed by the maker, taken from a product listing, or assumed.</li>
-          <li><strong>No model is called complete.</strong> Not one has had every part and every screw checked against a real mouse.</li>
-        </ul>
-        <p>Each mouse page ends its first tab with a list headed “Not verified”. Read it before you rely on a number.</p>
+        <p>Each model has its own STL or STEP download. If several scans exist, you’ll find the alternatives under <strong>Other Versions</strong>. Each one lists its source, triangle count and length.</p>
+        <p>The full download includes any parts you’ve hidden. The <strong>Files</strong> tab also offers the viewer GLB and individual surfaces as STL files.</p>
       </div>
     </section>
 
     <section class="section two-col">
-      <h2>Stress tests</h2>
+      <h2>Measurements</h2>
       <div class="prose">
-        <p>A stress test is a computer estimate. It presses on the model with a set force and works out how much each part bends and how close it comes to breaking. It uses typical numbers for each material, not measurements of the plastic in one particular mouse, so read “breaks at about” as about.</p>
-        <p>Tests are added one mouse at a time. A mouse without one says so on its Stress tab. The demo shows what a result looks like, using a made-up part that is not any real mouse.</p>
-        <p><a class="btn" href="stress-demo.html">See the stress demo</a></p>
+        <p>Dimensions come from the 3D file. A scan can differ slightly from the physical mouse, especially around the feet and scroll wheel. Listed weights come from EloShapes.</p>
+        <p>Part names come from the original file, a manual check or an estimate based on shape. The <strong>View</strong> tab lists any uncertainties about the assembly. No model has had every screw checked against a physical mouse.</p>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>Stress Tests</h2>
+      <div class="prose">
+        <p>The stress simulator estimates how far a part bends under load and where it might fail. The estimates depend on the mesh and assumed material properties. The demo uses sample data for a test piece.</p>
+        <p><a href="stress-demo.html">View the Stress Demo</a></p>
       </div>
     </section>
 
     <section class="section two-col">
       <h2>More</h2>
       <ul class="rows">
-        <li><span><a href="materials.html">Shell materials</a><span class="row-sub">What each shell is made of, and where that was read.</span></span></li>
-        <li><span><a href="priorities.html">Shortlist</a><span class="row-sub">Choose the mice you want finished and tested next.</span></span></li>
-        <li><span><a href="trial.html">Keychron G2 trial</a><span class="row-sub">A first attempt to prepare one mouse for a stress test, and why it stopped.</span></span></li>
-        <li><span><a href="collections/printables-755158.html">CAD shape forms</a><span class="row-sub">Seven mouse shapes as editable STEP and Fusion 360 files.</span></span></li>
-        <li><span><a href="source.html">The website itself</a><span class="row-sub">How it is built, how to run it, and how to change it.</span></span></li>
-        <li><span><a href="llms.txt">For AI tools</a><span class="row-sub">A plain-text guide. Every model can also be read as text under <a href="agent/index.md">agent/</a>.</span></span></li>
+        <li><span><a href="materials.html">Shell Materials</a><span class="row-sub">Material specifications and sources.</span></span></li>
+        <li><span><a href="priorities.html">Shortlist</a><span class="row-sub">Rank models for future testing.</span></span></li>
+        <li><span><a href="trial.html">Keychron G2 Trial</a><span class="row-sub">Notes from preparing a CAD assembly for testing.</span></span></li>
+        <li><span><a href="collections/printables-755158.html">CAD Shapes</a><span class="row-sub">Seven mouse shapes as editable STEP and Fusion 360 files.</span></span></li>
+        <li><span><a href="source.html">Website Code</a><span class="row-sub">Run a local copy or edit the site.</span></span></li>
+        <li><span><a href="llms.txt">Data Guide</a><span class="row-sub">File formats and <a href="agent/index.md">Model Reports</a>.</span></span></li>
       </ul>
     </section>
 
     <section class="section two-col">
       <h2>Privacy</h2>
       <div class="prose">
-        <p>There are no accounts, no adverts and no tracking scripts. Model files and downloads are served by Mouse Vault. Two things are kept in your own browser and nowhere else: your choice of light or dark, and your shortlist.</p>
+        <p>Mouse Vault keeps your theme and shortlist in this browser. The site has no accounts, ads or tracking scripts.</p>
       </div>
     </section>
   </div>
@@ -105,19 +110,13 @@
   <div class="wrap">
     <div>
       <nav aria-label="More">
-        <a href="sources.html">Sources and licences</a>
-        <a href="materials.html">Shell materials</a>
+        <a href="sources.html">Sources and Licences</a>
+        <a href="materials.html">Shell Materials</a>
         <a href="priorities.html">Shortlist</a>
-        <a href="archive.html">Scan archive</a>
-        <a href="llms.txt">For AI tools</a>
+        <a href="archive.html">Scan Archive</a>
+        <a href="llms.txt">Data Guide</a>
       </nav>
-      <p>The 3D models belong to their makers and are shown here for study. The website code is MIT licensed. <a href="MODEL-NOTICES.txt">Model notices</a> · <a href="WEBSITE-LICENSE.txt">Website licence</a></p>
-    </div>
-    <div class="theme-switch" role="group" aria-label="Colour theme">
-      <span class="label">Theme</span>
-      <button type="button" data-theme="auto">Auto</button>
-      <button type="button" data-theme="light">Light</button>
-      <button type="button" data-theme="dark">Dark</button>
+      <p>Models belong to their creators. The site code is MIT licensed. <a href="MODEL-NOTICES.txt">Model Notices</a> / <a href="WEBSITE-LICENSE.txt">Website Licence</a></p>
     </div>
   </div>
 </footer>

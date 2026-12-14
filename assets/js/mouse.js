@@ -1,9 +1,9 @@
-// One mouse: the 3D view and the five tabs (View, Stress, Files, About, For AI).
+// One mouse: the 3D view and the five tabs (View, Stress, Files, About, Data).
 // URL: mouse.html?id=<catalogue id>#<tab>
 
 import { loadCatalog, findModel, fetchOptional, url, fmt, h, $, $$, metric } from './data.js';
-import { kindOf, displayName, sourceLine, boardWords, screwWords, roleWord, ROLE_ORDER, clean, words, shellEvidenceLine } from './plain.js';
-import { copyText, saveBlob, toast } from './site.js';
+import { kindOf, displayName, productName, labelText, boardWords, screwWords, roleWord, ROLE_ORDER, clean, words, shellEvidenceLine } from './plain.js?v=26d14';
+import { copyText, saveBlob, toast } from './site.js?v=26d14';
 
 const TABS = ['view', 'stress', 'files', 'about', 'ai'];
 const AUTO_SPLIT_LIMIT = 900_000; // triangles; larger models are split into parts only when asked
@@ -37,7 +37,7 @@ async function init() {
   const model = await exact(wanted) || findModel(catalog, wanted);
   if (model?.archived) {
     $('.back').href = url('archive.html');
-    $('.back').textContent = 'Back to the scan archive';
+    $('.back').textContent = 'Scan Archive';
   }
   state.model = model;
   if (!model) {
@@ -101,7 +101,7 @@ function bindDownload(link, file, model = state.model) {
       } else {
         const { wholeSTL } = await import('./stl.js');
         blob = await wholeSTL(model, model === state.model ? state.view?.stlSources : null, fraction => {
-          label.textContent = 'Making STL ' + Math.floor(fraction * 100) + '%';
+          label.textContent = 'Preparing STL / ' + Math.floor(fraction * 100) + '%';
         });
         if (blob.size !== file.bytes) throw new Error('Incomplete STL');
       }
@@ -119,7 +119,7 @@ function bindDownload(link, file, model = state.model) {
 }
 
 function sourceName(model) {
-  return model.source?.replace(/ official.*/, ' official') || 'Source file';
+  return productName(model.source?.replace(/ official.*/, ' Official') || 'Source File');
 }
 
 function showSources(current, options) {
@@ -128,11 +128,11 @@ function showSources(current, options) {
     host.textContent = 'Other sources could not load. Reload to try again.';
     return;
   }
-  const stats = m => fmt.int(m.triangles) + ' triangles · ' + fmt.one(m.lengthMm) + ' mm long';
+  const stats = m => fmt.int(m.triangles) + ' Triangles / ' + fmt.one(m.lengthMm) + ' mm';
   const row = m => {
     const name = sourceName(m);
-    const variant = m.findMyMouse?.configuration || m.name.split(' · ')[1];
-    const label = variant && !variant.startsWith('official') ? name + ' · ' + variant : name;
+    const variant = m.findMyMouse?.configuration || displayName(m).qualifier;
+    const label = variant && !variant.startsWith('official') ? name + ' / ' + labelText(productName(variant)) : name;
     const button = bindDownload(h('a.btn', {
       'aria-label': 'Download ' + m.download.format + ' from ' + label + ' for ' + m.name,
     }, 'Download ' + m.download.format), m.download, m);
@@ -144,57 +144,51 @@ function showSources(current, options) {
   const sorted = options.sort((a, b) =>
     Number(a.source === current.source) - Number(b.source === current.source) || b.triangles - a.triangles);
   host.replaceChildren(h('span.num.current-stats', stats(current)),
-    h('h2.label', 'Other sources and versions'), ...sorted.slice(0, 2).map(row));
+    h('h2.label', 'Other Versions'), ...sorted.slice(0, 2).map(row));
   if (sorted.length > 2) {
-    host.append(h('details', h('summary', 'Show ' + (sorted.length - 2) + ' more files'), ...sorted.slice(2).map(row)));
+    host.append(h('details', h('summary', 'Show ' + (sorted.length - 2) + ' More Files'), ...sorted.slice(2).map(row)));
   }
 }
 
 function fillHeader(model) {
   const { name, qualifier } = displayName(model);
   const kind = kindOf(model);
-  document.title = `${model.brand} ${name} · Mouse Vault`;
-  $('meta[name="description"]')?.setAttribute('content', `${model.brand} ${name}: turn it around in 3D, cut through it, see its parts, materials and files. ${kind.label}.`);
-  $('#m-brand').textContent = model.brand;
-  $('#m-name').textContent = name;
-  if (model.archived) {
-    $('#m-brand').textContent += ' · Archive';
-  }
-  if (model.source) {
-    const source = sourceName(model);
-    $('#m-brand').textContent += ' · ' + (source.toLowerCase() === model.brand.toLowerCase() + ' official' ? 'Official' : source);
-  }
+  const title = [productName(model.brand || ''), name].filter(Boolean).join(' ');
+  document.title = title + ' / Mouse Vault';
+  $('meta[name="description"]')?.setAttribute('content', title + ' 3D model. ' + kind.sentence);
+  $('#m-name').textContent = title;
+  $('#m-brand').textContent = model.source ? sourceName(model) : '';
   const file = model.download;
   const button = $('#model-download');
   bindDownload(button, file);
   const label = 'Download ' + file.format;
   const detail = file.container ? 'ZIP' : 'mm';
   $('#download-label').textContent = label;
-  $('#download-size').textContent = detail + ' · ' + fmt.megabytes(file.bytes);
+  $('#download-size').textContent = detail + ' / ' + fmt.megabytes(file.bytes);
   button.setAttribute('aria-label', label + ' for ' + model.name + ', ' + detail + ', ' + fmt.megabytes(file.bytes));
-  button.title = file.container ? 'Original STEP assembly with the Keychron licence' : 'Whole model in millimetres';
+  button.title = file.container ? 'Original STEP Assembly with the Keychron Licence' : 'Whole Model in Millimetres';
   button.hidden = false;
   const contents = model.identifiedScrews
-    ? `Includes the housing, circuit board and ${model.identifiedScrews} identified screw${model.identifiedScrews === 1 ? '' : 's'}. Other small parts may be missing.`
+    ? `Shell, circuit board and ${model.identifiedScrews} screw${model.identifiedScrews === 1 ? '' : 's'}. Small parts may be missing.`
     : kind.sentence;
   $('#m-lede').textContent = `${qualifier ? `${qualifier.replace(/^./, (c) => c.toUpperCase())}. ` : ''}${contents}`;
-  if (model.sourceGeometryType === 'solid_shape_model') $('#m-lede').textContent = 'Manufacturer shape tester. Only the exterior is represented.';
-  if (model.originalUrl) $('#m-lede').textContent = 'Printable exterior by Scout339 · CC BY-SA 4.0. ' + (model.shapeReference ? 'Sora V1 shape reference.' : '');
+  if (model.sourceGeometryType === 'solid_shape_model') $('#m-lede').textContent = 'Exterior shape supplied by the manufacturer.';
+  if (model.originalUrl) $('#m-lede').textContent = 'Printable exterior by Scout339 / CC BY-SA 4.0. ' + (model.shapeReference ? 'Sora V1 shape reference.' : '');
   $('#m-metrics').replaceChildren(
     metric('Length', fmt.one(model.lengthMm), 'mm'),
     metric('Width', fmt.one(model.widthMm), 'mm'),
     metric('Height', fmt.one(model.heightMm), 'mm'),
-    metric('Listed weight', model.weightG === null ? null : fmt.sig3(model.weightG), 'g', 'not listed'),
+    metric('Listed Weight', model.weightG === null ? null : fmt.sig3(model.weightG), 'g', 'Not Listed'),
   );
 }
 
 function problem(title, text) {
-  document.title = 'Not found · Mouse Vault';
+  document.title = 'Not Found / Mouse Vault';
   $('#m-brand').textContent = '';
   $('#m-name').textContent = title;
   $('#m-lede').textContent = text;
   $('#stage').hidden = true;
-  $('#details').replaceChildren(h('p', h('a.btn', { href: url('index.html') }, 'Go to the library')));
+  $('#details').replaceChildren(h('p', h('a.btn', { href: url('index.html') }, 'Go to the Library')));
 }
 
 // ---------- 3D ----------
@@ -208,21 +202,21 @@ async function startStage(model, side) {
     image.src = url(model.thumb);
     image.hidden = false;
   }
-  text.textContent = `Getting the model · ${fmt.megabytes(model.bytes)}`;
+  text.textContent = `Loading Model / ${fmt.megabytes(model.bytes)}`;
   let modules;
   try {
-    modules = await Promise.all([import('./stage.js'), import('./viewer.js')]);
+    modules = await Promise.all([import('./stage.js?v=26d14'), import('./viewer.js?v=26d14')]);
     const [{ Stage, THREE, tokenColor }, { ModelView }] = modules;
     state.three = THREE;
     state.stage = new Stage(host);
     state.view = new ModelView(state.stage);
     document.addEventListener('themechange', () => {
-      state.view.selectedMaterial.color.copy(tokenColor('--blue'));
+      state.view.selectedMaterial.color.copy(tokenColor('--accent'));
       state.stage.invalidate();
     });
   } catch (error) {
     console.error(error);
-    text.textContent = 'This browser could not start the 3D view. The facts and files below still work.';
+    text.textContent = '3D view unavailable. You can still download the model.';
     bar.parentElement.hidden = true;
     renderParts();
     stageTried();
@@ -234,7 +228,7 @@ async function startStage(model, side) {
     await state.view.load(model, (progress) => { bar.style.width = `${Math.round(progress * 100)}%`; });
   } catch (error) {
     console.error(error);
-    text.textContent = 'The 3D file could not be loaded. Check the connection and reload, or use the Files tab to download it.';
+    text.textContent = 'Couldn’t load the model. Reload the page or try the Files tab.';
     bar.parentElement.hidden = true;
     return;
   }
@@ -248,9 +242,9 @@ async function startStage(model, side) {
 
 async function splitParts() {
   const lede = $('#parts-lede');
-  lede.textContent = 'Sorting the model into its parts…';
+  lede.textContent = 'Loading Parts…';
   try {
-    const { candidatesFrom } = await import('./viewer.js');
+    const { candidatesFrom } = await import('./viewer.js?v=26d14');
     const names = (state.agentFiles?.files || []).map(([name]) => name).filter((name) => /^parts-\d+\.json(?:\.gz)?$/.test(name)).slice(0, 4);
     const files = await Promise.all(names.map((name) => fetchOptional(`agent/${state.model.id}/${name}`)));
     state.parts = await state.view.buildParts(state.detail, state.shell, candidatesFrom(files));
@@ -292,6 +286,13 @@ function showTab(tab, push = true) {
     button.tabIndex = on ? 0 : -1;
   }
   for (const panel of $$('[role="tabpanel"]')) panel.hidden = panel.id !== `panel-${tab}`;
+  if (push && leaving !== tab) {
+    const panel = $('#panel-' + tab);
+    const tabs = $('.tabs');
+    if (panel.getBoundingClientRect().top < tabs.getBoundingClientRect().bottom - 1) {
+      panel.scrollIntoView({ block: 'start' });
+    }
+  }
   if (push) history.replaceState(null, '', `${location.pathname}${location.search}#${tab}`);
   if (leaving === 'view' && tab !== 'view' && state.view?.selectedId) selectPart(null);
   if (tab === 'stress') openStress();
@@ -308,7 +309,8 @@ function bindViewControls() {
   const caption = $('#cut-caption');
   const describe = () => {
     const { on, axis, t } = view.section;
-    if (!on) { caption.textContent = 'See inside: pick a direction, then slide.'; return; }
+    caption.hidden = !on;
+    if (!on) return;
     const size = axis === 'x' ? model.widthMm : axis === 'y' ? model.heightMm : model.lengthMm;
     const frontAtLow = (model.front || '-z') === '-z';
     const from = axis === 'y' ? 'up from the bottom' : axis === 'x' ? `in from the ${frontAtLow ? 'left' : 'right'} side` : `back from the ${frontAtLow ? 'front' : 'rear'}`;
@@ -337,7 +339,7 @@ function bindViewControls() {
   apart.addEventListener('input', () => {
     const amount = Number(apart.value) / 100;
     view.setExplode(amount);
-    apartValue.textContent = amount === 0 ? 'together' : amount >= 0.99 ? 'fully apart' : `${apart.value}%`;
+    apartValue.textContent = amount === 0 ? 'Assembled' : `${apart.value}%`;
   });
   $('#show-all').addEventListener('click', () => {
     for (const part of state.parts) view.setPartVisible(part.id, true);
@@ -348,7 +350,7 @@ function bindViewControls() {
 
 function materialTag(material) {
   if (!material) return null;
-  return h(`span.tag${material.known || material.text !== 'Material not known' ? '' : '.is-unknown'}`, material.text, material.how ? h('span.q', material.how) : null);
+  return h(`span.tag${material.known || material.text !== 'Material not known' ? '' : '.is-unknown'}`, labelText(material.text), material.how ? h('span.q', labelText(material.how)) : null);
 }
 
 function partRow(part) {
@@ -360,9 +362,9 @@ function partRow(part) {
     row.classList.toggle('is-hidden', !box.checked);
   });
   const size = part.size ? [part.size.x, part.size.y, part.size.z].sort((a, b) => b - a).map((value) => fmt.one(value)).join(' × ') : '';
-  const extra = h('small.part-extra', { hidden: true }, [size ? `${size} mm` : '', `${fmt.int(part.triangles)} triangles`, clean(part.detail || '')].filter(Boolean).join(' · '));
+  const extra = h('small.part-extra', { hidden: true }, [size ? `${size} mm` : '', `${fmt.int(part.triangles)} Triangles`, clean(part.detail || '')].filter(Boolean).join(' / '));
   const main = h('button.part-main', { type: 'button', 'aria-pressed': 'false', onclick: () => selectPart(state.view.selectedId === part.id ? null : part.id) },
-    h('span.part-name', part.name, part.sub ? h('small', part.sub) : null),
+    h('span.part-name', labelText(part.name), part.sub ? h('small', labelText(part.sub)) : null),
     materialTag(part.material),
     extra,
   );
@@ -374,22 +376,22 @@ function partRow(part) {
 function renderParts(askFirst = false) {
   const host = $('#parts');
   const lede = $('#parts-lede');
-  if (!state.view) { lede.textContent = 'The part list needs the 3D view, which did not start in this browser.'; return; }
+  if (!state.view) { lede.textContent = 'The parts list requires a working 3D view.'; return; }
   if (askFirst) {
-    lede.textContent = `This is a large model (${fmt.int(state.model.triangles)} triangles). Listing its parts takes a few seconds and some memory.`;
-    host.replaceChildren(h('p', h('button.btn', { type: 'button', onclick: (event) => { event.currentTarget.disabled = true; splitParts(); } }, 'List the parts')));
+    lede.textContent = `Large mesh (${fmt.int(state.model.triangles)} triangles). Loading the parts may take a moment.`;
+    host.replaceChildren(h('p', h('button.btn', { type: 'button', onclick: (event) => { event.currentTarget.disabled = true; splitParts(); } }, 'Load Parts')));
     return;
   }
   const parts = state.parts.filter((part) => part.kind !== 'whole');
   if (!parts.length) {
-    lede.textContent = 'This file is one piece: there are no separate parts to list.';
+    lede.textContent = 'This model has no separate parts.';
     host.replaceChildren();
     $('#show-all').hidden = true;
     return;
   }
-  const named = parts.filter((part) => part.kind === 'component').length;
   const guessed = parts.filter((part) => part.guessed).length;
-  lede.textContent = `${parts.length} ${parts.length === 1 ? 'entry' : 'entries'}. ${named} identified${guessed ? `, ${guessed} named by a guess from shape` : ''}${parts.length - named - guessed ? `, ${parts.length - named - guessed} not identified` : ''}. Untick to hide; tap a name to pick it out in blue.`;
+  lede.textContent = 'Select a part to highlight it. Uncheck it to hide it.' +
+    (guessed ? ' Some part names are estimates based on shape.' : '');
   $('#show-all').hidden = false;
 
   const order = (role) => { const at = ROLE_ORDER.indexOf(role); return at < 0 ? ROLE_ORDER.length : at; };
@@ -421,7 +423,7 @@ function renderParts(askFirst = false) {
     const role = members[0].role;
     const label = members[0].kind === 'component' ? roleWord(role, members.length) : `${entry.group}s`;
     return h('details.part-group',
-      h('summary', h('label.part-show', all), h('span', `${label} · ${members.length}`), h('span.more', h('span.more-closed', 'show each'), h('span.more-open', 'hide list'))),
+      h('summary', h('label.part-show', all), h('span', `${labelText(label)} / ${members.length}`), h('span.more', h('span.more-closed', 'Show Each'), h('span.more-open', 'Hide List'))),
       children,
     );
   }).flat());
@@ -450,26 +452,26 @@ function renderFacts() {
   const others = (state.catalog.byGeometry.get(model.geometryId) || []).filter((other) => other.id !== model.id);
   const fact = (term, value, unknown = false) => h('div', h('dt', term), h(`dd${unknown ? '.is-unknown' : ''}`, value));
   const rows = [
-    fact('Circuit board', boardWords(model.pcbStatus)),
-    fact('Screws', `${screwWords(model.screwStatus)}${entry?.fastenerCount ? ` (${entry.fastenerCount} in the file)` : ''}`),
-    fact('Battery', entry ? (entry.batteryCount ? `${entry.batteryCount} possible ${entry.batteryCount === 1 ? 'battery' : 'batteries'} found, not confirmed` : 'None identified in the file') : 'Not checked', !entry),
-    fact('Shell material', shell ? [shell.what, shell.how ? h('span.row-sub', shell.how) : null] : 'Not looked up', !shell),
-    fact('Size', model.unitCalibration ? 'The file did not say its units clearly. It was scaled to match the listed length, so treat the sizes as close, not exact.' : 'Measured on this 3D file, in millimetres.'),
-    fact('Detail', `${fmt.int(model.triangles)} triangles`),
+    fact('Circuit Board', labelText(boardWords(model.pcbStatus))),
+    fact('Screws', `${screwWords(model.screwStatus)}${entry?.fastenerCount ? ` (${entry.fastenerCount} in the File)` : ''}`),
+    fact('Battery', entry ? (entry.batteryCount ? 'Unconfirmed / ' + entry.batteryCount + (entry.batteryCount === 1 ? ' Possible Battery' : ' Possible Batteries') : 'None Identified') : 'Not Checked', !entry),
+    fact('Shell Material', shell ? [labelText(shell.what), shell.how ? h('span.row-sub', shell.how) : null] : 'Unknown', !shell),
+    fact('Size', model.unitCalibration ? 'Approximate. The model was scaled to the published length because its units were unclear.' : 'Measured from the model in millimetres.'),
+    fact('Detail', `${fmt.int(model.triangles)} Triangles`),
   ];
-  if (others.length) rows.push(fact('Same 3D file as', others.map((other, i) => [i ? ', ' : '', h('a', { href: url(`mouse.html?id=${encodeURIComponent(other.id)}`) }, other.name)])));
+  if (others.length) rows.push(fact('Shared Geometry', others.map((other, i) => [i ? ', ' : '', h('a', { href: url(`mouse.html?id=${encodeURIComponent(other.id)}`) }, productName(other.name))])));
   $('#facts').replaceChildren(...rows);
 
   const open = [];
   const evidence = model.assemblyEvidence || {};
-  if (model.category === 'scan') open.push('Everything inside. This is a scan of the outside only.');
-  if (evidence.allRequiredPartsVerified === false && model.category !== 'scan') open.push('Whether every part of the real mouse is in the file.');
-  if (evidence.allScrewsVerified === false && model.category !== 'scan') open.push('The screws: how many there are, and where each one goes.');
-  if (!state.shell || state.shell.status !== 'manufacturer_verified') open.push('What the shell is made of. The material shown is a listing or an assumption, not a confirmed grade.');
+  if (model.category === 'scan') open.push('Internal parts and wall thickness.');
+  if (evidence.allRequiredPartsVerified === false && model.category !== 'scan') open.push('Whether the assembly includes every part.');
+  if (evidence.allScrewsVerified === false && model.category !== 'scan') open.push('The number and placement of screws.');
+  if (!state.shell || state.shell.status !== 'manufacturer_verified') open.push('The manufacturer hasn’t confirmed the shell material or grade.');
   else open.push('The exact grade of the shell material. The maker names the type only.');
-  open.push('Materials marked “assumed” are placeholders for study, not facts about this mouse.');
-  open.push('Part names marked as a guess come from shape and position alone.');
-  if (model.weightG !== null) open.push('The weight is the listed product weight. It was not measured from this model.');
+  open.push('Assumed materials are estimates.');
+  open.push('Estimated part names come from shape and position.');
+  if (model.weightG !== null) open.push('The weight comes from the product listing.');
   $('#unverified').replaceChildren(...open.map((line) => h('li', line)));
 
   const limits = state.detail?.auditLimits || [];
@@ -477,7 +479,7 @@ function renderFacts() {
   const detailHost = $('#view-details');
   detailHost.replaceChildren();
   if (note || limits.length) {
-    detailHost.append(h('details.disc', h('summary', "Reviewer's notes"), h('div.disc-body', note ? h('p', note) : null, limits.length ? h('ul.prose', limits.map((line) => h('li', clean(line)))) : null)));
+    detailHost.append(h('details.disc', h('summary', "Reviewer's Notes"), h('div.disc-body', note ? h('p', note) : null, limits.length ? h('ul.prose', limits.map((line) => h('li', clean(line)))) : null)));
   }
 }
 
@@ -486,9 +488,9 @@ async function openStress() {
   const host = $('#panel-stress');
   if (state.stressStatus === 'idle') {
     state.stressStatus = 'loading';
-    host.replaceChildren(h('p.panel-lede', 'Looking for a stress test of this model…'));
+    host.replaceChildren(h('p.panel-lede', 'Looking for a Stress Test of This Model…'));
     try {
-      const { findSimulation, StressPanel } = await import('./stress.js');
+      const { findSimulation, StressPanel } = await import('./stress.js?v=26d14');
       const found = await findSimulation(state.model);
       await stageReady;
       if (!found || !state.stage) {
@@ -511,7 +513,7 @@ async function openStress() {
     state.view?.setVisible(false);
     state.stress.show();
     $('#stage-badge').hidden = false;
-    $('#stage-badge').replaceChildren(h('span.flag', 'Stress test'));
+    $('#stage-badge').replaceChildren(h('span.flag', 'Stress Test'));
   }
 }
 
@@ -526,24 +528,13 @@ function closeStress() {
 function renderNoStress(host, foundButNo3D) {
   const model = state.model;
   const why = model.category === 'scan'
-    ? 'This entry is a scan of the outside only. It has no wall thickness and nothing inside, so there is nothing to press on until it is rebuilt as a real shell.'
-    : 'A stress test needs the model cleaned up into solid parts first, and that has not been done for this one.';
-  host.replaceChildren(
-    h('section.block',
-      h('h2', foundButNo3D ? 'The stress test needs the 3D view' : 'No stress test yet'),
-      h('p.panel-lede', foundButNo3D ? 'There is a stress test for this model, but the 3D view did not start in this browser.' : 'This model has not been through a stress test, so there is nothing honest to show here.'),
-      foundButNo3D ? null : h('p.panel-lede', why),
-    ),
-    h('section.block',
-      h('h2', 'What this tab will show'),
-      h('ul.prose',
-        h('li', 'Where the mouse bends and where the stress gathers when you press, squeeze or twist it.'),
-        h('li', 'Where it would break first, and at about what force.'),
-        h('li', 'What changes if a part is made from a different material.'),
-      ),
-      h('p', h('a.btn', { href: url('stress-demo.html') }, 'Try it on a demo test piece')),
-    ),
-  );
+    ? 'This exterior scan has no wall thickness to use in a stress test.'
+    : 'The parts need to be converted to solids before testing.';
+  host.replaceChildren(h('section.block',
+    h('h2', foundButNo3D ? '3D View Unavailable' : 'No Stress Test Yet'),
+    h('p.panel-lede', foundButNo3D ? 'The results for this model require a working 3D view.' : why),
+    h('p', h('a', { href: url('stress-demo.html') }, 'View a Sample Stress Test')),
+  ));
 }
 
 // ---------- Files tab ----------
@@ -552,12 +543,12 @@ function renderFiles() {
   const host = $('#panel-files');
   const fileName = model.url.split('/').pop();
   const status = h('p.small.muted', { 'aria-live': 'polite' });
-  const zipButton = h('button.btn', { type: 'button', onclick: () => makeZip(zipButton, status) }, 'Make the ZIP of parts');
+  const zipButton = h('button.btn', { type: 'button', onclick: () => makeZip(zipButton, status) }, 'Download Parts (ZIP)');
   const rows = [
-    h('li', h('span', h('a', { href: url(model.agentReport || `agent/${model.id}.md`) }, 'Text report'), h('span.row-sub', 'Sizes, part list and notes as plain text.')), h('span.row-end', state.agentFiles?.report ? fmt.megabytes(state.agentFiles.report) : '')),
+    h('li', h('span', h('a', { href: url(model.agentReport || `agent/${model.id}.md`) }, 'Text Report'), h('span.row-sub', 'Sizes, part list and notes as plain text.')), h('span.row-end', state.agentFiles?.report ? fmt.megabytes(state.agentFiles.report) : '')),
   ];
   if (state.indexEntry?.detailUrl) {
-    rows.unshift(h('li', h('span', h('a', { href: url(state.indexEntry.detailUrl), download: '' }, 'Parts and screws record'), h('span.row-sub', 'What was worked out about parts, screws and batteries. Compressed JSON.')), h('span.row-end', '.json.gz')));
+    rows.unshift(h('li', h('span', h('a', { href: url(state.indexEntry.detailUrl), download: '' }, 'Parts and Screws Record'), h('span.row-sub', 'Part, fastener and battery data.')), h('span.row-end', '.json.gz')));
   }
   const extra = [model.meshDownload, ...(model.scaleDownloads || []).filter(file => file.format !== model.download.format)].filter(Boolean);
   for (const file of extra) {
@@ -566,23 +557,23 @@ function renderFiles() {
   rows.unshift(h('li', bindDownload(h('a', {}, 'Viewer GLB'), { url: model.url, format: 'GLB', fileName: fileName.replace(/\.gz$/, ''), generated: model.url.endsWith('.gz') }), h('span.row-end', fmt.megabytes(model.bytes))));
   host.replaceChildren(
     h('section.block',
-      h('h2', 'Whole mouse'),
+      h('h2', 'Full Model'),
       h('p', bindDownload(h('a.btn.btn-primary', {}, 'Download ' + model.download.format, h('span.num', fmt.megabytes(model.download.bytes))), model.download)),
       h('p.panel-lede', model.download.container
-        ? 'One original STEP assembly and the Keychron licence in a ZIP.'
-        : 'One STL in millimetres. Changes to the view, hidden parts and cuts have no effect on the file.'),
+        ? 'ZIP with the original STEP assembly and Keychron licence.'
+        : 'STL in millimetres. Includes hidden parts and ignores section cuts.'),
     ),
     h('section.block',
-      h('h2', 'As separate parts'),
-      h('p.panel-lede', 'Every separate surface as its own STL file, in millimetres, packed into one ZIP. Made here in your browser from the model on screen; nothing is repaired or invented.'),
+      h('h2', 'Separate Parts'),
+      h('p.panel-lede', 'One STL per disconnected surface, in millimetres. Fused surfaces stay together.'),
       h('p', zipButton), status,
     ),
-    h('section.block', h('h2', 'More files'), h('ul.rows', rows)),
+    h('section.block', h('h2', 'More Files'), h('ul.rows', rows)),
     h('section.block',
-      h('h2', 'Check your copy'),
-      h('p.panel-lede', 'The fingerprint (SHA-256) of the GLB file. If yours matches, it is the same file.'),
-      h('pre.codeblock.num', model.assetRevision || 'not recorded'),
-      model.assetRevision ? h('p', h('button.btn.btn-quiet', { type: 'button', onclick: () => copyText(model.assetRevision, 'Fingerprint copied') }, 'Copy the fingerprint')) : null,
+      h('h2', 'File Integrity'),
+      h('p.panel-lede', 'SHA-256 checksum of the viewer GLB.'),
+      h('pre.codeblock.num', model.assetRevision || 'Not Recorded'),
+      model.assetRevision ? h('p', h('button.btn.btn-quiet', { type: 'button', onclick: () => copyText(model.assetRevision, 'Checksum Copied') }, 'Copy Checksum')) : null,
     ),
   );
 }
@@ -594,15 +585,15 @@ async function makeZip(button, status) {
   const restore = state.view.toFileCoordinates();
   try {
     const core = await import('../../parts-core.js');
-    status.textContent = 'Separating the parts…';
+    status.textContent = 'Separating the Parts…';
     const parts = await core.separateParts(state.view.records, state.detail, { progress: (text) => { status.textContent = text; } });
     const notices = await fetch(url('MODEL-NOTICES.txt')).then((response) => (response.ok ? response.text() : '')).catch(() => '');
     const blob = await core.partsZip(state.three, state.model, parts, (text) => { status.textContent = text; }, notices);
     saveBlob(blob, `${state.model.id}-parts.zip`);
-    status.textContent = `Done: ${fmt.int(parts.length)} STL files, ${fmt.megabytes(blob.size)}.`;
+    status.textContent = `Saved ${fmt.int(parts.length)} STL files, ${fmt.megabytes(blob.size)}.`;
   } catch (error) {
     console.error(error);
-    status.textContent = `That did not work: ${error?.message || error}`;
+    status.textContent = `Export failed. ${error?.message || error}`;
   } finally {
     restore();
     button.disabled = false;
@@ -616,40 +607,39 @@ function renderAbout() {
   const shellRecord = state.shell;
   const shell = shellEvidenceLine(shellRecord);
   const fact = (term, value) => h('div', h('dt', term), h('dd', value));
-  const sourceLink = model.sourceUrl ? h('a', { href: model.sourceUrl, rel: 'noopener' }, clean(model.source || 'Source page')) : clean(model.source || 'Not recorded');
+  const sourceLink = model.sourceUrl ? h('a', { href: model.sourceUrl, rel: 'noopener' }, labelText(productName(clean(model.source || 'Source Page')))) : labelText(productName(clean(model.source || 'Not Recorded')));
   const blocks = [
     h('section.block',
-      h('h2', 'Where it came from'),
+      h('h2', 'Source and Licence'),
       h('dl.facts',
         fact('Source', sourceLink),
-        fact('In plain words', sourceLine(model)),
         model.permissionBasis ? fact('Permission', clean(typeof model.permissionBasis === 'string' ? model.permissionBasis : JSON.stringify(model.permissionBasis))) : null,
-        fact('Rights', ['The 3D model belongs to its maker. It is shown here for study. ', h('a', { href: url('MODEL-NOTICES.txt') }, 'Model notices'), ' · ', h('a', { href: url('sources.html') }, 'Sources and licences')]),
+        fact('Rights', ['The 3D model belongs to its maker. It is shown here for study. ', h('a', { href: url('MODEL-NOTICES.txt') }, 'Model Notices'), ' / ', h('a', { href: url('sources.html') }, 'Sources and Licences')]),
       ),
     ),
   ];
   if (shell) {
     blocks.push(h('section.block',
-      h('h2', 'What the shell is made of'),
+      h('h2', 'Shell Material'),
       h('p.panel-lede', `${shell.what}. ${shell.how}`),
       shellRecord.unresolvedGradeOrLayup ? h('p.panel-lede', clean(shellRecord.unresolvedGradeOrLayup)) : null,
       shellRecord.sources?.length ? h('ul.rows', shellRecord.sources.map((source) => h('li', h('span', source.url ? h('a', { href: source.url, rel: 'noopener' }, hostOf(source.url)) : 'Source', source.note ? h('span.row-sub', clean(source.note)) : null)))) : null,
-      h('p', h('a', { href: url('materials.html') }, 'How shell materials are checked')),
+      h('p', h('a', { href: url('materials.html') }, 'How Shell Materials Are Checked')),
     ));
   }
   const note = clean(model.note || '');
-  if (note) blocks.push(h('section.block', h('h2', "Reviewer's notes"), h('p.panel-lede', note)));
+  if (note) blocks.push(h('section.block', h('h2', "Reviewer's Notes"), h('p.panel-lede', note)));
   const jargon = [];
   if (model.unitCalibration) jargon.push(h('p', `Size calibration: ${clean(typeof model.unitCalibration === 'string' ? model.unitCalibration : flatten(model.unitCalibration))}`));
   if (model.restoration) jargon.push(h('p', `Restoration: ${clean(typeof model.restoration === 'string' ? model.restoration : flatten(model.restoration))}`));
   if (state.detail?.structuralBoundary) jargon.push(h('p', clean(state.detail.structuralBoundary)));
-  jargon.push(h('p', `Catalogue id: ${model.id} · 3D file id: ${model.geometryId} · category in the data: ${model.category}`));
-  blocks.push(h('section.block', h('details.disc', h('summary', 'Details in the vault’s own terms'), h('div.disc-body', jargon))));
+  jargon.push(h('p', `Catalogue ID / ${model.id} / 3D File ID / ${model.geometryId} / Category / ${model.category}`));
+  blocks.push(h('section.block', h('details.disc', h('summary', 'Technical Details'), h('div.disc-body', jargon))));
   host.replaceChildren(...blocks);
 }
 
 const hostOf = (address) => { try { return new URL(address).hostname.replace(/^www\./, ''); } catch { return address; } };
-const flatten = (object) => Object.entries(object).map(([key, value]) => `${words(key)}: ${typeof value === 'object' && value !== null ? JSON.stringify(value) : value}`).join(' · ');
+const flatten = (object) => Object.entries(object).map(([key, value]) => `${words(key)}: ${typeof value === 'object' && value !== null ? JSON.stringify(value) : value}`).join(' / ');
 
 // ---------- For AI tab ----------
 const AI_NAMES = [
@@ -660,7 +650,7 @@ const AI_NAMES = [
   [/^view-above-(\d+)\.json$/, (m) => `Drawing from above, ${m[1]}`],
   [/^view-left_side-(\d+)\.json$/, (m) => `Drawing from the left side, ${m[1]}`],
   [/^view-top_shell_underneath-(\d+)\.json$/, (m) => `Drawing of the top shell from underneath, ${m[1]}`],
-  [/^view-lengthwise_sections-(\d+)-(\d+)\.json$/, (m) => `Lengthwise slices, ${m[1]}.${m[2]}`],
+  [/^view-lengthwise_sections-(\d+)-(\d+)\.json$/, (m) => `Lengthwise Slices, ${m[1]} / ${m[2]}`],
   [/^depth-underside\.json$/, () => 'Height map of the underside'],
   [/^depth-pcb-top\.json$/, () => 'Height map of the circuit board top'],
   [/^depth-exterior-top\.json$/, () => 'Height map of the outside top'],
@@ -682,23 +672,22 @@ function renderAI() {
   const files = state.agentFiles?.files || [];
   host.replaceChildren(
     h('section.block',
-      h('h2', 'For AI tools'),
-      h('p.panel-lede', 'Everything about this model as plain text and data files. An AI tool can read them with an ordinary web request: no sign-in, no scripts to run.'),
+      h('h2', 'Model Report'),
       h('pre.codeblock', report),
       h('div.btn-row',
-        h('button.btn', { type: 'button', onclick: () => copyText(report, 'Address copied') }, 'Copy the address'),
-        h('a.btn', { href: report }, 'Open the report'),
+        h('button.btn', { type: 'button', onclick: () => copyText(report, 'Address Copied') }, 'Copy Link'),
+        h('a.btn', { href: report }, 'Open Report'),
       ),
     ),
     files.length ? h('section.block',
-      h('h2', 'Files for this model'),
-      h('ul.rows', files.map(([name, bytes]) => h('li', h('span', h('a', { href: url(`agent/${model.id}/${name}`) }, aiName(name)), h('span.row-sub.num', name)), h('span.row-end.num', fmt.megabytes(bytes))))),
+      h('h2', 'Files for This Model'),
+      h('ul.rows', files.map(([name, bytes]) => h('li', h('span', h('a', { href: url(`agent/${model.id}/${name}`) }, labelText(aiName(name))), h('span.row-sub.num', name)), h('span.row-end.num', fmt.megabytes(bytes))))),
     ) : null,
     h('section.block',
-      h('h2', 'The whole library'),
+      h('h2', 'Library Data'),
       h('ul.rows',
-        h('li', h('span', h('a', { href: url('llms.txt') }, 'llms.txt'), h('span.row-sub', 'Start here: what the vault is and where everything lives.'))),
-        h('li', h('span', h('a', { href: url('agent/index.md') }, 'Index of all reports'), h('span.row-sub', 'One line per model, with links.'))),
+        h('li', h('span', h('a', { href: url('llms.txt') }, 'llms.txt'), h('span.row-sub', 'Guide to the catalogue and file formats.'))),
+        h('li', h('span', h('a', { href: url('agent/index.md') }, 'Index of All Reports'), h('span.row-sub', 'One line per model, with links.'))),
         h('li', h('span', h('a', { href: url('catalog.json') }, 'catalog.json'), h('span.row-sub', 'Every model with sizes, sources and file addresses.'))),
       ),
     ),

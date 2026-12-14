@@ -1,25 +1,30 @@
-/* Shared design tokens — Mouse Vault and the review site.  See site/DESIGN.md.
-   Monochrome surfaces and type; three saturated primaries used only for meaning. */
+/* The interface uses neutral surfaces. The four stress colours belong to the simulation. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
+  font-weight: 400 750;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   /* paper & ink */
-  --paper: #f5f5f2;
-  --paper-2: #ecece8;
-  --paper-3: #dededa;
-  --ink: #0d0d0d;
-  --ink-2: #3b3b3a;
-  --ink-3: #777774;
-  --ink-4: #a9a9a5;
-  --rule: #0d0d0d1f;
-  --rule-strong: #0d0d0d;
+  --paper: #ffffff;
+  --paper-2: #f4f5f6;
+  --paper-3: #e6e8ea;
+  --ink: #181b20;
+  --ink-2: #414750;
+  --ink-3: #626972;
+  --ink-4: #c9cdd2;
+  --rule: #e0e3e6;
+  --rule-strong: #181b20;
 
-  /* the only colours */
-  --blue: #1f4fe0;    /* interactive, selected, "you are here" */
-  --red: #e5322d;     /* weak point, failure, destructive, peak stress */
-  --yellow: #f5c400;  /* needs your attention, pending, mid stress */
-  --on-blue: #ffffff;
+  --accent: #126451;
+  --red: #bf342e;     /* weak point, failure, destructive, peak stress */
+  --yellow: #dfab27;  /* needs your attention, pending, mid stress */
+  --on-accent: #ffffff;
   --on-red: #ffffff;
-  --on-yellow: #0d0d0d;
+  --on-yellow: #181b20;
 
   /* stress ramp: quiet grey → blue → yellow → red (low → high) */
   --stress-0: #d9d9d5;
@@ -28,17 +33,17 @@
   --stress-3: #e5322d;
 
   /* type */
-  --font-ui: "Inter", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  --font-num: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  --font-ui: "DM Sans", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --font-num: var(--font-ui);
+  --font-code: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
   --t-xs: 0.75rem;
   --t-sm: 0.875rem;
   --t-md: 1rem;
   --t-lg: 1.25rem;
   --t-xl: 1.75rem;
-  --t-2xl: 2.75rem;
-  --t-3xl: clamp(2.75rem, 7vw, 5.5rem);
-  --tracking-tight: -0.02em;
-  --tracking-caps: 0.08em;
+  --t-2xl: 2.125rem;
+  --t-3xl: clamp(1.875rem, 4vw, 2.5rem);
+  --tracking-tight: -0.035em;
 
   /* space (4 px base) */
   --s-1: 0.25rem;
@@ -52,8 +57,8 @@
   --s-24: 6rem;
 
   /* shape & motion */
-  --radius: 2px;
-  --radius-pill: 999px;
+  --radius: 0.5rem;
+  --radius-pill: 0.375rem;
   --hairline: 1px;
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --fast: 120ms;
@@ -67,17 +72,19 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0c0c0d;
-    --paper-2: #151516;
-    --paper-3: #222224;
-    --ink: #efefec;
-    --ink-2: #c4c4c0;
-    --ink-3: #8a8a87;
-    --ink-4: #5a5a58;
-    --rule: #efefec24;
-    --rule-strong: #efefec;
-    --blue: #4d7dff;
-    --red: #ff5148;
+    --paper: #151719;
+    --paper-2: #202327;
+    --paper-3: #30343a;
+    --ink: #f4f5f6;
+    --ink-2: #cdd1d6;
+    --ink-3: #a5adb7;
+    --ink-4: #494f57;
+    --rule: #35393d;
+    --rule-strong: #f4f5f6;
+    --accent: #82d7bc;
+    --on-accent: #151719;
+    --on-red: #151719;
+    --red: #ff857d;
     --yellow: #ffd21f;
     --stress-0: #2c2c2e;
     --stress-1: #4d7dff;
@@ -88,17 +95,19 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #0c0c0d;
-  --paper-2: #151516;
-  --paper-3: #222224;
-  --ink: #efefec;
-  --ink-2: #c4c4c0;
-  --ink-3: #8a8a87;
-  --ink-4: #5a5a58;
-  --rule: #efefec24;
-  --rule-strong: #efefec;
-  --blue: #4d7dff;
-  --red: #ff5148;
+  --paper: #151719;
+  --paper-2: #202327;
+  --paper-3: #30343a;
+  --ink: #f4f5f6;
+  --ink-2: #cdd1d6;
+  --ink-3: #a5adb7;
+  --ink-4: #494f57;
+  --rule: #35393d;
+  --rule-strong: #f4f5f6;
+  --accent: #82d7bc;
+  --on-accent: #151719;
+  --on-red: #151719;
+  --red: #ff857d;
   --yellow: #ffd21f;
   --stress-0: #2c2c2e;
   --stress-1: #4d7dff;
@@ -115,16 +124,15 @@ body {
   background: var(--paper);
   color: var(--ink);
   font: 400 var(--t-md)/1.5 var(--font-ui);
-  font-feature-settings: "cv11", "ss01";
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
 }
 .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 .label {
   font-size: var(--t-xs);
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
+  font-weight: 500;
   color: var(--ink-3);
 }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-::selection { background: var(--blue); color: var(--on-blue); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--on-accent); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

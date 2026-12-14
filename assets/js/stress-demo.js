@@ -1,12 +1,12 @@
 // The stress view on its own, fed with the made-up dataset in sim/_demo/.
 // Nothing on this page describes a real mouse; the page says so in three places.
 
-import './site.js';
+import './site.js?v=26d14';
 import { $, h } from './data.js';
 
 const text = $('#stage-text');
 try {
-  const [{ Stage }, { StressPanel, loadSimulation }] = await Promise.all([import('./stage.js'), import('./stress.js')]);
+  const [{ Stage }, { StressPanel, loadSimulation }] = await Promise.all([import('./stage.js?v=26d14'), import('./stress.js?v=26d14')]);
   const stage = new Stage($('#stage'));
   $('#reset-view').addEventListener('click', () => stage.frame());
   const panel = new StressPanel({ stage, host: $('#panel-stress'), overlay: $('#stage-overlay'), legendHost: $('#stage-legend') });

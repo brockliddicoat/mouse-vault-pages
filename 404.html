@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Page not found · Mouse Vault</title>
+<title>Page Not Found / Mouse Vault</title>
 <meta name="description" content="There is nothing at this address. Search the library or go back to the start.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
@@ -12,50 +12,59 @@
      the wrong folder. The few rules below keep it readable until the script at the end has found
      the site's real root and corrected every link, including the style sheets. -->
 <style>
-  body { margin: 0; font: 400 1rem/1.5 "Inter", "Helvetica Neue", "Segoe UI", system-ui, sans-serif; background: #f5f5f2; color: #0d0d0d; }
-  @media (prefers-color-scheme: dark) { body { background: #0c0c0d; color: #efefec; } }
+  body { margin: 0; font: 400 1rem/1.5 "DM Sans", "Helvetica Neue", "Segoe UI", system-ui, sans-serif; background: #fff; color: #181b20; }
+  @media (prefers-color-scheme: dark) { body { background: #151719; color: #f4f5f6; } }
   a { color: inherit; }
   .wrap { max-width: 84rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
 </style>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="assets/favicon.svg?v=26d14" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css?v=26d14">
+<link rel="stylesheet" href="assets/css/site.css?v=26d14">
 </head>
 <body>
-<a class="skip" href="#main">Skip to the text</a>
+<a class="skip" href="#main">Skip to the Text</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="wordmark" href="index.html">Mouse Vault</a>
-    <nav class="site-nav" aria-label="Main">
+    <a class="wordmark" href="index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(30 16 16)"><rect x="5" y="1" width="22" height="30" rx="11" fill="currentColor"/><path d="M5 14h22M16 1v13" fill="none" stroke="var(--paper,white)" stroke-width="1.8"/><rect x="13.4" y="5" width="5.2" height="7.5" rx="2.6" fill="var(--paper,white)" stroke="currentColor" stroke-width="1.5"/></g></svg>Mouse Vault</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
       <a class="nav-home" href="index.html">Library</a>
-      <a href="collections/printables-755158.html">CAD forms</a>
+      <a href="collections/printables-755158.html">CAD Shapes</a>
+      <a href="archive.html">Scan Archive</a>
       <a href="sources.html">Sources</a>
       <a href="about.html">About</a>
     </nav>
+    <details class="appearance">
+      <summary title="Theme" aria-label="Theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></summary>
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" data-theme="auto">System</button>
+        <button type="button" data-theme="light">Light</button>
+        <button type="button" data-theme="dark">Dark</button>
+      </div>
+    </details>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Menu" aria-controls="site-nav" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
 </header>
 
 <main id="main">
   <div class="wrap">
     <header class="page-head">
-      <span class="label">Page not found</span>
-      <h1>Nothing lives at this address</h1>
-      <p class="lede">The page may have moved when the site was redesigned, or the link may be mistyped.</p>
+      <h1>Page Not Found</h1>
+      <p class="lede">Check the address or search for the mouse below.</p>
       <div class="note is-attention" id="suggest" hidden></div>
     </header>
 
     <section class="section two-col">
-      <h2>Find a mouse</h2>
+      <h2>Find a Mouse</h2>
       <div class="stack-lg">
         <form class="search" action="index.html" method="get" role="search">
-          <label class="sr-only" for="q">Search the library</label>
-          <input type="search" id="q" name="q" placeholder="Search by brand or name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <label class="sr-only" for="q">Search the Library</label>
+          <input type="search" id="q" name="q" placeholder="Search by Brand or Name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         </form>
         <ul class="rows">
-          <li><span><a href="index.html">The library</a><span class="row-sub">Every mouse, with search and filters.</span></span></li>
-          <li><span><a href="archive.html">Scan archive</a><span class="row-sub">Find earlier exterior scans by name.</span></span></li>
-          <li><span><a href="sources.html">Sources and licences</a><span class="row-sub">Where the models came from and what you may do with them.</span></span></li>
-          <li><span><a href="agent/index.md">Every model as text</a><span class="row-sub">For AI tools and for reading without a 3D viewer.</span></span></li>
+          <li><span><a href="index.html">The Library</a><span class="row-sub">Every mouse, with search and filters.</span></span></li>
+          <li><span><a href="archive.html">Scan Archive</a><span class="row-sub">Find earlier exterior scans by name.</span></span></li>
+          <li><span><a href="sources.html">Sources and Licences</a><span class="row-sub">Where the models came from and what you may do with them.</span></span></li>
+          <li><span><a href="agent/index.md">Every Model as Text</a><span class="row-sub">Dimensions, part lists and model notes.</span></span></li>
         </ul>
       </div>
     </section>
@@ -66,19 +75,13 @@
   <div class="wrap">
     <div>
       <nav aria-label="More">
-        <a href="sources.html">Sources and licences</a>
-        <a href="materials.html">Shell materials</a>
+        <a href="sources.html">Sources and Licences</a>
+        <a href="materials.html">Shell Materials</a>
         <a href="priorities.html">Shortlist</a>
-        <a href="archive.html">Scan archive</a>
-        <a href="llms.txt">For AI tools</a>
+        <a href="archive.html">Scan Archive</a>
+        <a href="llms.txt">Data Guide</a>
       </nav>
-      <p>The 3D models belong to their makers and are shown here for study. The website code is MIT licensed. <a href="MODEL-NOTICES.txt">Model notices</a> · <a href="WEBSITE-LICENSE.txt">Website licence</a></p>
-    </div>
-    <div class="theme-switch" role="group" aria-label="Colour theme">
-      <span class="label">Theme</span>
-      <button type="button" data-theme="auto">Auto</button>
-      <button type="button" data-theme="light">Light</button>
-      <button type="button" data-theme="dark">Dark</button>
+      <p>Models belong to their creators. The site code is MIT licensed. <a href="MODEL-NOTICES.txt">Model Notices</a> / <a href="WEBSITE-LICENSE.txt">Website Licence</a></p>
     </div>
   </div>
 </footer>
@@ -109,7 +112,7 @@
   document.querySelectorAll('form[action]').forEach(function (form) {
     if (relative(form.getAttribute('action'))) form.setAttribute('action', root + form.getAttribute('action'));
   });
-  import(root + 'assets/js/site.js').catch(function () { /* the theme buttons simply stay idle */ });
+  import(root + 'assets/js/site.js?v=26d14').catch(function () { /* the theme buttons simply stay idle */ });
 
   // 3. If the address looks like one the earlier site used, or like a mouse's name, say where that is now.
   var rest = decodeURIComponent(location.pathname.slice(root.length)).replace(/\/+$/, '');
@@ -136,7 +139,7 @@
   } else if ((match = /^ai\/model\/([^/]+)/.exec(rest)) && await exists('agent/' + match[1] + '.md')) {
     offer('This model is now a text report:', 'agent/' + encodeURIComponent(match[1]) + '.md', 'agent/' + match[1] + '.md');
   } else if (/^ai(\/|$)/.test(rest)) {
-    offer('The text pages for AI tools now start at', 'agent/index.md', 'agent/index.md');
+    offer('The model reports are now listed in', 'agent/index.md', 'agent/index.md');
   } else {
     var slug = rest.split('/').pop().replace(/\.(html?|md|json|glb)$/i, '').toLowerCase();
     if (slug && slug !== '404') {

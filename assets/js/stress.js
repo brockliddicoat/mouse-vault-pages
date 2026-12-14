@@ -5,9 +5,9 @@
 //   sim/<catalogue id>/manifest.json + little-endian binary arrays next to it.
 // The arithmetic lives in stress-math.js; this file is loading, drawing and wording.
 
-import { THREE, tokenColor, threeQuarter } from './stage.js';
+import { THREE, tokenColor, threeQuarter } from './stage.js?v=26d14';
 import { url, fetchJSON, fetchOptional, fmt, h } from './data.js';
-import { readMaterialLibrary, simPartName, materialGroupWord, clean } from './plain.js';
+import { labelText, readMaterialLibrary, simPartName, materialGroupWord, clean } from './plain.js?v=26d14';
 import { niceCeil, peaksByPart, peakMagnitude, evaluate, atForce, totalMass, exaggeration, ramp } from './stress-math.js';
 
 const G = 9.81; // N per kg, for "about 14 kg of push"
@@ -205,7 +205,7 @@ function flat(object) {
   const main = object.what || object.note || object.text || object.title;
   const rest = Object.entries(object).filter(([key]) => !['what', 'note', 'text', 'title'].includes(key))
     .map(([key, item]) => `${key.replaceAll('_', ' ')}: ${typeof item === 'object' && item !== null ? flat(item) : item}`);
-  return clean([main, ...rest].filter(Boolean).join(' · '));
+  return clean([main, ...rest].filter(Boolean).join(' / '));
 }
 
 // ---------- the panel ----------
@@ -249,8 +249,8 @@ export class StressPanel {
     if (positions.length % 3 || indices.length % 3) throw new Error('The stress model is cut short.');
     this.vertexCount = positions.length / 3;
     for (let i = 0; i < indices.length; i++) if (indices[i] >= this.vertexCount) throw new Error('The stress model points at corners that do not exist.');
-    this.parts = (manifest.parts || []).map((part, index) => ({ ...part, id: String(part.id ?? index), label: simPartName(part, index) }));
-    if (!this.parts.length) this.parts = [{ id: 'all', label: 'Whole model', material: null }];
+    this.parts = (manifest.parts || []).map((part, index) => ({ ...part, id: String(part.id ?? index), label: labelText(simPartName(part, index)) }));
+    if (!this.parts.length) this.parts = [{ id: 'all', label: 'Whole Model', material: null }];
     this.partOfVertex = mesh.part_of_vertex ? await fetchArray(base, mesh.part_of_vertex, Uint16Array) : new Uint16Array(this.vertexCount);
     if (this.partOfVertex.length !== this.vertexCount) throw new Error('The list of which part each corner belongs to does not match the model.');
     this.library = library;
@@ -302,7 +302,7 @@ export class StressPanel {
     const token = ++this.token;
     this.caseId = caseId;
     this.selected = -1;
-    this.setBusy('Loading this load…');
+    this.setBusy('Loading This Load…');
     for (const chip of this.caseChips) chip.setAttribute('aria-checked', String(chip.dataset.id === caseId));
     try {
       const data = await this.dataset(caseId);
@@ -330,7 +330,7 @@ export class StressPanel {
         const key = `${this.caseId}|${JSON.stringify(this.chosen)}`;
         try {
           if (!this.solves.has(key)) {
-            this.setBusy('Solving again for these materials…');
+            this.setBusy('Solving Again for These Materials…');
             this.solves.set(key, Promise.resolve(solver.resolve(this.manifest, { ...this.chosen }, { caseId: this.caseId })));
           }
           const solved = await this.solves.get(key);
@@ -402,15 +402,15 @@ export class StressPanel {
     this.host.replaceChildren();
     this.selects = new Map();
 
-    if (manifest.demo) {
-      this.host.append(h('div.banner', { role: 'note' }, h('strong', 'Demo data.'), ' The numbers below are made up to show how this page works. They are not a test of any mouse.'));
+    if (manifest.demo && !document.querySelector('.stage-badge .is-attention')) {
+      this.host.append(h('div.banner', { role: 'note' }, 'Sample data for a test piece. These values are fictional.'));
     }
 
     // 1. load
-    this.caseChips = this.cases.map((entry) => h('button.chip.is-choice', { type: 'button', role: 'radio', 'aria-checked': 'false', dataset: { id: entry.id }, onclick: () => this.chooseCase(entry.id) }, clean(entry.title || entry.id)));
+    this.caseChips = this.cases.map((entry) => h('button.chip.is-choice', { type: 'button', role: 'radio', 'aria-checked': 'false', dataset: { id: entry.id }, onclick: () => this.chooseCase(entry.id) }, labelText(clean(entry.title || entry.id))));
     this.caseText = h('p.panel-lede');
     this.busy = h('p.small.muted', { 'aria-live': 'polite', hidden: true });
-    this.host.append(h('section.block', h('h2', { id: 'stress-load' }, 'Pick a load'), h('div.chips', { role: 'radiogroup', 'aria-labelledby': 'stress-load' }, this.caseChips), this.caseText, this.busy));
+    this.host.append(h('section.block', h('h2', { id: 'stress-load' }, 'Load Case'), h('div.chips', { role: 'radiogroup', 'aria-labelledby': 'stress-load' }, this.caseChips), this.caseText, this.busy));
 
     // 2. verdict and force
     this.verdict = h('p.verdict', { 'aria-live': 'polite' });
@@ -431,18 +431,18 @@ export class StressPanel {
     this.moveToggle.checked = this.showMove;
     this.moveToggle.addEventListener('change', () => { this.showMove = this.moveToggle.checked; this.renderForce(); });
     this.moveText = h('span.small.muted');
-    this.host.append(h('section.block', h('label.control-row', { for: 'stress-move' }, this.moveToggle, h('span', 'Show how it bends'), this.moveText)));
+    this.host.append(h('section.block', h('label.control-row', { for: 'stress-move' }, this.moveToggle, h('span', 'Show Deformation'), this.moveText)));
 
     // 4. weak points
     this.weakList = h('ol.weak');
     this.weakEmpty = h('p.panel-lede', { hidden: true }, 'This result does not list its weak points.');
-    this.host.append(h('section.block', h('h2', 'Where it would break first'), this.weakList, this.weakEmpty));
+    this.host.append(h('section.block', h('h2', 'Failure Points'), this.weakList, this.weakEmpty));
 
     // 5. materials
     this.materialNote = h('div');
     this.materialRows = h('div.mats');
     this.massLine = h('p.small.muted');
-    this.resetButton = h('button.btn.btn-quiet', { type: 'button', hidden: true, onclick: () => this.resetMaterials() }, 'Back to the original materials');
+    this.resetButton = h('button.btn.btn-quiet', { type: 'button', hidden: true, onclick: () => this.resetMaterials() }, 'Reset Materials');
     for (const part of this.parts) {
       const select = h('select.select', { 'aria-label': `Material for ${part.label}` });
       this.fillMaterials(select, part.material);
@@ -455,14 +455,14 @@ export class StressPanel {
       this.materialRows.append(row);
     }
     this.host.append(h('section.block',
-      h('h2', 'Try other materials'),
+      h('h2', 'Materials'),
       h('p.panel-lede', 'Each part starts with the material the test was run with. Change one and the page says honestly whether it can still answer.'),
       this.materialNote, this.materialRows, this.massLine, this.resetButton,
     ));
 
     // 6. method
     this.method = h('div.disc-body');
-    this.host.append(h('section.block', h('details.disc', h('summary', 'How this was worked out, and what it leaves out'), this.method)));
+    this.host.append(h('section.block', h('details.disc', h('summary', 'Method and Limitations'), this.method)));
 
     // on the stage: legend and callouts
     this.legend = h('div.legend', { hidden: true },
@@ -490,7 +490,7 @@ export class StressPanel {
       groups.get(group).push(material);
     }
     if (solvedId && !this.library.has(solvedId)) select.append(h('option', { value: solvedId }, `${solvedId} (no numbers on file)`));
-    if (!solvedId) select.append(h('option', { value: '' }, 'Not set'));
+    if (!solvedId) select.append(h('option', { value: '' }, 'Not Set'));
     for (const [group, materials] of groups) {
       select.append(h('optgroup', { label: group }, materials.map((material) => h('option', { value: material.id }, material.name))));
     }
@@ -547,22 +547,22 @@ export class StressPanel {
       const entryPart = perPart[index];
       const bits = [];
       if (material) {
-        bits.push(Number.isFinite(material.strength) ? `Strength ${fmt.short(material.strength)} MPa` : 'Strength not known');
-        bits.push(Number.isFinite(material.E) ? `stiffness ${fmt.int(material.E)} MPa` : 'stiffness not known');
-      } else bits.push('No numbers on file for this material');
-      if (entryPart?.breakLoad) bits.push(`reaches its strength at ${entryPart.approximate ? 'roughly ' : ''}${newtons(entryPart.breakLoad)}`);
-      row._out.textContent = bits.join(' · ') + (usingOriginal && this.chosen[part.id] !== part.material ? ' (original material)' : '');
+        bits.push(Number.isFinite(material.strength) ? `Strength ${fmt.short(material.strength)} MPa` : 'Strength Not Known');
+        bits.push(Number.isFinite(material.E) ? `Stiffness ${fmt.int(material.E)} MPa` : 'Stiffness Not Known');
+      } else bits.push('No Numbers on File for This Material');
+      if (entryPart?.breakLoad) bits.push(`Reaches Its Strength at ${entryPart.approximate ? 'Roughly ' : ''}${newtons(entryPart.breakLoad)}`);
+      row._out.textContent = bits.join(' / ') + (usingOriginal && this.chosen[part.id] !== part.material ? ' (Original Material)' : '');
       const first = index === shown.first;
       row.classList.toggle('is-first', first);
-      const mass = Number.isFinite(part.mass_g) ? `${fmt.short(part.mass_g)} g as tested` : '';
-      row._small.replaceChildren(...[first ? h('span.flag.is-bad', 'Goes first') : null, mass ? h('span', mass) : null].filter(Boolean));
+      const mass = Number.isFinite(part.mass_g) ? `${fmt.short(part.mass_g)} g as Tested` : '';
+      row._small.replaceChildren(...[first ? h('span.flag.is-bad', 'Goes First') : null, mass ? h('span', mass) : null].filter(Boolean));
     }
     const mass = totalMass(this.parts, this.chosen, this.library);
     const before = totalMass(this.parts, Object.fromEntries(this.parts.map((part) => [part.id, part.material])), this.library);
     if (mass.total === null) this.massLine.textContent = '';
     else {
       const changed = Math.abs(mass.total - before.total) > 0.005;
-      this.massLine.textContent = `${mass.complete ? 'These parts weigh' : 'The parts with a known weight come to'} ${fmt.short(mass.total)} g${changed ? ` with these materials (${fmt.short(before.total)} g as tested)` : ''}.${mass.guessed ? ' A density is missing for one material, so its part is counted at its tested weight.' : ''}`;
+      this.massLine.textContent = `${mass.complete ? 'These parts weigh' : 'The parts with a known weight come to'} ${fmt.short(mass.total)} g${changed ? ` with these materials (${fmt.short(before.total)} g as Tested)` : ''}.${mass.guessed ? ' A density is missing for one material, so its part is counted at its tested weight.' : ''}`;
     }
 
     // slider range and ticks
@@ -610,10 +610,10 @@ export class StressPanel {
     }).sort((a, b) => (a.breakLoad ?? Infinity) - (b.breakLoad ?? Infinity));
 
     this.weakList.replaceChildren(...this.points.map((point, i) => {
-      const partName = point.part >= 0 ? this.parts[point.part].label : 'Unknown part';
+      const partName = point.part >= 0 ? this.parts[point.part].label : 'Unknown Part';
       const button = h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => this.select(this.selected === i ? -1 : i) },
         h('span.dot', String(i + 1)),
-        h('span.weak-what', partName, h('small', point.note || 'No note for this spot')),
+        h('span.weak-what', partName, h('small', point.note || 'No Note for This Spot')),
         h('span.weak-num.num', point.breakLoad === null ? 'unknown' : newtons(point.breakLoad), h('small')),
       );
       const item = h('li', button);
@@ -666,28 +666,28 @@ export class StressPanel {
     // verdict
     const firstPart = shown.first >= 0 ? this.parts[shown.first].label : null;
     const firstPoint = this.points?.[0];
-    const where = firstPoint && firstPoint.part === shown.first && firstPoint.note ? ` Weakest spot: ${lower(firstPoint.note)}.` : '';
+    const where = firstPoint && firstPoint.part === shown.first && firstPoint.note ? ` The weakest point is ${lower(firstPoint.note)}.` : '';
     this.verdict.classList.toggle('is-bad', now.broken);
     if (!breakLoad) {
-      this.verdict.textContent = 'No breaking force yet';
+      this.verdict.textContent = 'No Breaking Force Yet';
       const missing = shown.unknownStrength.map((id) => this.parts.find((part) => part.id === id)?.label).filter(Boolean);
       this.verdictSub.textContent = missing.length
         ? `The strength of ${missing.join(', ').toLowerCase()} is not known, so the page cannot say when it breaks. The stress map still shows where the load goes.`
         : 'This result carries no strength to compare the stress with.';
     } else if (now.broken) {
-      this.verdict.replaceChildren('Broken at this force');
+      this.verdict.replaceChildren('Broken at This Force');
       this.verdictSub.textContent = `${firstPart} gives way at about ${newtons(breakLoad)}, and you are past that.${where}`;
     } else {
-      this.verdict.replaceChildren('Breaks at ', shown.approximate || shown.state === 'estimate' ? 'roughly ' : 'about ', h('span.num', fmt.about(breakLoad)), ' N');
+      this.verdict.replaceChildren('Estimated Failure Load / ', h('span.num', fmt.about(breakLoad)), ' N');
       this.verdictSub.textContent = `${firstPart} goes first.${where} That is about ${kilos(breakLoad)} of push, ${times(breakLoad / reference)} times the tested force.`;
     }
 
     // numbers at this force
     const used = now.used;
     this.metrics.replaceChildren(
-      metricOf('Highest stress', fmt.sig3(now.peakStress), 'MPa'),
-      metricOf('Most movement', now.peakMove === null ? null : fmt.sig3(now.peakMove), 'mm'),
-      metricOf('Strength used', used === null ? null : (used >= 10 ? 'over 1,000' : fmt.int(used * 100)), '%', used !== null && used >= 1),
+      metricOf('Highest Stress', fmt.sig3(now.peakStress), 'MPa'),
+      metricOf('Most Movement', now.peakMove === null ? null : fmt.sig3(now.peakMove), 'mm'),
+      metricOf('Strength Used', used === null ? null : (used >= 10 ? 'over 1,000' : fmt.int(used * 100)), '%', used !== null && used >= 1),
     );
 
     // weak list state at this force
@@ -695,7 +695,7 @@ export class StressPanel {
       const item = this.weakList.children[i];
       const over = point.breakLoad !== null && this.force >= point.breakLoad;
       item.classList.toggle('is-over', over);
-      item._small.textContent = over ? 'broken at this force' : (Number.isFinite(point.vm) ? `${fmt.sig3(point.vm * now.factor)} MPa now` : 'to break');
+      item._small.textContent = over ? 'Broken at This Force' : (Number.isFinite(point.vm) ? `${fmt.sig3(point.vm * now.factor)} MPa Now` : 'To Break');
     });
 
     // the picture
@@ -703,7 +703,7 @@ export class StressPanel {
     this.moveToggle.disabled = !canMove;
     const stiffness = shown === this.result ? (this.result.stiffness || 1) : 1;
     const move = canMove && this.showMove ? (now.factor * this.exaggeration) / stiffness : 0;
-    this.moveText.textContent = !canMove ? 'This result has no movement in it.' : (this.showMove ? (this.exaggeration > 1 ? `drawn ${fmt.int(this.exaggeration)}× larger than real, so you can see it` : 'drawn at its real size') : '');
+    this.moveText.textContent = !canMove ? 'This result has no movement in it.' : (this.showMove ? (this.exaggeration > 1 ? `drawn ${fmt.int(this.exaggeration)}× larger than real, so you can see it` : 'Drawn at Its Real Size') : '');
     this.view.update({ factor: now.factor, scaleMax: this.scaleMax, move });
   }
 
@@ -717,16 +717,16 @@ export class StressPanel {
       h('p', 'The colours show von Mises stress, one number that combines pulling, pushing and shearing.'),
     ];
     const caveats = describe(manifest.caveats);
-    if (caveats) blocks.push(h('h3.label', 'Not covered or not verified'), caveats);
+    if (caveats) blocks.push(h('h3.label', 'Not Covered or Not Verified'), caveats);
     const repairs = describe(manifest.repairs);
-    if (repairs) blocks.push(h('h3.label', 'What was repaired in the model before testing'), repairs);
+    if (repairs) blocks.push(h('h3.label', 'What Was Repaired in the Model Before Testing'), repairs);
     const quality = describe(manifest.quality);
-    if (quality) blocks.push(h('h3.label', 'Quality of this result'), quality);
+    if (quality) blocks.push(h('h3.label', 'Quality of This Result'), quality);
     if (materials.length) {
-      blocks.push(h('h3.label', 'Material numbers used'), h('dl.facts', materials.map((material) => h('div',
+      blocks.push(h('h3.label', 'Material Numbers Used'), h('dl.facts', materials.map((material) => h('div',
         h('dt', material.fullName || material.name),
         h('dd',
-          [Number.isFinite(material.E) ? `Stiffness ${fmt.int(material.E)} MPa` : null, Number.isFinite(material.strength) ? `strength ${fmt.sig3(material.strength)} MPa` : null, Number.isFinite(material.density) ? `${fmt.two(material.density)} g/cm³` : null, material.confidence ? `confidence: ${material.confidence}` : null].filter(Boolean).join(' · '),
+          [Number.isFinite(material.E) ? `Stiffness ${fmt.int(material.E)} MPa` : null, Number.isFinite(material.strength) ? `strength ${fmt.sig3(material.strength)} MPa` : null, Number.isFinite(material.density) ? `${fmt.two(material.density)} g/cm³` : null, material.confidence ? `confidence: ${material.confidence}` : null].filter(Boolean).join(' / '),
           material.source ? h('span.row-sub', material.source) : null,
         ),
       ))));

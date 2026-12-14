@@ -1,4 +1,5 @@
-import './site.js';
+import './site.js?v=26d14';
+import { productName } from './plain.js?v=26d14';
 import { fetchJSON, h, $, url, foldWords, matchWords, fmt } from './data.js';
 
 const query = $('#q'), list = $('#archived'), more = $('#more');
@@ -10,8 +11,8 @@ function showMore() {
   const start = list.childElementCount;
   for (const m of matches.slice(start, start + 40)) {
     const link = url('mouse.html?id=' + encodeURIComponent(m.id));
-    list.append(h('li', h('span', h('a', {href: link}, m.name),
-      h('span.row-sub', m.source + ' · ' + fmt.one(m.lengthMm) + ' mm long')),
+    list.append(h('li', h('span', h('a', {href: link}, productName(m.name)),
+      h('span.row-sub', productName(m.source) + ' / ' + fmt.one(m.lengthMm) + ' mm')),
       h('span.row-end', 'STL')));
   }
   more.hidden = list.childElementCount >= matches.length;
@@ -24,7 +25,7 @@ fetchJSON('archive.json').then(({models}) => {
   function search() {
     const typed = foldWords(query.value);
     matches = models.filter(m => matchWords(m.words, typed));
-    $('#count').textContent = fmt.int(matches.length) + ' of ' + fmt.int(models.length) + ' archived names';
+    $('#count').textContent = fmt.int(matches.length) + (matches.length === 1 ? ' Entry' : ' Entries');
     history.replaceState(null, '', query.value ? '?q=' + encodeURIComponent(query.value) : location.pathname);
     list.replaceChildren();
     showMore();

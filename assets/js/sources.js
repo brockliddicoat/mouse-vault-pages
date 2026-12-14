@@ -2,7 +2,8 @@
 // model notices in full so they can be read without leaving the page. Everything this fills in
 // has a plain link beside it, so the page still does its job if this script does not run.
 
-import './site.js';
+import './site.js?v=26d14';
+import { productName } from './plain.js?v=26d14';
 import { loadCatalog, url, fmt, h, $ } from './data.js';
 
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
@@ -11,11 +12,11 @@ loadCatalog().then((catalog) => {
   // one row per source name, with the site it points at and how many models came from it
   const groups = new Map();
   for (const model of catalog.models) {
-    const name = String(model.source || 'Source not recorded').trim();
+    const name = String(model.source || 'Source Not Recorded').trim();
     if (!groups.has(name)) groups.set(name, { name, count: 0, brands: new Set(), sites: new Map() });
     const group = groups.get(name);
     group.count += 1;
-    group.brands.add(model.brand);
+    group.brands.add(productName(model.brand));
     try {
       // "www.example.com" and "example.com" count as one site; the address linked is one that the data uses
       const site = new URL(model.sourceUrl);
@@ -33,14 +34,11 @@ loadCatalog().then((catalog) => {
   const rows = [...groups.values()].sort((a, b) => b.count - a.count || collator.compare(a.name, b.name));
   $('#source-list').replaceChildren(...rows.map((group) => {
     const maker = /official/i.test(group.name);
-    const title = maker ? `${group.name.replace(/\s+official.*$/i, '')}, from the maker` : group.name;
-    const brands = [...group.brands].sort(collator.compare);
-    const sub = maker
-      ? 'The brand’s own 3D files.'
-      : `Covers ${brands.length} ${brands.length === 1 ? 'brand' : 'brands'} in this library.`;
+    const title = productName(group.name.replace(/\s+official.*$/i, ''));
+    const sub = maker ? 'Manufacturer' : group.brands.size + (group.brands.size === 1 ? ' Brand' : ' Brands');
     return h('li',
       h('span', group.origin ? h('a', { href: group.origin, rel: 'noreferrer' }, title) : title, h('span.row-sub', sub)),
-      h('span.row-end.num', `${fmt.int(group.count)} ${group.count === 1 ? 'model' : 'models'}`));
+      h('span.row-end.num', `${fmt.int(group.count)} ${group.count === 1 ? 'Model' : 'Models'}`));
   }));
 }).catch(() => {
   $('#source-list').replaceChildren(h('li', h('span', 'The list could not be loaded. ', h('a', { href: url('catalog.json') }, 'catalog.json'), ' names the source of every model.')));

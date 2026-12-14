@@ -3,99 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sources and licences · Mouse Vault</title>
-<meta name="description" content="Where every model in Mouse Vault came from, what you may do with it, and the licences of everything the site is built with.">
+<title>Sources and Licences / Mouse Vault</title>
+<meta name="description" content="Original 3D model sources, attribution, licences and measurement data.">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="help" type="text/plain" href="llms.txt" title="Guide for AI tools">
-<script type="module" src="assets/js/sources.js"></script>
+<link rel="icon" href="assets/favicon.svg?v=26d14" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css?v=26d14">
+<link rel="stylesheet" href="assets/css/site.css?v=26d14">
+<link rel="help" type="text/plain" href="llms.txt" title="Data Guide">
+<script type="module" src="assets/js/sources.js?v=26d14"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the text</a>
+<a class="skip" href="#main">Skip to the Text</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="wordmark" href="index.html">Mouse Vault</a>
-    <nav class="site-nav" aria-label="Main">
+    <a class="wordmark" href="index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(30 16 16)"><rect x="5" y="1" width="22" height="30" rx="11" fill="currentColor"/><path d="M5 14h22M16 1v13" fill="none" stroke="var(--paper,white)" stroke-width="1.8"/><rect x="13.4" y="5" width="5.2" height="7.5" rx="2.6" fill="var(--paper,white)" stroke="currentColor" stroke-width="1.5"/></g></svg>Mouse Vault</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
       <a class="nav-home" href="index.html">Library</a>
-      <a href="collections/printables-755158.html">CAD forms</a>
+      <a href="collections/printables-755158.html">CAD Shapes</a>
+      <a href="archive.html">Scan Archive</a>
       <a href="sources.html" aria-current="page">Sources</a>
       <a href="about.html">About</a>
     </nav>
+    <details class="appearance">
+      <summary title="Theme" aria-label="Theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></summary>
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" data-theme="auto">System</button>
+        <button type="button" data-theme="light">Light</button>
+        <button type="button" data-theme="dark">Dark</button>
+      </div>
+    </details>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Menu" aria-controls="site-nav" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
 </header>
 
 <main id="main">
   <div class="wrap">
     <header class="page-head">
-      <h1>Sources and licences</h1>
-      <p class="lede">Where every model came from, what you may do with it, and the licences of everything this site is built with.</p>
+      <h1>Sources and Licences</h1>
     </header>
 
     <section class="section two-col">
-      <h2>The short version</h2>
+      <h2>Using the Files</h2>
       <div class="prose">
-        <ul>
-          <li><strong>The models are not ours.</strong> Each one belongs to its maker or to the person who made the file. They are shown here so they can be studied and compared.</li>
-          <li><strong>Every model names its source.</strong> Open a mouse and choose About, or read <code>sourceUrl</code> in <a href="catalog.json">catalog.json</a>. Check that page before you reuse or pass on a file.</li>
-          <li><strong>The website code is free to use</strong> under the MIT licence. That licence covers the pages and scripts only. It does not cover any model.</li>
-          <li><strong>Turning a model into separate parts does not change who owns it.</strong> Converted and separated files keep the same rights as the file they came from.</li>
-        </ul>
+        <p>Each 3D model belongs to its creator. Converting it to STL or separating the parts leaves the original rights in place. Check the source terms before reusing or sharing a file.</p>
+        <p>Look for the source in the model’s <strong>About</strong> tab or under <code>sourceUrl</code> in <a href="catalog.json">catalog.json</a>.</p>
+        <p>The MIT licence applies only to the website code.</p>
       </div>
     </section>
 
     <section class="section two-col">
-      <h2>Where the models come from</h2>
+      <h2>Model Sources</h2>
       <div class="stack-lg">
         <ul class="rows" id="source-list">
           <li><span>The list of sources is read from <a href="catalog.json">catalog.json</a>.<span class="row-sub">It needs JavaScript. The file itself lists the source of every model.</span></span></li>
         </ul>
-        <p class="note">“From the maker” means the brand published the 3D files itself. EloShapes and FindMyMouse are websites that collect mouse shapes; their own terms apply to files that came through them.</p>
+        <p class="note">Manufacturer files come directly from the brand. Files from EloShapes and FindMyMouse follow the terms of each site.</p>
       </div>
     </section>
 
     <section class="section two-col">
-      <h2>Special terms</h2>
+      <h2>Special Terms</h2>
       <div class="prose">
         <h3>Keychron</h3>
-        <p>Keychron publishes its hardware designs under its own Source-Available Licence. In short: you may view, study and change the files for personal or educational use, and share the unchanged originals with the licence included. You may not use them commercially (original compatible accessories are the one exception) or make and sell mice from them. The models here are conversions of those files and are not endorsed by Keychron. Read the <a href="licenses/LICENSE-Keychron.txt">full Keychron licence</a> before doing anything beyond looking.</p>
-        <h3>FindMyMouse models</h3>
-        <p>The library includes 140 FindMyMouse files, including 23 assemblies with circuit boards and 117 exterior scans. Each mouse page links to its source. Read the <a href="MODEL-NOTICES.txt">model notices</a> and check the original terms before sharing a file.</p>
-        <h3>CAD shape forms</h3>
-        <p>The <a href="collections/printables-755158.html">seven mouse shape forms</a> are by TomHoyleDesign, shared under Creative Commons Attribution 4.0. Keep the <a href="cad/printables-755158/CREDIT-AND-LICENSE.txt">credit and licence</a> with any copy.</p>
-        <h3>Archived scans</h3>
+        <p>Keychron publishes its hardware designs under its own Source-Available Licence. You may view, study and change the files for personal or educational use, and share the unchanged originals with the licence included. You may not use them commercially (original compatible accessories are the one exception) or make and sell mice from them. The models here are conversions of those files and are not endorsed by Keychron. Read the <a href="licenses/LICENSE-Keychron.txt">full Keychron licence</a> for details.</p>
+        <h3>FindMyMouse Models</h3>
+        <p>FindMyMouse provides exterior scans and assemblies with circuit boards. Read the <a href="MODEL-NOTICES.txt">model notices</a> and check the original terms before sharing a file.</p>
+        <h3>CAD Shapes</h3>
+        <p>The <a href="collections/printables-755158.html">seven mouse shapes</a> are by TomHoyleDesign, shared under Creative Commons Attribution 4.0. Keep the <a href="cad/printables-755158/CREDIT-AND-LICENSE.txt">credit and licence</a> with any copy.</p>
+        <h3>Archived Scans</h3>
         <p>The <a href="archive.html">scan archive</a> has individual downloads. The text archive under <a href="agent/scans/index.md">agent/scans</a> describes outside-shape scans that are not in the library above. Some carry Creative Commons licences that ask for credit and for sharing under the same terms. The details for each are in the <a href="MODEL-NOTICES.txt">model notices</a>.</p>
       </div>
     </section>
 
     <section class="section two-col">
-      <h2>Licence texts</h2>
+      <h2>Licence Texts</h2>
       <ul class="rows">
-        <li><span><a href="MODEL-NOTICES.txt">Model and third-party notices</a><span class="row-sub">Rights, credits and terms for the models. The text is also shown in full below.</span></span><span class="row-end">Text</span></li>
-        <li><span><a href="WEBSITE-LICENSE.txt">Website licence</a><span class="row-sub">MIT. Covers this site’s own pages, styles, scripts and tools.</span></span><span class="row-end">MIT</span></li>
-        <li><span><a href="licenses/LICENSE-Keychron.txt">Keychron Source-Available Licence</a><span class="row-sub">For every model that came from Keychron’s hardware design files.</span></span><span class="row-end">Source-available</span></li>
-        <li><span><a href="cad/printables-755158/CREDIT-AND-LICENSE.txt">Mouse shape forms: credit and licence</a><span class="row-sub">TomHoyleDesign, Printables 755158.</span></span><span class="row-end">CC BY 4.0</span></li>
+        <li><span><a href="MODEL-NOTICES.txt">Model and Third-Party Notices</a><span class="row-sub">Rights, credits and terms for the models. The text is also shown in full below.</span></span><span class="row-end">Text</span></li>
+        <li><span><a href="WEBSITE-LICENSE.txt">Website Licence</a><span class="row-sub">MIT. Covers this site’s own pages, styles, scripts and tools.</span></span><span class="row-end">MIT</span></li>
+        <li><span><a href="licenses/LICENSE-Keychron.txt">Keychron Source-Available Licence</a><span class="row-sub">For every model that came from Keychron’s hardware design files.</span></span><span class="row-end">Source-Available</span></li>
+        <li><span><a href="cad/printables-755158/CREDIT-AND-LICENSE.txt">CAD Credits and Licence</a><span class="row-sub">TomHoyleDesign, Printables 755158.</span></span><span class="row-end">CC BY 4.0</span></li>
+        <li><span><a href="assets/fonts/OFL.txt">DM Sans</a><span class="row-sub">The site typeface, hosted with the website.</span></span><span class="row-end">SIL OFL 1.1</span></li>
         <li><span><a href="vendor/LICENSE-three.txt">three.js</a><span class="row-sub">The 3D drawing library the viewer is built on.</span></span><span class="row-end">MIT</span></li>
         <li><span><a href="vendor/draco/LICENSE-draco.txt">Draco</a><span class="row-sub">Unpacks the compressed 3D files.</span></span><span class="row-end">Apache 2.0</span></li>
       </ul>
     </section>
 
     <section class="section two-col">
-      <h2>Other facts on this site</h2>
+      <h2>Measurements and Materials</h2>
       <div class="prose">
         <ul>
-          <li><strong>Sizes</strong> are measured from the 3D file itself: the smallest box the model fits in.</li>
-          <li><strong>Weights</strong> are the listed product weights from EloShapes, matched by name. The vault has not weighed anything. A mouse with no match shows no weight. The data and its note are in <a href="library-specs.json">library-specs.json</a>.</li>
-          <li><strong>Shell materials</strong> come from maker pages and product listings. Each entry says which, and what is still not known: see <a href="materials.html">shell materials</a>.</li>
-          <li><strong>Material numbers used for stress tests</strong> (stiffness, strength, density) each name their source in <a href="sim/materials.json">sim/materials.json</a>. They are typical values, not measurements of the plastic in any one mouse.</li>
+          <li><strong>Sizes</strong> come from the bounding box of each 3D file.</li>
+          <li><strong>Weights</strong> come from EloShapes. Mice without a matching listing have no weight recorded in <a href="library-specs.json">library-specs.json</a>.</li>
+          <li><strong>Shell Materials</strong> come from manufacturers and retailers. Check the source for each entry in <a href="materials.html">shell materials</a>.</li>
+          <li><strong>Material Numbers Used for Stress Tests</strong> (stiffness, strength, density) each name their source in <a href="sim/materials.json">sim/materials.json</a>. They are typical values, not measurements of the plastic in any one mouse.</li>
         </ul>
       </div>
     </section>
 
     <section class="section" id="notices">
-      <div class="section-head"><h2>Model notices, in full</h2><a class="small" href="MODEL-NOTICES.txt">Open as a text file</a></div>
+      <div class="section-head"><h2>Model Notices</h2><a class="small" href="MODEL-NOTICES.txt">Open as a Text File</a></div>
       <pre class="notice-text" id="notice-text" tabindex="0">The notices are in MODEL-NOTICES.txt. Follow the link above to read them.</pre>
     </section>
   </div>
@@ -105,19 +112,13 @@
   <div class="wrap">
     <div>
       <nav aria-label="More">
-        <a href="sources.html">Sources and licences</a>
-        <a href="materials.html">Shell materials</a>
+        <a href="sources.html">Sources and Licences</a>
+        <a href="materials.html">Shell Materials</a>
         <a href="priorities.html">Shortlist</a>
-        <a href="archive.html">Scan archive</a>
-        <a href="llms.txt">For AI tools</a>
+        <a href="archive.html">Scan Archive</a>
+        <a href="llms.txt">Data Guide</a>
       </nav>
-      <p>The 3D models belong to their makers and are shown here for study. The website code is MIT licensed. <a href="MODEL-NOTICES.txt">Model notices</a> · <a href="WEBSITE-LICENSE.txt">Website licence</a></p>
-    </div>
-    <div class="theme-switch" role="group" aria-label="Colour theme">
-      <span class="label">Theme</span>
-      <button type="button" data-theme="auto">Auto</button>
-      <button type="button" data-theme="light">Light</button>
-      <button type="button" data-theme="dark">Dark</button>
+      <p>Models belong to their creators. The site code is MIT licensed. <a href="MODEL-NOTICES.txt">Model Notices</a> / <a href="WEBSITE-LICENSE.txt">Website Licence</a></p>
     </div>
   </div>
 </footer>

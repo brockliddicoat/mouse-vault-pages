@@ -2,13 +2,13 @@
 // cut through it, pull it apart, pick a part.
 // Source geometry is never changed; parts are views onto the same vertex data.
 
-import { THREE, OBJECT_GREY, threeQuarter, tokenColor } from './stage.js';
+import { THREE, OBJECT_GREY, threeQuarter, tokenColor } from './stage.js?v=26d14';
 import { loadGLB } from './model-file.js';
 import { originalMeshes } from './stl.js';
 import { planExplosion } from './explode.js';
 import { indexMeshes } from '../../parts-core.js';
 import { weldByPosition, splitIslands, indexByGroup } from './islands.js';
-import { roleWord, candidateRole, evidenceWords, partMaterial } from './plain.js';
+import { roleWord, candidateRole, evidenceWords, partMaterial } from './plain.js?v=26d14';
 
 const AXES = { x: 0, y: 1, z: 2 };
 const MAX_PIECES = 40;          // unidentified pieces listed one by one; the rest are lumped together
@@ -52,7 +52,7 @@ export class ModelView {
     this.model = null;
     this.scaleToMm = 1;
     this.baseMaterial = new THREE.MeshLambertMaterial({ color: OBJECT_GREY, side: THREE.DoubleSide });
-    this.selectedMaterial = new THREE.MeshLambertMaterial({ color: tokenColor('--blue'), side: THREE.DoubleSide });
+    this.selectedMaterial = new THREE.MeshLambertMaterial({ color: tokenColor('--accent'), side: THREE.DoubleSide });
     this.ghostMaterial = new THREE.MeshBasicMaterial({ visible: false });
     this.onSelect = null; // (partId | null) => void, set by the page
     this.#bindPicking();

@@ -7,26 +7,27 @@
 //              and exported files keep working:
 //              { schemaVersion: 1, updatedAt, items: [{ id, modelId, viewerId, name, brand, note, focus, addedAt, updatedAt, rank }] }
 
-import { toast, saveBlob } from './site.js';
+import { productName } from './plain.js?v=26d14';
+import { toast, saveBlob } from './site.js?v=26d14';
 import { fetchJSON, fetchOptional, url, fmt, h, $, foldWords, matchWords } from './data.js';
 
 const KEY = 'mouse-vault-priorities-v1';
 const STEP = 100; // rows drawn at a time
 const HAVE = {
-  board: 'With circuit board',
-  parts: 'Shell and parts',
-  shape: 'Outside shape only',
-  none: 'No model yet',
+  board: 'With PCB',
+  parts: 'Shell and Parts',
+  shape: 'Exterior Only',
+  none: 'No Model Yet',
 };
 const FROM_CATEGORY = { full: 'board', almost: 'board', partial: 'parts', scan: 'shape', assembly: 'board', research: 'none' };
 // the previous page used ?availability=almost|partial|scan|research
 const OLD_HAVE = { full: 'board', almost: 'board', partial: 'parts', scan: 'shape', research: 'none' };
 const BLOCKERS = {
-  au: 'not every part has been checked',
-  ig: 'parts are missing from the file',
-  hs: 'only an old outside scan exists',
+  au: 'Not Every Part Has Been Checked',
+  ig: 'Parts Are Missing from the File',
+  hs: 'Only an Old Outside Scan Exists',
 };
-const FOCUS = [['hump', 'Press on the hump'], ['grip', 'Squeeze the sides']];
+const FOCUS = [['hump', 'Press on the Hump'], ['grip', 'Squeeze the Sides']];
 
 const params = new URLSearchParams(location.search);
 const state = {
@@ -43,7 +44,7 @@ const els = {
   saveState: $('#save-state'), jump: $('#jump'), jumpCount: $('#jump-count'), simState: $('#sim-state'),
 };
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
-// "Logitech G203 · official parts" is shown as "Logitech G203"
+// "Logitech G203 / official parts" is shown as "Logitech G203"
 const tidy = (name) => String(name || '').replace(/\s*[·•]\s*(official.*|detailed.*)$/i, '').trim();
 const now = () => new Date().toISOString();
 
@@ -88,7 +89,7 @@ function add(model, note = '', focus = ['hump', 'grip']) {
   });
   save();
   draw();
-  toast(`${tidy(model.name)} added`);
+  toast(`${tidy(model.name)} Added`);
 }
 
 function remove(id) {
@@ -97,7 +98,7 @@ function remove(id) {
   if (openNote === id) openNote = null;
   save();
   draw();
-  if (item) toast(`${item.name} removed`);
+  if (item) toast(`${item.name} Removed`);
 }
 
 function move(index, direction) {
@@ -116,13 +117,13 @@ function haveOf(model) {
 }
 
 function subline(model) {
-  const parts = [model.brand, HAVE[haveOf(model)]];
+  const parts = [productName(model.brand), HAVE[haveOf(model)]];
   for (const code of model.blockers || []) {
     const words = BLOCKERS[code] || String(definitions[code] || code).replaceAll('_', ' ');
     // "No model yet" already says what an old scan would add
     if (!(haveOf(model) === 'none' && code === 'hs')) parts.push(words);
   }
-  return parts.join(' · ');
+  return parts.join(' / ');
 }
 
 function drawModels() {
@@ -133,16 +134,16 @@ function drawModels() {
     (!state.have || haveOf(model) === state.have) &&
     matchWords(model.hay, typed));
   const shown = list.slice(0, state.limit);
-  els.count.textContent = `${fmt.int(list.length)} ${list.length === 1 ? 'mouse' : 'mice'}${list.length > shown.length ? `, showing the first ${fmt.int(shown.length)}` : ''}`;
+  els.count.textContent = `${fmt.int(list.length)} ${list.length === 1 ? 'Mouse' : 'Mice'}${list.length > shown.length ? `, Showing the First ${fmt.int(shown.length)}` : ''}`;
   els.more.hidden = list.length <= shown.length;
-  els.more.textContent = `Show ${fmt.int(Math.min(STEP, list.length - shown.length))} more`;
+  els.more.textContent = `Show ${fmt.int(Math.min(STEP, list.length - shown.length))} More`;
   if (!list.length) {
     els.models.replaceChildren(h('li.is-empty', 'Nothing matches. Try another name, or switch to all brands.'));
     return;
   }
   els.models.replaceChildren(...shown.map((model) => {
     const on = chosen(model.id);
-    const name = tidy(model.name);
+    const name = productName(tidy(model.name));
     const page = model.inLibrary ? url(`mouse.html?id=${encodeURIComponent(model.viewerId || model.id)}`) : null;
     return h('li', { dataset: { id: model.id } },
       h('div.a-name', page ? h('a', { href: page }, name) : h('strong', name), h('span', subline(model))),
@@ -165,7 +166,7 @@ function drawQueue() {
   els.exportButton.disabled = !queue.length;
   els.pickList.replaceChildren(...queue.map((item, index) => {
     const model = find(item.id);
-    const note = h('textarea.input', { rows: '3', maxlength: '1200', placeholder: 'For example: the side wall flexes near the thumb.', 'aria-label': `What to focus on for ${item.name}` });
+    const note = h('textarea.input', { rows: '3', maxlength: '1200', placeholder: 'The side wall flexes near my thumb.', 'aria-label': `What to focus on for ${item.name}` });
     note.value = item.note || '';
     note.addEventListener('input', () => { item.note = note.value.slice(0, 1200); item.updatedAt = now(); save(); summary.textContent = summaryText(item); });
     const checks = FOCUS.map(([key, words]) => {
@@ -183,13 +184,13 @@ function drawQueue() {
     });
     const summary = h('span', summaryText(item));
     const details = h('details.disc', { ontoggle: (event) => { if (event.target.open) openNote = item.id; else if (openNote === item.id) openNote = null; } },
-      h('summary', 'Note and tests'),
-      h('div.disc-body', h('label.field', h('span.label', 'What should we focus on?'), note), h('div.checks', checks)));
+      h('summary', 'Note and Tests'),
+      h('div.disc-body', h('label.field', h('span.label', 'Test Notes'), note), h('div.checks', checks)));
     details.open = openNote === item.id;
     const page = model?.inLibrary ? url(`mouse.html?id=${encodeURIComponent(model.viewerId || model.id)}`) : null;
     return h('li',
       h('span.p-rank.num', String(index + 1).padStart(2, '0')),
-      h('div.p-name', page ? h('a', { href: page }, item.name) : h('strong', item.name), summary),
+      h('div.p-name', page ? h('a', { href: page }, productName(item.name)) : h('strong', productName(item.name)), summary),
       h('div.p-tools',
         h('button.btn', { type: 'button', dataset: { move: '-1' }, disabled: index === 0, 'aria-label': `Move ${item.name} up`, onclick: () => move(index, -1) }, 'Up'),
         h('button.btn', { type: 'button', dataset: { move: '1' }, disabled: index === queue.length - 1, 'aria-label': `Move ${item.name} down`, onclick: () => move(index, 1) }, 'Down'),
@@ -199,9 +200,9 @@ function drawQueue() {
 }
 
 function summaryText(item) {
-  const tests = FOCUS.filter(([key]) => !Array.isArray(item.focus) || item.focus.includes(key)).map(([, words]) => words.toLowerCase());
-  const lead = `${item.brand} · ${tests.length ? `test: ${tests.join(', ')}` : 'no test chosen'}`;
-  return item.note ? `${lead} · “${item.note.length > 80 ? `${item.note.slice(0, 80)}…` : item.note}”` : lead;
+  const tests = FOCUS.filter(([key]) => !Array.isArray(item.focus) || item.focus.includes(key)).map(([, words]) => words);
+  const lead = `${productName(item.brand)} / ${tests.length ? `Tests / ${tests.join(', ')}` : 'No Test Chosen'}`;
+  return item.note ? `${lead} / “${item.note.length > 80 ? `${item.note.slice(0, 80)}…` : item.note}”` : lead;
 }
 
 function draw() {
@@ -211,7 +212,7 @@ function draw() {
 
 function drawBrands() {
   const brands = [...new Set(catalog.filter((model) => !state.major || model.majorBrand).map((model) => model.brand))].sort(collator.compare);
-  els.brand.replaceChildren(h('option', { value: '' }, state.major ? `All major brands (${brands.length})` : `All brands (${brands.length})`), ...brands.map((brand) => h('option', { value: brand }, brand)));
+  els.brand.replaceChildren(h('option', { value: '' }, state.major ? `All Major Brands (${brands.length})` : `All Brands (${brands.length})`), ...brands.map((brand) => h('option', { value: brand }, productName(brand))));
   if (!brands.includes(state.brand)) state.brand = '';
   els.brand.value = state.brand;
   for (const button of els.scope) button.setAttribute('aria-pressed', String((button.dataset.scope === 'major') === state.major));
@@ -231,7 +232,7 @@ for (const button of els.scope) {
 els.exportButton.addEventListener('click', () => {
   const data = { ...save(), kind: 'mouse_vault_priorities', liveSite: location.origin, simulationStatus: 'preparation_requested_not_solver_ready' };
   saveBlob(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `mouse-vault-priorities-${now().slice(0, 10)}.json`);
-  toast('List saved as a file');
+  toast('List Saved as a File');
 });
 els.importButton.addEventListener('click', () => els.importFile.click());
 els.importFile.addEventListener('change', async () => {
@@ -255,7 +256,7 @@ els.importFile.addEventListener('change', async () => {
     }
     save();
     draw();
-    toast(added === 1 ? '1 mouse added from the file' : `${added} mice added from the file`);
+    toast(added === 1 ? '1 Mouse Added from the File' : `${added} Mice Added from the File`);
   } catch {
     toast('That file could not be read. Choose a list saved from this page.');
   } finally {

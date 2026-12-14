@@ -1,4 +1,4 @@
-// Small things every page shares: the theme switch in the footer and a toast.
+// Small things every page shares: the navigation, theme preferences and toasts.
 // Each page also carries one inline line in <head> that applies a saved theme before first paint.
 
 const KEY = 'mv-theme';
@@ -33,6 +33,36 @@ for (const button of document.querySelectorAll('.theme-switch button[data-theme]
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
   if (currentTheme() === 'auto') document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: 'auto' } }));
 });
+
+const menu = document.querySelector('.nav-toggle');
+const theme = document.querySelector('.appearance');
+if (menu && theme) {
+  const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
+  menu.hidden = false;
+  menu.addEventListener('click', () => {
+    theme.open = false;
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', String(open));
+    if (open) document.querySelector('.site-nav a')?.focus({ preventScroll: true });
+  });
+  theme.addEventListener('toggle', () => { if (theme.open) closeMenu(); });
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('button[data-theme]')) {
+      theme.open = false;
+      theme.querySelector('summary').focus();
+    } else if (!theme.contains(event.target)) theme.open = false;
+    if (!menu.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (theme.open) { theme.open = false; theme.querySelector('summary').focus(); }
+    if (menu.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); }
+  });
+  window.matchMedia('(min-width: 50rem)').addEventListener('change', closeMenu);
+  document.addEventListener('focusin', (event) => {
+    if (!event.target.closest('.site-head')) { closeMenu(); theme.open = false; }
+  });
+}
 
 let toastTimer = 0;
 /** A short message at the bottom of the screen. */

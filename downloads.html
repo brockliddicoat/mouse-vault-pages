@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find a model · Mouse Vault</title>
+<title>Find a Model / Mouse Vault</title>
 <script>
   const params = new URLSearchParams(location.search);
   const id = params.get('model') || params.get('id') || '';
@@ -10,4 +10,4 @@
   const home = search ? 'index.html?q=' + encodeURIComponent(search) : 'index.html';
   location.replace(id ? 'mouse.html?id=' + encodeURIComponent(id) + '#files' : home);
 </script>
-</head><body><a href="index.html">Choose a mouse to download its STL or STEP file</a></body></html>
+</head><body><a href="index.html">Find a Mouse</a></body></html>
