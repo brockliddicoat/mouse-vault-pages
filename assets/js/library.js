@@ -2,9 +2,9 @@
 // three plain-words filters for what a file contains, and sorting by name, size or weight.
 // The page state lives in the address (?q=&brand=&show=&sort=&view=) so a view can be shared.
 
-import './site.js?v=26d14';
+import './site.js?v=mv42';
 import { loadCatalog, fetchOptional, url, fmt, h, $, foldWords, matchWords } from './data.js';
-import { KINDS, KIND_ORDER, kindOf, kindLine, displayName, productName, labelText } from './plain.js?v=26d14';
+import { KINDS, KIND_ORDER, kindOf, kindLine, displayName, productName, labelText } from './plain.js?v=mv42';
 
 const SORTS = {
   name: { label: 'Name A–Z' },
@@ -121,6 +121,11 @@ function apply(push = true) {
 
   if (push) {
     const next = new URLSearchParams();
+    if (params.has('mark')) {
+      next.set('mark', params.get('mark'));
+      const mode = document.documentElement.dataset.theme;
+      if (mode) next.set('theme', mode);
+    }
     if (state.q) next.set('q', state.q);
     if (state.brand) next.set('brand', state.brand);
     if (state.show) next.set('show', state.show);

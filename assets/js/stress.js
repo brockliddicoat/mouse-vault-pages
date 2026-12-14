@@ -5,9 +5,9 @@
 //   sim/<catalogue id>/manifest.json + little-endian binary arrays next to it.
 // The arithmetic lives in stress-math.js; this file is loading, drawing and wording.
 
-import { THREE, tokenColor, threeQuarter } from './stage.js?v=26d14';
+import { THREE, tokenColor, threeQuarter } from './stage.js?v=mv42';
 import { url, fetchJSON, fetchOptional, fmt, h } from './data.js';
-import { labelText, readMaterialLibrary, simPartName, materialGroupWord, clean } from './plain.js?v=26d14';
+import { labelText, readMaterialLibrary, simPartName, materialGroupWord, clean } from './plain.js?v=mv42';
 import { niceCeil, peaksByPart, peakMagnitude, evaluate, atForce, totalMass, exaggeration, ramp } from './stress-math.js';
 
 const G = 9.81; // N per kg, for "about 14 kg of push"

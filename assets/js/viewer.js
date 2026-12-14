@@ -2,13 +2,13 @@
 // cut through it, pull it apart, pick a part.
 // Source geometry is never changed; parts are views onto the same vertex data.
 
-import { THREE, OBJECT_GREY, threeQuarter, tokenColor } from './stage.js?v=26d14';
+import { THREE, OBJECT_GREY, threeQuarter, tokenColor } from './stage.js?v=mv42';
 import { loadGLB } from './model-file.js';
 import { originalMeshes } from './stl.js';
 import { planExplosion } from './explode.js';
 import { indexMeshes } from '../../parts-core.js';
 import { weldByPosition, splitIslands, indexByGroup } from './islands.js';
-import { roleWord, candidateRole, evidenceWords, partMaterial } from './plain.js?v=26d14';
+import { roleWord, candidateRole, evidenceWords, partMaterial } from './plain.js?v=mv42';
 
 const AXES = { x: 0, y: 1, z: 2 };
 const MAX_PIECES = 40;          // unidentified pieces listed one by one; the rest are lumped together

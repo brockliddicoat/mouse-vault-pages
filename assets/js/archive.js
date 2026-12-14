@@ -1,5 +1,5 @@
-import './site.js?v=26d14';
-import { productName } from './plain.js?v=26d14';
+import './site.js?v=mv42';
+import { productName } from './plain.js?v=mv42';
 import { fetchJSON, h, $, url, foldWords, matchWords, fmt } from './data.js';
 
 const query = $('#q'), list = $('#archived'), more = $('#more');

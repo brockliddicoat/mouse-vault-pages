@@ -11,20 +11,20 @@
 <meta property="og:type" content="website">
 <!-- The previous site opened a mouse with index.html#<id>. Send those links to the mouse page. -->
 <script>(function(){try{var id=decodeURIComponent(location.hash.slice(1));if(id&&id!=='main'&&id!=='results')location.replace('mouse.html?id='+encodeURIComponent(id))}catch(e){}})()</script>
-<script>try{var t=localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="icon" href="assets/favicon.svg?v=26d14" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css?v=26d14">
-<link rel="stylesheet" href="assets/css/site.css?v=26d14">
+<script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg?v=mv42" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css?v=mv42">
+<link rel="stylesheet" href="assets/css/site.css?v=mv42">
 <link rel="alternate" type="application/json" href="catalog.json" title="Mouse Model Catalogue">
 <link rel="help" type="text/plain" href="llms.txt" title="Data Guide">
 <link rel="preload" href="catalog.json" as="fetch" crossorigin>
-<script type="module" src="assets/js/library.js?v=26d14"></script>
+<script type="module" src="assets/js/library.js?v=mv42"></script>
 </head>
 <body class="page-home">
 <a class="skip" href="#results">Skip to the Mice</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="wordmark" href="index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(30 16 16)"><rect x="5" y="1" width="22" height="30" rx="11" fill="currentColor"/><path d="M5 14h22M16 1v13" fill="none" stroke="var(--paper,white)" stroke-width="1.8"/><rect x="13.4" y="5" width="5.2" height="7.5" rx="2.6" fill="var(--paper,white)" stroke="currentColor" stroke-width="1.5"/></g></svg>Mouse Vault</a>
+    <a class="wordmark" href="index.html">Mouse Vault</a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a class="nav-home" href="index.html" aria-current="page">Library</a>
       <a href="collections/printables-755158.html">CAD Shapes</a>

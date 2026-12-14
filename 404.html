@@ -12,20 +12,20 @@
      the wrong folder. The few rules below keep it readable until the script at the end has found
      the site's real root and corrected every link, including the style sheets. -->
 <style>
-  body { margin: 0; font: 400 1rem/1.5 "DM Sans", "Helvetica Neue", "Segoe UI", system-ui, sans-serif; background: #fff; color: #181b20; }
-  @media (prefers-color-scheme: dark) { body { background: #151719; color: #f4f5f6; } }
+  body { margin: 0; font: 400 1rem/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; background: #fff; color: #1d1d1f; }
+  @media (prefers-color-scheme: dark) { body { background: #000; color: #f5f5f5; } }
   a { color: inherit; }
   .wrap { max-width: 84rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
 </style>
-<link rel="icon" href="assets/favicon.svg?v=26d14" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css?v=26d14">
-<link rel="stylesheet" href="assets/css/site.css?v=26d14">
+<link rel="icon" href="assets/favicon.svg?v=mv42" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css?v=mv42">
+<link rel="stylesheet" href="assets/css/site.css?v=mv42">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the Text</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="wordmark" href="index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(30 16 16)"><rect x="5" y="1" width="22" height="30" rx="11" fill="currentColor"/><path d="M5 14h22M16 1v13" fill="none" stroke="var(--paper,white)" stroke-width="1.8"/><rect x="13.4" y="5" width="5.2" height="7.5" rx="2.6" fill="var(--paper,white)" stroke="currentColor" stroke-width="1.5"/></g></svg>Mouse Vault</a>
+    <a class="wordmark" href="index.html">Mouse Vault</a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a class="nav-home" href="index.html">Library</a>
       <a href="collections/printables-755158.html">CAD Shapes</a>
@@ -112,7 +112,7 @@
   document.querySelectorAll('form[action]').forEach(function (form) {
     if (relative(form.getAttribute('action'))) form.setAttribute('action', root + form.getAttribute('action'));
   });
-  import(root + 'assets/js/site.js?v=26d14').catch(function () { /* the theme buttons simply stay idle */ });
+  import(root + 'assets/js/site.js?v=mv42').catch(function () { /* the theme buttons simply stay idle */ });
 
   // 3. If the address looks like one the earlier site used, or like a mouse's name, say where that is now.
   var rest = decodeURIComponent(location.pathname.slice(root.length)).replace(/\/+$/, '');

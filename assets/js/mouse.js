@@ -2,8 +2,8 @@
 // URL: mouse.html?id=<catalogue id>#<tab>
 
 import { loadCatalog, findModel, fetchOptional, url, fmt, h, $, $$, metric } from './data.js';
-import { kindOf, displayName, productName, labelText, boardWords, screwWords, roleWord, ROLE_ORDER, clean, words, shellEvidenceLine } from './plain.js?v=26d14';
-import { copyText, saveBlob, toast } from './site.js?v=26d14';
+import { kindOf, displayName, productName, labelText, boardWords, screwWords, roleWord, ROLE_ORDER, clean, words, shellEvidenceLine } from './plain.js?v=mv42';
+import { copyText, saveBlob, toast } from './site.js?v=mv42';
 
 const TABS = ['view', 'stress', 'files', 'about', 'ai'];
 const AUTO_SPLIT_LIMIT = 900_000; // triangles; larger models are split into parts only when asked
@@ -205,7 +205,7 @@ async function startStage(model, side) {
   text.textContent = `Loading Model / ${fmt.megabytes(model.bytes)}`;
   let modules;
   try {
-    modules = await Promise.all([import('./stage.js?v=26d14'), import('./viewer.js?v=26d14')]);
+    modules = await Promise.all([import('./stage.js?v=mv42'), import('./viewer.js?v=mv42')]);
     const [{ Stage, THREE, tokenColor }, { ModelView }] = modules;
     state.three = THREE;
     state.stage = new Stage(host);
@@ -244,7 +244,7 @@ async function splitParts() {
   const lede = $('#parts-lede');
   lede.textContent = 'Loading Parts…';
   try {
-    const { candidatesFrom } = await import('./viewer.js?v=26d14');
+    const { candidatesFrom } = await import('./viewer.js?v=mv42');
     const names = (state.agentFiles?.files || []).map(([name]) => name).filter((name) => /^parts-\d+\.json(?:\.gz)?$/.test(name)).slice(0, 4);
     const files = await Promise.all(names.map((name) => fetchOptional(`agent/${state.model.id}/${name}`)));
     state.parts = await state.view.buildParts(state.detail, state.shell, candidatesFrom(files));
@@ -490,7 +490,7 @@ async function openStress() {
     state.stressStatus = 'loading';
     host.replaceChildren(h('p.panel-lede', 'Looking for a Stress Test of This Model…'));
     try {
-      const { findSimulation, StressPanel } = await import('./stress.js?v=26d14');
+      const { findSimulation, StressPanel } = await import('./stress.js?v=mv42');
       const found = await findSimulation(state.model);
       await stageReady;
       if (!found || !state.stage) {

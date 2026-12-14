@@ -7,8 +7,8 @@
 //              and exported files keep working:
 //              { schemaVersion: 1, updatedAt, items: [{ id, modelId, viewerId, name, brand, note, focus, addedAt, updatedAt, rank }] }
 
-import { productName } from './plain.js?v=26d14';
-import { toast, saveBlob } from './site.js?v=26d14';
+import { productName } from './plain.js?v=mv42';
+import { toast, saveBlob } from './site.js?v=mv42';
 import { fetchJSON, fetchOptional, url, fmt, h, $, foldWords, matchWords } from './data.js';
 
 const KEY = 'mouse-vault-priorities-v1';

@@ -4,21 +4,19 @@
 const KEY = 'mv-theme';
 
 function currentTheme() {
-  try {
-    const saved = localStorage.getItem(KEY);
-    return saved === 'light' || saved === 'dark' ? saved : 'auto';
-  } catch {
-    return 'auto';
-  }
+  // The head script resolves the saved preference and any preview before first paint.
+  return document.documentElement.dataset.theme || 'auto';
 }
 
-function applyTheme(theme) {
+export function applyTheme(theme, persist = true) {
   if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
   else delete document.documentElement.dataset.theme;
-  try {
-    if (theme === 'auto') localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, theme);
-  } catch { /* private mode: the choice lasts for this page only */ }
+  if (persist) {
+    try {
+      if (theme === 'auto') localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, theme);
+    } catch { /* private mode: the choice lasts for this page only */ }
+  }
   for (const button of document.querySelectorAll('.theme-switch button[data-theme]')) {
     button.setAttribute('aria-pressed', String(button.dataset.theme === theme));
   }
@@ -62,6 +60,12 @@ if (menu && theme) {
   document.addEventListener('focusin', (event) => {
     if (!event.target.closest('.site-head')) { closeMenu(); theme.open = false; }
   });
+}
+
+// Logo comparisons are opt-in and only apply to the preview URL.
+if (document.body.classList.contains('page-logos') ||
+    (document.body.classList.contains('page-home') && new URLSearchParams(location.search).has('mark'))) {
+  import('./logos.js?v=mv42');
 }
 
 let toastTimer = 0;

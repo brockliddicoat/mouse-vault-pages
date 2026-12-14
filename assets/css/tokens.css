@@ -1,30 +1,29 @@
-/* The interface uses neutral surfaces. The four stress colours belong to the simulation. */
-@font-face {
-  font-family: "DM Sans";
-  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
-  font-weight: 400 750;
-  font-style: normal;
-  font-display: swap;
-}
-
+/* Neutral surfaces and native system text. Use the brighter system blue for
+   controls and a separate, contrast-tested blue for small text and links. */
 :root {
-  /* paper & ink */
   --paper: #ffffff;
-  --paper-2: #f4f5f6;
-  --paper-3: #e6e8ea;
-  --ink: #181b20;
-  --ink-2: #414750;
-  --ink-3: #626972;
-  --ink-4: #c9cdd2;
-  --rule: #e0e3e6;
-  --rule-strong: #181b20;
+  --paper-2: #f5f5f7;
+  --paper-3: #e8e8ed;
+  --raised: #ffffff;
+  --field: #f5f5f7;
+  --stage: #f5f5f7;
+  --nav: rgb(255 255 255 / 84%);
+  --ink: #1d1d1f;
+  --ink-2: #424245;
+  --ink-3: #636366;
+  --ink-4: #c7c7cc;
+  --rule: #dedee1;
+  --rule-strong: #1d1d1f;
 
-  --accent: #126451;
-  --red: #bf342e;     /* weak point, failure, destructive, peak stress */
-  --yellow: #dfab27;  /* needs your attention, pending, mid stress */
-  --on-accent: #ffffff;
+  --accent: #007aff;
+  --link: #0066cc;
+  --action: #0071e3;
+  --action-hover: #0066cc;
+  --on-action: #ffffff;
+  --red: #c13229;
+  --yellow: #ffcc00;
   --on-red: #ffffff;
-  --on-yellow: #181b20;
+  --on-yellow: #1d1d1f;
 
   /* stress ramp: quiet grey → blue → yellow → red (low → high) */
   --stress-0: #d9d9d5;
@@ -33,7 +32,8 @@
   --stress-3: #e5322d;
 
   /* type */
-  --font-ui: "DM Sans", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-num: var(--font-ui);
   --font-code: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
   --t-xs: 0.75rem;
@@ -42,8 +42,8 @@
   --t-lg: 1.25rem;
   --t-xl: 1.75rem;
   --t-2xl: 2.125rem;
-  --t-3xl: clamp(1.875rem, 4vw, 2.5rem);
-  --tracking-tight: -0.035em;
+  --t-3xl: clamp(2rem, 4vw, 3rem);
+  --tracking-tight: -0.022em;
 
   /* space (4 px base) */
   --s-1: 0.25rem;
@@ -57,14 +57,14 @@
   --s-24: 6rem;
 
   /* shape & motion */
-  --radius: 0.5rem;
-  --radius-pill: 0.375rem;
+  --radius: 0.75rem;
+  --radius-pill: 999px;
   --hairline: 1px;
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --fast: 120ms;
   --slow: 320ms;
 
-  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --gutter: clamp(1.125rem, 4.5vw, 3.5rem);
   --measure: 62ch;
 
   color-scheme: light;
@@ -72,20 +72,24 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #151719;
-    --paper-2: #202327;
-    --paper-3: #30343a;
-    --ink: #f4f5f6;
-    --ink-2: #cdd1d6;
-    --ink-3: #a5adb7;
-    --ink-4: #494f57;
-    --rule: #35393d;
-    --rule-strong: #f4f5f6;
-    --accent: #82d7bc;
-    --on-accent: #151719;
-    --on-red: #151719;
-    --red: #ff857d;
-    --yellow: #ffd21f;
+    --paper: #000000;
+    --paper-2: #141414;
+    --paper-3: #272727;
+    --raised: #393939;
+    --field: #1c1c1c;
+    --stage: #0a0a0a;
+    --nav: rgb(0 0 0 / 82%);
+    --ink: #f5f5f5;
+    --ink-2: #d1d1d1;
+    --ink-3: #a1a1a1;
+    --ink-4: #484848;
+    --rule: #2c2c2c;
+    --rule-strong: #f5f5f5;
+    --accent: #0a84ff;
+    --link: #2997ff;
+    --red: #ff6961;
+    --on-red: #000000;
+    --yellow: #ffd60a;
     --stress-0: #2c2c2e;
     --stress-1: #4d7dff;
     --stress-2: #ffd21f;
@@ -95,20 +99,24 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #151719;
-  --paper-2: #202327;
-  --paper-3: #30343a;
-  --ink: #f4f5f6;
-  --ink-2: #cdd1d6;
-  --ink-3: #a5adb7;
-  --ink-4: #494f57;
-  --rule: #35393d;
-  --rule-strong: #f4f5f6;
-  --accent: #82d7bc;
-  --on-accent: #151719;
-  --on-red: #151719;
-  --red: #ff857d;
-  --yellow: #ffd21f;
+  --paper: #000000;
+  --paper-2: #141414;
+  --paper-3: #272727;
+  --raised: #393939;
+  --field: #1c1c1c;
+  --stage: #0a0a0a;
+  --nav: rgb(0 0 0 / 82%);
+  --ink: #f5f5f5;
+  --ink-2: #d1d1d1;
+  --ink-3: #a1a1a1;
+  --ink-4: #484848;
+  --rule: #2c2c2c;
+  --rule-strong: #f5f5f5;
+  --accent: #0a84ff;
+  --link: #2997ff;
+  --red: #ff6961;
+  --on-red: #000000;
+  --yellow: #ffd60a;
   --stress-0: #2c2c2e;
   --stress-1: #4d7dff;
   --stress-2: #ffd21f;
@@ -124,7 +132,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font: 400 var(--t-md)/1.5 var(--font-ui);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
 .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
@@ -134,5 +143,5 @@ body {
   color: var(--ink-3);
 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-::selection { background: var(--accent); color: var(--on-accent); }
+::selection { background: var(--action); color: var(--on-action); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
