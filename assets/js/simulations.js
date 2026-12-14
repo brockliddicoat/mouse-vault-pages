@@ -1,6 +1,6 @@
-import './site.js?v=mv47';
+import './site.js?v=mv48';
 import { $, h, fetchJSON, loadCatalog } from './data.js';
-import { displayName } from './plain.js?v=mv47';
+import { displayName } from './plain.js?v=mv48';
 
 const choice = $('#run-model'), host = $('#panel-stress'), loading = $('#stage-load');
 const params = new URL(location.href).searchParams;
@@ -15,8 +15,8 @@ function report(error) {
 
 async function init() {
   const [{Stage}, {ReplayPanel}, index, catalog] = await Promise.all([
-    import('./stage.js?v=mv47'),import('./replay.js?v=mv47'),
-    fetchJSON('sim/index.json?v=mv47'),loadCatalog()
+    import('./stage.js?v=mv48'),import('./replay.js?v=mv48'),
+    fetchJSON('sim/index.json?v=mv48'),loadCatalog()
   ]);
   const stage = new Stage($('#stage'));
   $('#reset-view').addEventListener('click', () => stage.frame());

@@ -2,7 +2,9 @@
 // Rasterize only on demand. Limit pixel and texture memory independently of mesh detail.
 import { Matrix3, Matrix4, Plane, FrontSide } from '../../vendor/three.module.js';
 
-const stride = 7;
+import { coat } from './finishes.js?v=mv48';
+const stride = 8;
+const finish={};
 
 export class CanvasView {
   constructor(canvas) {
@@ -59,7 +61,7 @@ export class CanvasView {
   }
 
   project(mesh, camera, section) {
-    const {position, normal, uv} = mesh.geometry.attributes;
+    const {position, normal, uv, restPoint} = mesh.geometry.attributes;
     if (this.vertices.length < position.count * stride) this.vertices = new Float32Array(position.count * stride);
     const vertices = this.vertices, {width, height} = this.frame;
     const modelView = new Matrix4().multiplyMatrices(camera.matrixWorldInverse, mesh.matrixWorld);
@@ -74,12 +76,19 @@ export class CanvasView {
       vertices[k+1] = (1 - (m[1]*x + m[5]*y + m[9]*z + m[13])*q) * height / 2;
       vertices[k+2] = q;
       let shade = 1;
+      vertices[k+7]=0;
       if (normal) {
         const a = normal.getX(i), b = normal.getY(i), c = normal.getZ(i);
         const nx = n[0]*a+n[3]*b+n[6]*c, ny = n[1]*a+n[4]*b+n[7]*c, nz = n[2]*a+n[5]*b+n[8]*c;
         const inv = (nz < 0 ? -1 : 1) / (Math.sqrt(nx*nx + ny*ny + nz*nz) || 1);
         const diffuse = Math.max(0, (-.38*nx + .71*ny + .59*nz)*inv);
-        shade = .43 + .53*diffuse + .075*nz*inv;
+        shade = .39 + .56*diffuse + .078*nz*inv;
+        if(restPoint){
+          const half=Math.max(0,(-.212*nx+.398*ny+.892*nz)*inv);
+          const edge=Math.max(0,1-nz*inv);
+          const strip=Math.max(0,1-Math.abs(Math.abs(nx*inv)-.54)*8)*Math.max(0,ny*inv+.4);
+          vertices[k+7]=q*(32*Math.pow(half,48)+52*edge**3+23*strip);
+        }
       }
       // Store attributes divided by camera depth for perspective-correct interpolation.
       vertices[k+3] = shade * q;
@@ -93,6 +102,7 @@ export class CanvasView {
     if (!material?.visible) return;
     const {width, height, data} = this.frame, depth = this.depth, v = this.vertices;
     const index = geometry.index?.array, tex = this.texture(material.map);
+    const rest=geometry.attributes.restPoint?.array,ids=geometry.attributes.finishId?.array;
     const colors = material.vertexColors && geometry.attributes.color?.array;
     const color = material.color.getHex(), r = color >> 16, g = color >> 8 & 255, b = color & 255;
     for (let i = start; i + 2 < start + count; i += 3) {
@@ -123,6 +133,22 @@ export class CanvasView {
             red *= Math.sqrt(l0*colors[u]+l1*colors[v1]+l2*colors[w]);
             green *= Math.sqrt(l0*colors[u+1]+l1*colors[v1+1]+l2*colors[w+1]);
             blue *= Math.sqrt(l0*colors[u+2]+l1*colors[v1+2]+l2*colors[w+2]);
+          }
+          if (rest && material.userData.finish!==undefined) {
+            const i=a0/stride, j=a1/stride, k=a2/stride;
+            const id=ids ? Math.round(l0*ids[i]+l1*ids[j]+l2*ids[k]) : material.userData.finish;
+            if (id>=0) {
+              const a=l0*v[a0+2]/q,b0=l1*v[a1+2]/q,c=l2*v[a2+2]/q;
+              finish.r=(red/255)**2;finish.g=(green/255)**2;finish.b=(blue/255)**2;
+              finish.rough=material.roughness;finish.metal=material.metalness;
+              coat(finish,id,rest[i*3]*a+rest[j*3]*b0+rest[k*3]*c,
+                rest[i*3+1]*a+rest[j*3+1]*b0+rest[k*3+1]*c,
+                rest[i*3+2]*a+rest[j*3+2]*b0+rest[k*3+2]*c);
+              const spec=(l0*v[a0+7]+l1*v[a1+7]+l2*v[a2+7])/q*(1.5-finish.rough+finish.metal);
+              red=255*Math.sqrt(finish.r)+spec;
+              green=255*Math.sqrt(finish.g)+spec;
+              blue=255*Math.sqrt(finish.b)+spec;
+            }
           }
           if (tex) {
             const u = (l0*v[a0+5]+l1*v[a1+5]+l2*v[a2+5])/q;

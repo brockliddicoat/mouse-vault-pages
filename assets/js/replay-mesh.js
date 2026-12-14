@@ -1,11 +1,12 @@
 // Recorded surfaces use millimetres, with the nose along +Y and height along +Z.
 // A single parent transform takes this coordinate system into the viewer.
-import { THREE } from './stage.js?v=mv47';
+import { THREE } from './stage.js?v=mv48';
 import { url, loadCatalog } from './data.js';
+import { materialFor, palette } from './finishes.js?v=mv48';
 import { loadGLB } from './model-file.js';
 
 async function reader(base, spec, signal) {
-  const res = await fetch(url(base + spec.file), {signal});
+  const res = await fetch(url(base + spec.file+'?v=mv48'), {signal});
   if (!res.ok) throw new Error('Could not open the recorded motion.');
   let bytes = await res.arrayBuffer();
   if (new DataView(bytes).getUint16(0) === 0x1f8b) {
@@ -23,7 +24,7 @@ async function reader(base, spec, signal) {
 }
 
 const colour = s => new THREE.Color(s).toArray();
-const parts = ['#45474b','#292a2d','#4e5055','#246d53','#f2f2f3','#313236','#151618','#585c61','#eceae1','#85878d'].map(colour);
+const parts = palette.map(colour);
 const fracture = colour('#ff6829');
 const loose = colour('#ffca49');
 const stops = ['#14305c','#007aff','#4fc3ff','#f4cf42','#ff832b','#ff3636'].map(colour);
@@ -70,14 +71,15 @@ function surface(rest, index, normals) {
   if (normals) geom.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
   geom.setIndex(new THREE.BufferAttribute(index, 1));
   geom.computeBoundingBox();
-  const mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({
-    vertexColors:true, side:THREE.DoubleSide, roughness:0.53, metalness:0.04,
-  }));
+  const ids = new Float32Array(rest.length/3);
+  geom.setAttribute('restPoint', new THREE.BufferAttribute(rest.slice(),3));
+  geom.setAttribute('finishId', new THREE.BufferAttribute(ids,1));
+  const mesh = new THREE.Mesh(geom, materialFor(THREE));
   mesh.frustumCulled = false;
   return {
-    mesh, rest, point:geom.attributes.position.array, colors:geom.attributes.color.array,
+    mesh, rest, ids, point:geom.attributes.position.array, colors:geom.attributes.color.array,
     update() {
-      geom.attributes.position.needsUpdate = geom.attributes.color.needsUpdate = true;
+      geom.attributes.finishId.needsUpdate = geom.attributes.position.needsUpdate = geom.attributes.color.needsUpdate = true;
       if (!normals) updateNormals(geom);
     },
   };
@@ -108,7 +110,16 @@ async function detailed(run, base, signal) {
   }
   const map = read(Uint16Array,n), roles = read(Uint8Array,n);
   const product = surface(xyz, index, normal);
-  for (let i=0; i<n; i++) product.colors.set(finish(roles[i]), 3*i);
+  product.ids.set(roles);
+  const wheel = new THREE.Box3(), pt = new THREE.Vector3();
+  for (let i=0; i<n; i++) {
+    product.colors.set(finish(roles[i]), 3*i);
+    if (roles[i]===6) wheel.expandByPoint(pt.fromArray(xyz,3*i));
+  }
+  const origin = wheel.getCenter(new THREE.Vector3());
+  for (let i=0; i<n; i++) if (roles[i]===6) {
+    pt.fromArray(xyz,3*i).sub(origin).toArray(product.mesh.geometry.attributes.restPoint.array,3*i);
+  }
   return {...product, map};
 }
 
@@ -141,10 +152,14 @@ export async function loadPress(run, base, signal) {
           point[j+1] = rest[j+1]+factor*d[k+1];
           point[j+2] = rest[j+2]+factor*d[k+2];
         }
-        if (heatmap) colors.set(stress(fi[i], fraction/2), j);
+        if (heatmap) { colors.set(stress(fi[i], fraction/2), j); target.ids[i]=-1; }
       }
       if (!map && !heatmap) {
-        for (let i=0; i<index.length; i++) colors.set(finish(role[Math.floor(i/3)]), index[i]*3);
+        for (let i=0; i<index.length; i++) {
+          const id=role[Math.floor(i/3)];
+          colors.set(finish(id), index[i]*3);
+          target.ids[index[i]]=id;
+        }
       }
       target.update();
     },
@@ -170,6 +185,19 @@ export async function loadCrush(test, base, signal) {
     hi[i] = value>>8;
   }
   for (let i=n; i<count; i++) fi[i] += fi[i-n];
+  // The fine corrections are in 0.0001 mm units, indexed by coordinate.
+  // A single table gives deterministic random seeks and backward playback.
+  const corrections = read(Int32Array,test.contacts || 0);
+  const offsets = new Uint32Array(frames.length+1);
+  if (test.contacts) {
+    let cursor=0;
+    for(let i=0;i<frames.length;i++) {
+      offsets[i]=cursor;
+      cursor+=1+corrections[cursor];
+    }
+    if (cursor!==corrections.length) throw new Error('Incomplete contact data.');
+    offsets[frames.length]=cursor;
+  }
   const index = new Uint32Array(faces.length);
   const model = surface(rest, index);
   const {mesh, point, colors} = model;
@@ -178,14 +206,19 @@ export async function loadCrush(test, base, signal) {
   const tracks = (test.pieces || []).map(piece => {
     const {first,vertices} = piece;
     const path = [];
-    // Recover each trajectory directly from the saved nodes. Seeking backwards
+    // Compute the centroid from the same constrained nodes as the mesh. Seeking backwards
     // must reproduce exactly the same trail as stepping through from the start.
+    const member=new Set(vertices);
     for (const vertex of vertices) detached[vertex] = first;
     for(let frame=first;frame<frames.length;frame++) {
       const centre = [0,0,0];
       for (const i of vertices) for(let axis=0;axis<3;axis++) {
         const j = 3*(frame*n+i)+axis;
         centre[axis] += rest[3*i+axis] + (((lo[j]|hi[j]<<8)<<16)>>16)*coarse;
+      }
+      for(let j=offsets[frame]+1;j<offsets[frame+1];j+=2) {
+        const i=corrections[j];
+        if(member.has(Math.floor(i/3))) centre[i%3]+=corrections[j+1]*.0001;
       }
       path[frame] = centre.map(v=>v/vertices.length);
     }
@@ -199,6 +232,9 @@ export async function loadCrush(test, base, signal) {
       for (let i=0, j=frame*n*3; i<point.length; i++, j++) {
         const q = ((lo[j] | hi[j]<<8)<<16)>>16;
         point[i] = rest[i]+q*step;
+      }
+      for(let j=offsets[frame]+1;j<offsets[frame+1];j+=2) {
+        point[corrections[j]]+=corrections[j+1]*.0001;
       }
       let end = 0;
       cracks.length = pieces.length = 0;
@@ -216,6 +252,7 @@ export async function loadCrush(test, base, signal) {
           const rank = moving ? 3 : interior ? 2 : 1;
           if (active[vertex] >= rank) continue;
           active[vertex] = rank;
+          model.ids[vertex]=heatmap || (highlight && selection) ? -1 : role[i]&127;
           colors.set(heatmap ? stress(fi[frame*n+vertex], 5) : tint, vertex*3);
         }
       }

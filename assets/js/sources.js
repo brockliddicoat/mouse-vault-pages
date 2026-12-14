@@ -2,8 +2,8 @@
 // model notices in full so they can be read without leaving the page. Everything this fills in
 // has a plain link beside it, so the page still does its job if this script does not run.
 
-import './site.js?v=mv47';
-import { productName } from './plain.js?v=mv47';
+import './site.js?v=mv48';
+import { productName } from './plain.js?v=mv48';
 import { loadCatalog, url, fmt, h, $ } from './data.js';
 
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });

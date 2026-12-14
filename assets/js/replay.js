@@ -1,10 +1,10 @@
 import { h, fetchJSON, url } from './data.js';
-import { THREE } from './stage.js?v=mv47';
-import { loadPress, loadCrush } from './replay-mesh.js?v=mv47';
-import { makeRig, disposeTree } from './press-rig.js?v=mv47';
-import { PathView } from './path-view.js?v=mv47';
-import { LiveLight } from './live-light.js?v=mv47';
-import { FractureView } from './fracture-view.js?v=mv47';
+import { THREE } from './stage.js?v=mv48';
+import { loadPress, loadCrush } from './replay-mesh.js?v=mv48';
+import { makeRig, disposeTree } from './press-rig.js?v=mv48';
+import { PathView } from './path-view.js?v=mv48';
+import { LiveLight } from './live-light.js?v=mv48';
+import { FractureView } from './fracture-view.js?v=mv48';
 
 const names = {hump_pad:'Palm Press', hump_press:'Flat Press', grip_pistons:'Side Grip', press:'Crush', pistons:'Squeeze'};
 const button = (label, fn, style='') => h('button.btn'+style, {type:'button', onclick:fn}, label);
@@ -25,12 +25,13 @@ export class ReplayPanel {
     this.live = new LiveLight(stage);
     this.fractures = new FractureView(stage);
     this.highlight = true;
+    this.xray = false;
     this.speed = 1;
     this.onVisibility = () => { if (document.hidden) this.pause(); };
     this.marker = h('span.failure-site', {'aria-hidden':'true', hidden:true});
     this.placeMarker = () => {
       const t = this.test;
-      if (this.current && this.highlight && t.frames) this.fractures.draw(this.current,this.value);
+      if (this.current && this.xray && this.highlight && t.frames) this.fractures.draw(this.current,this.value);
       else this.fractures.hide();
       const atSite = t.frames ? this.value === t.onset : this.value === this.max && t.limit;
       if (!this.current || !atSite) {
@@ -51,7 +52,7 @@ export class ReplayPanel {
     this.tracedStress = render === 'path-stress';
     this.base = 'sim/replays/'+encodeURIComponent(replay)+'/';
     const signal = this.life.signal;
-    const run = this.run = await fetchJSON(this.base+'run.json?v=mv47', {signal});
+    const run = this.run = await fetchJSON(this.base+'run.json?v=mv48', {signal});
     if (run.geometry !== replay) throw new Error('The study uses a different model.');
     this.press = await loadPress(run, this.base, signal);
     signal.throwIfAborted();
@@ -171,8 +172,14 @@ export class ReplayPanel {
       this.draw(this.value);
     });
     this.scale = crush ? 1 : t.scale;
+    const xray = crush && check('X-Ray Trails',this.xray,checked => {
+      this.xray=checked;
+      this.stage.invalidate();
+    });
+    if (crush) xray.hidden = !this.highlight;
     const highlights = crush && check('Highlights',this.highlight,checked => {
       this.highlight=checked;
+      xray.hidden=!checked;
       this.draw(this.value);
     });
     const magnify = !crush && t.scale>1 && check('Motion ×'+t.scale, true, checked => {
@@ -183,7 +190,7 @@ export class ReplayPanel {
       this.pause();
       this.draw(crush ? t.onset : this.max);
     },'.btn-quiet');
-    const note = crush ? h('p.sim-caution','Unreviewed simulation. Motion after the first crack is illustrative.') :
+    const note = crush ? h('p.sim-caution','Contact-corrected replay. Motion after the first crack is illustrative.') :
       t.note ? h('p.sim-caution',t.note) : null;
     const grip = t.tools?.length === 2;
     const summary = crush
@@ -192,19 +199,19 @@ export class ReplayPanel {
         (t.joint && t.joint < t.limit ? ' A modeled joint may give way sooner, around '+force(t.joint)+'.' : '')) : null;
     const method = crush ?
       'A rigid '+(t.key === 'press' ? 'plate presses down on the shell' : 'pair of pistons squeezes the sides')+
-        '. The solver removes failed elements. The shell can pass through internal parts, and the model loses energy accuracy as crushing continues. Real plastic can bend further before cracking.' :
+        '. The solver removes failed elements. The original study omitted some contacts. To keep the parts separated, a second pass adjusts the displayed positions at each frame, including the starting fit. It can redirect debris substantially. This does not recalculate forces, stresses or the first crack. Energy estimates lose accuracy during crushing.' :
       'The solver scales displacement and stress linearly as the load rises. The replay stops before any fracture. The detailed model follows nearby points on the solved mesh. Untested parts stay still.';
     const link = this.onTest ?
       h('a',{href:url('mouse.html?id='+encodeURIComponent(this.run.id))},'View Model and Downloads') :
       h('a',{href:url('simulations.html?model='+encodeURIComponent(this.run.id)+'&test='+t.key)},'All Simulations');
-    this.body.replaceChildren(
+    this.body.replaceChildren(...[
       crush ? h('div.sim-chapters',{role:'group','aria-label':'Replay From'},this.chapters) : null,
       h('div.sim-reading', this.metric,this.caption),
       h('div.sim-transport',this.start,this.range,jump),
       h('div.sim-timing', this.frameBack, this.frameInfo, this.frameNext, speed),
       h('div.sim-mode', {role:'group','aria-label':'Rendering'},views),
       this.legend,this.trace.status,
-      h('div.sim-options',rig,magnify,highlights,stressToggle),
+      h('div.sim-options',rig,magnify,highlights,xray,stressToggle),
       crush ? h('p.fragment-key',h('span','Fractures'),h('span','Loose Pieces')) : null,
       h('section.sim-summary',h('h2',crush ? 'First Crack' : t.limit ? 'Linear Estimate' : 'Motion Only'),
         note,summary, reviewedLoad ? h('p','Physical testing is needed to confirm these estimates.') : null,
@@ -213,12 +220,12 @@ export class ReplayPanel {
           h('p',method),
           (crush || t.limit) ? h('p','The red ring marks the predicted starting location on the undeformed shell. It can also mark a surface inside the model.') : null,
           reviewedLoad ? h('p','The stress view shows the solver mesh. Blue is low stress, red is the material limit and gray marks areas excluded from the calculation.') : null,
-          h('p','During playback, light bounces through a 1 mm grid of the moving surfaces. When paused, the path tracer refines the image using the full mesh.'),
-          crush ? h('p','Highlights show the recorded fracture faces and detached pieces through the shell. The yellow trails follow the pieces as they move. The wide press plate is shown transparent. Flight plays in slow motion.') : null,
+          h('p','During playback, rays sample a 1 mm grid. Pause to trace the full mesh. The surface finishes and circuit patterns are illustrative.'),
+          crush ? h('p','Highlights mark exposed fracture faces and detached pieces. X-Ray Trails also shows hidden pieces and their recent paths through the shell. The wide press plate is shown transparent. Flight plays in slow motion.') : null,
           crush ? h('p','The first crack starts '+t.location+'. The press and grip studies use different contact and material assumptions.') :
             h('p','Motion magnification affects only displacement on screen. Force and model dimensions stay unchanged.')))),
       h('div.sim-target', link)
-    );
+    ].filter(Boolean));
   }
 
   stressVisible() {

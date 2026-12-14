@@ -2,10 +2,10 @@
 // three plain-words filters for what a file contains, and sorting by name, size or weight.
 // The page state lives in the address (?q=&brand=&show=&sort=&view=) so a view can be shared.
 
-import './site.js?v=mv47';
-import { matchEarlier } from './archive.js?v=mv47';
+import './site.js?v=mv48';
+import { matchEarlier } from './archive.js?v=mv48';
 import { loadCatalog, fetchOptional, url, fmt, h, $, foldWords, matchWords } from './data.js';
-import { KINDS, KIND_ORDER, kindOf, kindLine, displayName, productName, labelText } from './plain.js?v=mv47';
+import { KINDS, KIND_ORDER, kindOf, kindLine, displayName, productName, labelText } from './plain.js?v=mv48';
 
 const SORTS = {
   name: { label: 'Name A–Z' },
@@ -41,7 +41,7 @@ start().catch((error) => {
 });
 
 async function start() {
-  const [catalog, sims] = await Promise.all([loadCatalog(), fetchOptional('sim/index.json?v=mv47', { models: {} })]);
+  const [catalog, sims] = await Promise.all([loadCatalog(), fetchOptional('sim/index.json?v=mv48', { models: {} })]);
   models = catalog.models.map((model) => {
     const { name, qualifier } = displayName(model);
     return { ...model, short: name, qualifier, kind: kindOf(model).key, hay: foldWords(`${model.source} ${(model.otherSources || []).join(' ')} ${model.otherSources?.some(id => !id.startsWith('official-') && !id.startsWith('fmm-scan-')) ? 'EloShapes' : ''} ${kindOf(model).key === 'board' ? 'PCB circuit board assembly' : ''} ${model.screwStatus === 'present_geometry' ? 'screw screws' : ''} ${model.brand} ${model.name} ${model.id} ${[...(model.catalogAliases || []), ...(model.aliases || [])].join(" ")}`) };

@@ -7,8 +7,8 @@
 //              and exported files keep working:
 //              { schemaVersion: 1, updatedAt, items: [{ id, modelId, viewerId, name, brand, note, focus, addedAt, updatedAt, rank }] }
 
-import { productName } from './plain.js?v=mv47';
-import { toast, saveBlob } from './site.js?v=mv47';
+import { productName } from './plain.js?v=mv48';
+import { toast, saveBlob } from './site.js?v=mv48';
 import { fetchJSON, fetchOptional, url, fmt, h, $, foldWords, matchWords } from './data.js';
 
 const KEY = 'mouse-vault-priorities-v1';
@@ -282,7 +282,7 @@ async function start() {
     const [data, library, sims] = await Promise.all([
       fetchJSON('priority-catalog.json'),
       fetchJSON('catalog.json'),
-      fetchOptional('sim/index.json?v=mv47', { models: {} }),
+      fetchOptional('sim/index.json?v=mv48', { models: {} }),
     ]);
     const byId = new Map(library.models.map((model) => [model.id, model]));
     definitions = data.blockerDefinitions || {};

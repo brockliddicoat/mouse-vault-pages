@@ -1,5 +1,5 @@
 // Extra name matches live in Browse so older sources do not need a second search.
-import { productName } from './plain.js?v=mv47';
+import { productName } from './plain.js?v=mv48';
 import { fetchJSON, h, $, url, foldWords, matchWords, fmt } from './data.js';
 
 const host = $('#other-models'), list = $('#archived'), more = $('#more');

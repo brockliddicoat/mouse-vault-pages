@@ -1,14 +1,15 @@
-// The model on the stage: load a GLB, show it as a matte grey object, split it into parts,
+// The model on the stage: load a GLB, shade the separate surfaces, split it into parts,
 // cut through it, pull it apart, pick a part.
 // Source geometry is never changed; parts are views onto the same vertex data.
 
-import { THREE, OBJECT_GREY, threeQuarter, tokenColor } from './stage.js?v=mv47';
+import { materialFor, partFinish } from './finishes.js?v=mv48';
+import { THREE, threeQuarter, tokenColor } from './stage.js?v=mv48';
 import { loadGLB } from './model-file.js';
 import { originalMeshes } from './stl.js';
 import { planExplosion } from './explode.js';
 import { indexMeshes } from '../../parts-core.js';
 import { weldByPosition, splitIslands, indexByGroup } from './islands.js';
-import { roleWord, candidateRole, evidenceWords, partMaterial } from './plain.js?v=mv47';
+import { roleWord, candidateRole, evidenceWords, partMaterial } from './plain.js?v=mv48';
 
 const AXES = { x: 0, y: 1, z: 2 };
 const MAX_PIECES = 40;          // unidentified pieces listed one by one; the rest are lumped together
@@ -51,11 +52,17 @@ export class ModelView {
     this.selectedId = null;
     this.model = null;
     this.scaleToMm = 1;
-    this.baseMaterial = new THREE.MeshLambertMaterial({ color: OBJECT_GREY, side: THREE.DoubleSide });
+    this.finishes = new Map();
+    this.baseMaterial = this.finish(11);
     this.selectedMaterial = new THREE.MeshLambertMaterial({ color: tokenColor('--accent'), side: THREE.DoubleSide });
     this.ghostMaterial = new THREE.MeshBasicMaterial({ visible: false });
     this.onSelect = null; // (partId | null) => void, set by the page
     this.#bindPicking();
+  }
+
+  finish(id) {
+    if (!this.finishes.has(id)) this.finishes.set(id,materialFor(THREE,id));
+    return this.finishes.get(id);
   }
 
   /** Load the GLB for a catalogue entry. Resolves when the model is on the stage. */
@@ -66,7 +73,7 @@ export class ModelView {
     const root = gltf.scene;
     if (model.zUp) root.rotateX(-Math.PI / 2);
     this.associations = gltf.parser?.associations || new Map();
-    // one neutral material for everything; textures and authored colours are not used
+    // Keep finish coordinates separate from the vertices used by STL export.
     const disposable = new Set();
     root.traverse((object) => {
       if (!object.isMesh) return;
@@ -99,7 +106,13 @@ export class ModelView {
     this.bounds.setFromObject(root);
     // The records are taken once, before any part meshes are added below them.
     this.records = indexMeshes(THREE, root, this.associations);
-    for (const record of this.records) record.toMm = 1; // world units are millimetres now
+    for (const {mesh} of this.records) {
+      const g=mesh.geometry;
+      const rest=g.attributes.position.clone().applyMatrix4(mesh.matrixWorld);
+      for(let i=0;i<rest.count;i++) rest.setXYZ(i,rest.getX(i),-rest.getZ(i),rest.getY(i));
+      g.setAttribute('restPoint',rest);
+    }
+    for (const record of this.records) record.toMm=1;
     this.parts = [this.#wholePart()];
     // if another view has borrowed the stage while this file was loading, leave its camera alone
     if (this.group.visible) {
@@ -206,6 +219,7 @@ export class ModelView {
         if (!array.length) return;
         const partGeometry = new THREE.BufferGeometry();
         partGeometry.setAttribute('position', position);
+        partGeometry.setAttribute('restPoint', geometry.attributes.restPoint);
         const normal = geometry.getAttribute('normal');
         if (normal) partGeometry.setAttribute('normal', normal);
         partGeometry.setIndex(new THREE.BufferAttribute(array, 1));
@@ -308,6 +322,18 @@ export class ModelView {
       }
     }
     if (parts.length) this.parts = parts;
+    for (const part of parts) {
+      const id=partFinish(part);
+      for(const mesh of part.meshes) {
+        mesh.material=mesh.userData.finish=this.finish(id);
+        if(id===6) {
+          const old=mesh.geometry.attributes.restPoint;
+          const rest=old.clone();
+          for(let i=0;i<rest.count;i++) rest.setXYZ(i,old.getX(i)-part.centre.x,old.getY(i)+part.centre.z,old.getZ(i)-part.centre.y);
+          mesh.geometry.setAttribute('restPoint',rest);
+        }
+      }
+    }
     this.applySection();
     this.setExplode(this.explode);
     this.stage.invalidate();
@@ -331,8 +357,7 @@ export class ModelView {
     this.selectedId = id && this.part(id) ? id : null;
     for (const part of this.parts) {
       if (part.kind === 'whole') continue;
-      const material = part.id === this.selectedId ? this.selectedMaterial : this.baseMaterial;
-      for (const mesh of part.meshes) mesh.material = material;
+      for (const mesh of part.meshes) mesh.material = part.id===this.selectedId ? this.selectedMaterial : mesh.userData.finish || this.baseMaterial;
     }
     this.stage.invalidate();
   }
@@ -352,7 +377,7 @@ export class ModelView {
     this.plane.set(normal, -normal.getComponent(i) * at);
     const planes = on ? [this.plane] : [];
     const side = !on && this.model?.cullBackfacesInWholeView ? THREE.FrontSide : THREE.DoubleSide;
-    for (const material of [this.baseMaterial, this.selectedMaterial]) {
+    for (const material of [...this.finishes.values(), this.selectedMaterial]) {
       material.clippingPlanes = planes;
       material.side = side;
       material.needsUpdate = true;

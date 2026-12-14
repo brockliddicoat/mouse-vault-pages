@@ -2,8 +2,8 @@
 // URL: mouse.html?id=<catalogue id>#<tab>
 
 import { loadCatalog, findModel, fetchOptional, url, fmt, h, $, $$, metric } from './data.js';
-import { kindOf, displayName, productName, labelText, boardWords, screwWords, roleWord, ROLE_ORDER, clean, words, shellEvidenceLine } from './plain.js?v=mv47';
-import { copyText, saveBlob, toast } from './site.js?v=mv47';
+import { kindOf, displayName, productName, labelText, boardWords, screwWords, roleWord, ROLE_ORDER, clean, words, shellEvidenceLine } from './plain.js?v=mv48';
+import { copyText, saveBlob, toast } from './site.js?v=mv48';
 
 const TABS = ['view', 'stress', 'files', 'about'];
 function requestedTab() {
@@ -209,7 +209,7 @@ async function startStage(model, side) {
   text.textContent = `Loading Model, ${fmt.megabytes(model.bytes)}`;
   let modules;
   try {
-    modules = await Promise.all([import('./stage.js?v=mv47'), import('./viewer.js?v=mv47')]);
+    modules = await Promise.all([import('./stage.js?v=mv48'), import('./viewer.js?v=mv48')]);
     const [{ Stage, THREE, tokenColor }, { ModelView }] = modules;
     state.three = THREE;
     state.stage = new Stage(host);
@@ -249,7 +249,7 @@ async function splitParts() {
   const lede = $('#parts-lede');
   lede.textContent = 'Loading Parts…';
   try {
-    const { candidatesFrom } = await import('./viewer.js?v=mv47');
+    const { candidatesFrom } = await import('./viewer.js?v=mv48');
     const names = (state.agentFiles?.files || []).map(([name]) => name).filter((name) => /^parts-\d+\.json(?:\.gz)?$/.test(name)).slice(0, 4);
     const files = await Promise.all(names.map((name) => fetchOptional(`agent/${state.model.id}/${name}`)));
     state.parts = await state.view.buildParts(state.detail, state.shell, candidatesFrom(files));
@@ -396,7 +396,8 @@ function renderParts(askFirst = false) {
   }
   const guessed = parts.filter((part) => part.guessed).length;
   lede.textContent = 'Select a part to highlight it. Uncheck it to hide it.' +
-    (guessed ? ' Some part names are estimates based on shape.' : '');
+    (guessed ? ' Some part names are estimates based on shape.' : '') +
+    (parts.some(p=>/pcb|circuit board/i.test(p.role+' '+p.name)) ? ' Finishes and circuit patterns are illustrative.' : '');
   $('#show-all').hidden = false;
 
   const order = (role) => { const at = ROLE_ORDER.indexOf(role); return at < 0 ? ROLE_ORDER.length : at; };
@@ -497,7 +498,7 @@ async function openStress() {
     state.stressStatus = 'loading';
     host.replaceChildren(h('p.panel-lede', 'Looking for a Stress Test of This Model…'));
     try {
-      const { findSimulation, StressPanel } = await import('./stress.js?v=mv47');
+      const { findSimulation, StressPanel } = await import('./stress.js?v=mv48');
       const found = await findSimulation(state.model);
       // Trial notes and demo links do not depend on decoding a large mesh.
       if (found) await stageReady;
@@ -505,7 +506,7 @@ async function openStress() {
         state.stressStatus = 'none';
         renderNoStress(host, !!found);
       } else {
-        const Panel = found.replay ? (await import('./replay.js?v=mv47')).ReplayPanel : StressPanel;
+        const Panel = found.replay ? (await import('./replay.js?v=mv48')).ReplayPanel : StressPanel;
         const panel = new Panel({ stage: state.stage, host, overlay: $('#stage-overlay'), legendHost: $('#stage-legend') });
         await panel.open(found);
         state.stress = panel;

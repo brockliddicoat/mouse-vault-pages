@@ -2,12 +2,18 @@
 // paths through a 1 mm volume of the current mesh, including newly exposed faces.
 // Unlike a screen-space probe this also sees the underside and hidden parts.
 // Once motion stops the worker can refine the same view against the triangles.
-import { THREE } from './stage.js?v=mv47';
+import { blue, blueGLSL, blueTile, viewSeed } from './sampling.js?v=mv48';
+import { finishGLSL } from './finishes.js?v=mv48';
+import { THREE } from './stage.js?v=mv48';
 
 const NX = 128, NY = 160, NZ = 64, PLANE = NX*NY;
 const vertex = `
-  varying vec3 hit, shadingNormal, reflectance;
+  varying vec3 hit, shadingNormal, reflectance, coord;
+  varying float kind;
   uniform vec3 base;
+  uniform float finishKind;
+  attribute float finishId;
+  attribute vec3 restPoint;
   void main() {
     vec4 world = modelMatrix * vec4(position,1.0);
     hit = vec3(world.x,-world.z,world.y);
@@ -16,6 +22,11 @@ const vertex = `
     reflectance = base;
     #ifdef USE_COLOR
       reflectance *= color;
+      coord=restPoint;
+      kind=finishId;
+    #else
+      coord=position;
+      kind=finishKind;
     #endif
     gl_Position = projectionMatrix * viewMatrix * world;
   }
@@ -25,17 +36,14 @@ const fragment = `
   precision highp sampler3D;
   uniform sampler3D volume;
   uniform vec3 dimensions;
-  uniform float metal, roughness, seed;
+  uniform float metal, roughness;
+  uniform sampler3D blocks;
   uniform bool hasBed;
-  varying vec3 hit, shadingNormal, reflectance;
+  varying vec3 hit, shadingNormal, reflectance, coord;
+  varying float kind;
 
-  // Stratify the sampled light and bounce directions over neighbouring pixels.
-  float random(inout vec2 uv) {
-    uv += vec2(19.19,3.31);
-    vec3 h = fract(uv.xyx*vec3(.1031,.1030,.0973));
-    h += dot(h,h.yzx+33.33);
-    return fract((h.x+h.y)*h.z);
-  }
+  ${blueGLSL}
+  ${finishGLSL}
   vec3 sky(vec3 d) {
     float a = clamp(d.z*.55+.48,0.,1.);
     vec3 studio = mix(vec3(.14,.155,.19),vec3(.96,.98,1.),a);
@@ -50,11 +58,19 @@ const fragment = `
     vec3 lo = min(-q/(d+1e-7),(dimensions-q)/(d+1e-7));
     float start = max(0.,max(lo.x,max(lo.y,lo.z)));
     q += d*start;
-    for (int i=0;i<44;i++) {
+    vec3 stepSide=step(vec3(0.),d), inv=1./(d+1e-8);
+    for (int i=0;i<34;i++) {
       if (any(lessThan(q,vec3(0.))) || any(greaterThanEqual(q,dimensions))) break;
+      // Jump to the next block boundary across empty 4 mm cells.
+      ivec3 cell=ivec3(q)>>ivec3(2);
+      if(texelFetch(blocks,cell,0).r==0.){
+        vec3 dist=((vec3(cell)+stepSide)*4.-q)*inv;
+        q+=d*(max(0.,min(dist.x,min(dist.y,dist.z)))+.015);
+        continue;
+      }
       float r = texelFetch(volume,ivec3(q),0).r;
       if (r>0.) return r;
-      q += d*(i<14 ? .91 : 1.35);
+      q += d*.91;
     }
     if (hasBed && d.z<-.0001 && p.z>0.) {
       vec2 onBed = abs(p.xy-d.xy*p.z/d.z);
@@ -68,25 +84,31 @@ const fragment = `
     vec3 eye = vec3(cameraPosition.x,-cameraPosition.z,cameraPosition.y);
     vec3 v = normalize(eye-hit);
     if(dot(v,n)<0.) n=-n;
-    vec2 uv=gl_FragCoord.xy+seed*vec2(5.41,7.63);
+    vec4 lens=sample4(ivec2(0));
+    vec3 baseColor=reflectance;
+    float gloss=roughness, m=metal;
+    vec3 grain=coat(coord,int(floor(kind+.5)),baseColor,gloss,m);
+    n=normalize(n+grain);
     vec3 origin=hit+n*1.32;
-    vec3 light=normalize(vec3(-110.+(random(uv)-.5)*54.,145.+(random(uv)-.5)*72.,214.)-hit);
+    vec3 light=normalize(vec3(-110.+(lens.x-.5)*54.,145.+(lens.y-.5)*72.,214.)-hit);
     float lambert=max(0.,dot(n,light));
-    float visibility=castRay(origin,light)>0. ? .17 : 1.;
-    float shine = pow(max(0.,dot(n,normalize(light+v))),mix(92.,9.,roughness));
-    vec3 direct=(reflectance*lambert*1.12+vec3(shine*(.085+.52*metal)))*visibility;
-    float a=6.2831853*random(uv), z=2.*random(uv)-1.;
+    float visibility=(lambert<=0. || castRay(origin,light)>0.) ? .24 : 1.;
+    float shine = pow(max(0.,dot(n,normalize(light+v))),mix(92.,9.,gloss));
+    vec3 direct=(baseColor*lambert*1.12+vec3(shine*(.085+.52*m)))*visibility;
+    float a=6.2831853*lens.z, z=2.*lens.w-1.;
     vec3 u=vec3(sqrt(max(0.,1.-z*z))*vec2(cos(a),sin(a)),z);
     // Cosine-weighted diffuse bounce or a rough specular bounce for steel.
     vec3 bounce=normalize(n+u);
     vec3 mirror=reflect(-v,n);
-    if (metal>.25) bounce=normalize(mirror+roughness*roughness*u);
+    if (m>.25) bounce=normalize(mirror+gloss*gloss*u);
     float albedo=castRay(origin,bounce);
     vec3 incoming=albedo>0. ? vec3(albedo*.65) : sky(bounce);
-    vec3 indirect=reflectance*incoming;
+    incoming=mix(sky(mirror)*.65,incoming,.56);
+    vec3 indirect=baseColor*incoming;
     vec3 rim=vec3(pow(1.-max(0.,dot(n,v)),4.)*.085);
-    vec3 shaded=reflectance*.27+direct+indirect*.34+rim;
-    shaded=mix(shaded, incoming*(.55+metal*.22)+direct*.28+rim,metal);
+    vec3 shaded=baseColor*.20+direct+indirect*.26+rim;
+    shaded=mix(shaded, incoming*(.50+m*.17)+direct*.32+rim,m);
+    shaded+=ribbon(mirror,gloss)*(.052+.18*m);
     gl_FragColor=vec4(shaded,1.);
     #include <colorspace_fragment>
   }
@@ -148,14 +170,15 @@ function contact(grid,test,frame,scale) {
 
 // Canvas-only browsers sample the same volume at vertices. This avoids
 // requiring a WebGL context just to see indirect lighting during playback.
-function software(mesh,grid,frame) {
+function software(mesh,grid,seed) {
   const {position,normal,color}=mesh.geometry.attributes;
   const p=position.array, n=normal.array;
   const original=mesh.userData.unlit;
   if (!original) return;
   for(let i=0;i<p.length;i+=3) {
-    const angle=(i*2.39996+frame*.62)%6.28318;
-    const h=2*((i*.61803)%1)-1, r=Math.sqrt(1-h*h);
+    const uv=4*(((seed+Math.floor(p[i]*6))&63)+64*(((seed>>>6)+Math.floor((p[i+1]+p[i+2])*6))&63));
+    const angle=(blue[uv]+.5)*.0245436926;
+    const h=(blue[uv+1]+.5)/128-1, r=Math.sqrt(1-h*h);
     const dx=n[i]+r*Math.cos(angle),dy=n[i+1]+r*Math.sin(angle),dz=n[i+2]+h;
     const length=Math.sqrt(dx*dx+dy*dy+dz*dz)||1;
     let multiplier=1.08+dz/length*.18;
@@ -181,7 +204,22 @@ export class LiveLight {
     this.gpu=!!stage.renderer.isWebGLRenderer && !emulated;
     this.grid=new Uint8Array(PLANE*NZ);
     this.materials=new Map();
-    this.seed={value:0};
+    this.tile=blueTile(THREE);
+    this.offset={value:new THREE.Vector2()};
+    this.stage=stage;
+    this.cells=new Uint8Array(this.grid.length/64);
+    this.blocks=new THREE.Data3DTexture(this.cells,NX/4,NY/4,NZ/4);
+    this.blocks.format=THREE.RedFormat;
+    this.blocks.minFilter=this.blocks.magFilter=THREE.NearestFilter;
+    this.blocks.unpackAlignment=1;
+    this.beforeDraw=()=>{
+      stage.camera.updateMatrixWorld();
+      const key=viewSeed(stage.camera.matrixWorld.elements,this.value);
+      if (this.key===key) return;
+      this.key=key;
+      this.offset.value.set(key&63,(key>>>6)&63);
+      if(this.softwareMesh)software(this.softwareMesh,this.grid,key);
+    };
     this.hasBed={value:true};
     this.texture=new THREE.Data3DTexture(this.grid,NX,NY,NZ);
     this.texture.format=THREE.RedFormat;
@@ -194,9 +232,10 @@ export class LiveLight {
     const shader=new THREE.ShaderMaterial({
       vertexShader:vertex,fragmentShader:fragment, vertexColors:mat.vertexColors,side:mat.side,
       uniforms:{
-        base:{value:mat.color},volume:{value:this.texture},
+        finishKind:{value:mat.metalness<.25 ? 5 : 12},base:{value:mat.color},volume:{value:this.texture},
         dimensions:{value:new THREE.Vector3(NX,NY,NZ)},
-        seed:this.seed,hasBed:this.hasBed,metal:{value:mat.metalness},roughness:{value:mat.roughness},
+        blocks:{value:this.blocks},ranks:{value:this.tile},tileOffset:this.offset,passIndex:{value:0},
+        hasBed:this.hasBed,metal:{value:mat.metalness},roughness:{value:mat.roughness},
       },
     });
     mesh.userData.originalMaterial=mat;
@@ -208,10 +247,21 @@ export class LiveLight {
     this.grid.fill(0);
     raster(this.grid,mesh.geometry);
     if (rig.visible) contact(this.grid,test,value,scale);
-    this.seed.value=value;
+    this.stage.beforePlayback=this.beforeDraw;
+    this.value=value;
+    this.key=null;
     this.hasBed.value=rig.visible;
     if (this.gpu) {
-      this.texture.needsUpdate=true;
+      const cells=this.cells,grid=this.grid;
+      cells.fill(0);
+      for(let z=0,k=0;z<NZ;z++)for(let y=0;y<NY;y++){
+        const offset=(z>>2)*(PLANE>>4)+(y>>2)*(NX>>2);
+        for(let x=0;x<NX;x+=4,k+=4) {
+          if(grid[k]|grid[k+1]|grid[k+2]|grid[k+3])cells[offset+(x>>2)]=255;
+        }
+      }
+      this.uploaded=true;
+      this.blocks.needsUpdate=this.texture.needsUpdate=true;
       root.traverseVisible(o=>{if (o.isMesh) this.shade(o);});
     } else {
       this.restoreSoftware();
@@ -220,7 +270,7 @@ export class LiveLight {
       if (!this.buffer || this.buffer.length!==attr.array.length) this.buffer=new Float32Array(attr.array.length);
       this.buffer.set(attr.array);
       mesh.userData.unlit=this.buffer;
-      software(mesh,this.grid,value);
+
     }
   }
   restoreSoftware(){
@@ -239,6 +289,13 @@ export class LiveLight {
       material.dispose();
     }
     this.materials.clear();
-    if (this.texture.version>0) this.texture.dispose();
+    if(this.stage.beforePlayback===this.beforeDraw)this.stage.beforePlayback=null;
+    if(this.texture.version>0 && this.uploaded) {
+      this.uploaded=false;
+      this.texture.dispose();
+      this.blocks.dispose();
+      this.tile.dispose();
+      this.tile.needsUpdate=true;
+    }
   }
 }
