@@ -2,9 +2,9 @@
 // three plain-words filters for what a file contains, and sorting by name, size or weight.
 // The page state lives in the address (?q=&brand=&show=&sort=&view=) so a view can be shared.
 
-import './site.js?v=mv44';
+import './site.js?v=mv45';
 import { loadCatalog, fetchOptional, url, fmt, h, $, foldWords, matchWords } from './data.js';
-import { KINDS, KIND_ORDER, kindOf, kindLine, displayName, productName, labelText } from './plain.js?v=mv43';
+import { KINDS, KIND_ORDER, kindOf, kindLine, displayName, productName, labelText } from './plain.js?v=mv45';
 
 const SORTS = {
   name: { label: 'Name A–Z' },
@@ -20,7 +20,7 @@ const state = {
   q: params.get('q') || '',
   brand: params.get('brand') || '',
   show: KIND_ORDER.includes(params.get('show')) || params.get('show') === 'tested' ? params.get('show') : '',
-  sort: params.get('sort') in SORTS ? params.get('sort') : 'name',
+  sort: Object.hasOwn(SORTS, params.get('sort')) ? params.get('sort') : 'name',
   view: params.get('view') === 'list' ? 'list' : 'grid',
 };
 
@@ -40,12 +40,15 @@ start().catch((error) => {
 });
 
 async function start() {
-  const [catalog, sims] = await Promise.all([loadCatalog(), fetchOptional('sim/index.json', { models: {} })]);
+  const [catalog, sims] = await Promise.all([loadCatalog(), fetchOptional('sim/index.json?v=mv45', { models: {} })]);
   models = catalog.models.map((model) => {
     const { name, qualifier } = displayName(model);
     return { ...model, short: name, qualifier, kind: kindOf(model).key, hay: foldWords(`${model.source} ${(model.otherSources || []).join(' ')} ${model.otherSources?.some(id => !id.startsWith('official-') && !id.startsWith('fmm-scan-')) ? 'EloShapes' : ''} ${kindOf(model).key === 'board' ? 'PCB circuit board assembly' : ''} ${model.screwStatus === 'present_geometry' ? 'screw screws' : ''} ${model.brand} ${model.name} ${model.id} ${[...(model.catalogAliases || []), ...(model.aliases || [])].join(" ")}`) };
   });
-  tested = new Set(models.filter((model) => model.id in (sims.models || {}) || model.geometryId in (sims.models || {})).map((model) => model.id));
+  tested = new Set(models.filter(model => {
+    const test = sims.models?.[model.id] || sims.models?.[model.geometryId];
+    return test && (test.type !== 'replay' || test.id === model.id);
+  }).map((model) => model.id));
 
   // brand menu, with counts
   // Collapse spelling variants such as UNIUS and Unius into one menu option.
@@ -67,7 +70,8 @@ async function start() {
   const chip = (key, label, title) => h('button', {
     type: 'button', 'aria-pressed': 'false', dataset: { show: key }, title,
     onclick: () => { state.show = key; apply(); },
-  }, label);
+  }, ['board','parts','shape'].includes(key) ?
+    [h('span.filter-full',label), h('span.filter-brief',({board:'PCB',parts:'Parts',shape:'Exterior'})[key])] : label);
   els.chips.replaceChildren(...[
     chip('', 'All', 'All Models'),
     ...KIND_ORDER.map((key) => chip(key, KINDS[key].label, KINDS[key].sentence)),
@@ -121,6 +125,7 @@ function apply(push = true) {
 
   if (push) {
     const next = new URLSearchParams();
+    if (params.has('v')) next.set('v',params.get('v'));
     if (params.has('mark')) {
       next.set('mark', params.get('mark'));
       const mode = document.documentElement.dataset.theme;

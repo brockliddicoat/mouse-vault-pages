@@ -7,26 +7,26 @@
 <meta name="description" content="How to use the model viewer and interpret measurements, part names and stress simulations.">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="icon" href="assets/favicon.svg?v=mv44" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css?v=mv43">
-<link rel="stylesheet" href="assets/css/site.css?v=mv44">
+<link rel="icon" href="assets/favicon.svg?v=mv45" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css?v=mv45">
+<link rel="stylesheet" href="assets/css/site.css?v=mv45">
 <link rel="help" type="text/plain" href="llms.txt" title="Data Guide">
-<script type="module" src="assets/js/site.js?v=mv44"></script>
+<script type="module" src="assets/js/sources.js?v=mv45"></script>
+<script type="module" src="assets/js/source.js?v=mv45"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the Text</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="wordmark" href="index.html"><span class="brand-icon" data-mark="vault-door" aria-hidden="true"></span>Mouse Vault</a>
+    <a class="wordmark" href="index.html"><span class="brand-icon" data-mark="vault-door" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 64 64" focusable="false"><g fill="currentColor"><rect x="5" y="6" width="51" height="52" rx="12" fill="none" stroke="currentColor" stroke-width="5.5"/><rect x="53" y="15" width="9" height="12" rx="3"/><rect x="53" y="37" width="9" height="12" rx="3"/><path d="M29 13.584A13.5 13.5 0 0 0 17 27v10a13.5 13.5 0 0 0 27 0V27A13.5 13.5 0 0 0 32 13.584v7.35a2.8 2.8 0 0 1 1.3 2.366v4.9a2.8 2.8 0 1 1-5.6 0v-4.9a2.8 2.8 0 0 1 1.3-2.366Z"/></g></svg></span>Mouse Vault</a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a class="nav-home" href="index.html">Browse</a>
-      <a class="nav-sim" href="stress-demo.html">Simulations</a>
+      <a class="nav-sim" href="simulations.html">Simulations</a>
       <a href="collections/printables-755158.html">CAD Shapes</a>
       <a href="archive.html">Scan Archive</a>
-      <a href="sources.html">Sources</a>
       <a href="about.html" aria-current="page">About</a>
     </nav>
-    <a class="sim-shortcut" href="stress-demo.html">Simulations</a>
+    <a class="sim-shortcut" href="simulations.html">Simulations</a>
     <details class="appearance">
       <summary title="Theme" aria-label="Theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></summary>
       <div class="theme-switch" role="group" aria-label="Theme">
@@ -43,10 +43,15 @@
   <div class="wrap">
     <header class="page-head">
       <h1>About Mouse Vault</h1>
+      <nav class="guide-nav" aria-label="About Sections">
+        <a href="#guide">Model Guide</a>
+        <a href="#sources">Sources and Licences</a>
+        <a href="#code">Website Code</a>
+      </nav>
       <p class="lede">Mouse Vault collects scans, CAD files and measurements of computer mice. The library includes everything from a single exterior scan to assemblies with individual switches and screws.</p>
     </header>
 
-    <section class="section two-col">
+    <section class="section two-col" id="guide">
       <h2>Inside a Model</h2>
       <div class="prose">
         <p>To check how the side buttons sit against the board, for example, open a model with a PCB and move the <strong>Pull Apart</strong> slider. Select a part in the list to highlight it, or uncheck the box to hide it.</p>
@@ -67,7 +72,7 @@
       <h2>Downloads</h2>
       <div class="prose">
         <p>Each model has its own STL or STEP download. If several scans exist, you’ll find the alternatives under <strong>Other Versions</strong>. Each one lists its source, triangle count and length.</p>
-        <p>The full download includes any parts you’ve hidden. The <strong>Files</strong> tab also offers the viewer GLB and individual surfaces as STL files.</p>
+        <p>The full download includes any parts you’ve hidden. The <strong>Files</strong> tab also offers the viewer GLB and individual surfaces as STL files, along with the model report and available drawing data.</p>
       </div>
     </section>
 
@@ -80,29 +85,143 @@
     </section>
 
     <section class="section two-col">
-      <h2>Stress Tests</h2>
+      <h2>Simulations</h2>
       <div class="prose">
-        <p>The stress simulator estimates how far a part bends under load and where it might fail. The estimates depend on the mesh and assumed material properties. The demo uses sample data for a test piece.</p>
-        <p><a href="stress-demo.html">Open Structural Simulations</a></p>
+        <p>Watch a palm press or side squeeze on the <a href="simulations.html">simulation page</a>. The replays use calculated displacements and assumed materials. No physical breaking force was measured.</p>
+        <p>The <a href="trial.html">Keychron G2 trial</a> stopped during meshing. The <a href="stress-demo.html">sample arch</a> uses fictional values.</p>
       </div>
-    </section>
-
-    <section class="section two-col">
-      <h2>More</h2>
-      <ul class="rows">
-        <li><span><a href="materials.html">Shell Materials</a><span class="row-sub">Material specifications and sources.</span></span></li>
-        <li><span><a href="priorities.html">Shortlist</a><span class="row-sub">Rank models for future testing.</span></span></li>
-        <li><span><a href="trial.html">Keychron G2 Trial</a><span class="row-sub">Notes from preparing a CAD assembly for testing.</span></span></li>
-        <li><span><a href="collections/printables-755158.html">CAD Shapes</a><span class="row-sub">Seven mouse shapes as editable STEP and Fusion 360 files.</span></span></li>
-        <li><span><a href="source.html">Website Code</a><span class="row-sub">Run a local copy or edit the site.</span></span></li>
-        <li><span><a href="llms.txt">Data Guide</a><span class="row-sub">File formats and <a href="agent/index.md">Model Reports</a>.</span></span></li>
-      </ul>
     </section>
 
     <section class="section two-col">
       <h2>Privacy</h2>
       <div class="prose">
         <p>Mouse Vault keeps your theme and shortlist in this browser. The site has no accounts, ads or tracking scripts.</p>
+      </div>
+    </section>
+    <h2 class="guide-heading" id="sources">Sources and Licences</h2>
+    <section class="section two-col">
+      <h2>Using the Files</h2>
+      <div class="prose">
+        <p>Each 3D model belongs to its creator. Converting it to STL or separating the parts leaves the original rights in place. Check the source terms before reusing or sharing a file.</p>
+        <p>Look for the source in the model’s <strong>About</strong> tab or under <code>sourceUrl</code> in <a href="catalog.json">catalog.json</a>.</p>
+        <p>The MIT licence applies only to the website code.</p>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>Model Sources</h2>
+      <div class="stack-lg">
+        <ul class="rows" id="source-list">
+          <li><span>The list of sources is read from <a href="catalog.json">catalog.json</a>.<span class="row-sub">It needs JavaScript. The file itself lists the source of every model.</span></span></li>
+        </ul>
+        <p class="note">Manufacturer files come directly from the brand. Files from EloShapes and FindMyMouse follow the terms of each site.</p>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>Special Terms</h2>
+      <div class="prose">
+        <h3>Keychron</h3>
+        <p>Keychron publishes its hardware designs under its own Source-Available Licence. You may view, study and change the files for personal or educational use, and share the unchanged originals with the licence included. You may not use them commercially (original compatible accessories are the one exception) or make and sell mice from them. The models here are conversions of those files and are not endorsed by Keychron. Read the <a href="licenses/LICENSE-Keychron.txt">full Keychron licence</a> for details.</p>
+        <h3>FindMyMouse Models</h3>
+        <p>FindMyMouse provides exterior scans and assemblies with circuit boards. Read the <a href="MODEL-NOTICES.txt">model notices</a> and check the original terms before sharing a file.</p>
+        <h3>CAD Shapes</h3>
+        <p>The <a href="collections/printables-755158.html">seven mouse shapes</a> are by TomHoyleDesign, shared under Creative Commons Attribution 4.0. Keep the <a href="cad/printables-755158/CREDIT-AND-LICENSE.txt">credit and licence</a> with any copy.</p>
+        <h3>Archived Scans</h3>
+        <p>The <a href="archive.html">scan archive</a> has individual downloads. The text archive under <a href="agent/scans/index.md">agent/scans</a> describes outside-shape scans that are not in the library above. Some carry Creative Commons licences that ask for credit and for sharing under the same terms. The details for each are in the <a href="MODEL-NOTICES.txt">model notices</a>.</p>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>Licence Texts</h2>
+      <ul class="rows">
+        <li><span><a href="MODEL-NOTICES.txt">Model and Third-Party Notices</a><span class="row-sub">Rights, credits and terms for the models. The text is also shown in full below.</span></span><span class="row-end">Text</span></li>
+        <li><span><a href="WEBSITE-LICENSE.txt">Website Licence</a><span class="row-sub">MIT. Covers this site’s own pages, styles, scripts and tools.</span></span><span class="row-end">MIT</span></li>
+        <li><span><a href="licenses/LICENSE-Keychron.txt">Keychron Source-Available Licence</a><span class="row-sub">For every model that came from Keychron’s hardware design files.</span></span><span class="row-end">Source-Available</span></li>
+        <li><span><a href="cad/printables-755158/CREDIT-AND-LICENSE.txt">CAD Credits and Licence</a><span class="row-sub">TomHoyleDesign, Printables 755158.</span></span><span class="row-end">CC BY 4.0</span></li>
+        <li><span><a href="assets/fonts/Inter-LICENSE.txt">Inter</a><span class="row-sub">Variable typeface by Rasmus Andersson and the Inter Project Authors.</span></span><span class="row-end">SIL OFL 1.1</span></li>
+        <li><span><a href="vendor/LICENSE-three.txt">three.js</a><span class="row-sub">The 3D drawing library the viewer is built on.</span></span><span class="row-end">MIT</span></li>
+        <li><span><a href="vendor/draco/LICENSE-draco.txt">Draco</a><span class="row-sub">Unpacks the compressed 3D files.</span></span><span class="row-end">Apache 2.0</span></li>
+      </ul>
+    </section>
+
+    <section class="section two-col">
+      <h2>Measurements and Materials</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Sizes</strong> come from the bounding box of each 3D file.</li>
+          <li><strong>Weights</strong> come from EloShapes. Mice without a matching listing have no weight recorded in <a href="library-specs.json">library-specs.json</a>.</li>
+          <li><strong>Shell Materials</strong> come from manufacturers and retailers. Check the source for each entry in <a href="materials.html">shell materials</a>.</li>
+          <li><strong>Material Numbers Used for Stress Tests</strong> (stiffness, strength, density) each name their source in <a href="sim/materials.json">sim/materials.json</a>. They are typical values, not measurements of the plastic in any one mouse.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="notices">
+      <div class="section-head"><h2>Model Notices</h2><a class="small" href="MODEL-NOTICES.txt">Open as a Text File</a></div>
+      <pre class="notice-text" id="notice-text" tabindex="0">The notices are in MODEL-NOTICES.txt. Follow the link above to read them.</pre>
+    </section>
+    <h2 class="guide-heading" id="code">Website Code</h2>
+    <section class="section two-col">
+      <h2>How It Is Built</h2>
+      <div class="stack-lg">
+        <div class="prose">
+          <p>The pages use HTML, CSS and JavaScript modules. Relative links let you serve the site from a subfolder.</p>
+        </div>
+        <ul class="rows">
+          <li><span><a href="index.html">index.html</a><span class="row-sub">Model Browser Script <a href="assets/js/library.js">assets/js/library.js</a></span></span></li>
+          <li><span><a href="mouse.html?id=g-wolves-hts-plus-8k">mouse.html</a><span class="row-sub">3D Viewer, Parts and Stress Simulation Scripts <a href="assets/js/mouse.js">mouse.js</a>, <a href="assets/js/viewer.js">viewer.js</a>, <a href="assets/js/stage.js">stage.js</a>, <a href="assets/js/stress.js">stress.js</a>, <a href="assets/js/stress-math.js">stress-math.js</a></span></span></li>
+          <li><span><a href="assets/css/tokens.css">assets/css/tokens.css</a> and <a href="assets/css/site.css">site.css</a><span class="row-sub">Shared colours, typography and layout.</span></span></li>
+          <li><span><a href="assets/js/data.js">assets/js/data.js</a> and <a href="assets/js/plain.js">plain.js</a><span class="row-sub">Data loading and display labels.</span></span></li>
+          <li><span><a href="parts-core.js">parts-core.js</a><span class="row-sub">Splits a model into separate part files in the browser.</span></span></li>
+          <li><span><a href="catalog.json">catalog.json</a><span class="row-sub">The list of models every page reads. The <a href="archive.json">archive</a> lists additional models.</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>Run It Yourself</h2>
+      <div class="prose">
+        <ol>
+          <li>Get a copy of the folder this site is published from.</li>
+          <li>In that folder, start any static file server. For Python, run the following command.</li>
+        </ol>
+        <pre class="codeblock">python -m http.server 8000
+# then open http://localhost:8000</pre>
+        <p>Edit a file, reload the page, and the change is there. Browsers block modules and data requests if you open HTML files directly from disk.</p>
+        <h3>Tools</h3>
+        <p>The maintainer uses these scripts to prepare the library. They are kept separately from the published files.</p>
+        <ul>
+          <li><code>build_static_pages.py</code> writes the sitemap and model guide from the catalogue.</li>
+          <li><code>make_thumbnails.py</code> renders the small grey picture of each model.</li>
+          <li><code>build_site_data.py</code> writes the small index files the pages read.</li>
+          <li><code>build_sim_index.py</code> checks stress-test results and registers them so the Simulation tab can find them.</li>
+          <li><code>site_chrome.py</code> keeps the header and footer the same in every page.</li>
+          <li><code>prepare_downloads.py</code> links model sources and checks each STEP archive.</li>
+          <li><code>build_pages.py</code> prepares a compact static copy for GitHub Pages.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>Model Data</h2>
+      <div class="prose">
+        <p>The <a href="llms.txt">data guide</a> describes the file layout. The <a href="agent/index.md">report index</a> links to measurements, part lists and model notes in plain text.</p>
+        <pre class="codeblock" id="report-index">agent/index.md</pre>
+        <p><button class="btn" type="button" id="copy-index" hidden>Copy Index Link</button></p>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <h2>GitHub Source</h2>
+      <div class="stack-lg">
+        <div class="prose">
+          <p>Download the published files from GitHub to run a local copy.</p>
+        </div>
+        <ul class="rows">
+          <li><span><a href="https://github.com/brockliddicoat/mouse-vault-pages">Mouse Vault on GitHub</a><span class="row-sub">Website Files and Models</span></span></li>
+          <li><span><a href="archive.json">Archive Catalogue</a><span class="row-sub">Additional Models and Source Versions</span></span></li>
+        </ul>
       </div>
     </section>
   </div>
@@ -112,8 +231,8 @@
   <div class="wrap">
     <div>
       <nav aria-label="More">
-        <a href="stress-demo.html">Structural Simulations</a>
-        <a href="sources.html">Sources and Licences</a>
+        <a href="simulations.html">Structural Simulations</a>
+        <a href="about.html#sources">Sources and Licences</a>
         <a href="materials.html">Shell Materials</a>
         <a href="priorities.html">Shortlist</a>
         <a href="archive.html">Scan Archive</a>

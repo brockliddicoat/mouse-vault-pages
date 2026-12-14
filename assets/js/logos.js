@@ -1,13 +1,14 @@
-import { applyTheme, copyText } from './site.js?v=mv44';
+import { applyTheme, copyText } from './site.js?v=mv45';
 
 const designs = ['click-lock', 'vault-dial', 'vault-door', 'keyhole', 'cursor-lock', 'safe-wheel'];
 const gallery = document.querySelector('.logo-grid');
 const mark = document.querySelector('.site-head .wordmark .brand-icon');
 const defaultMark = mark.dataset.mark;
+const inlineIcon = mark.firstElementChild;
 const icon = document.querySelector('link[rel="icon"]');
 const url = new URL(location.href);
 const library = document.querySelector('#logo-library');
-const source = id => new URL('../marks/' + id + '.svg?v=mv43', import.meta.url).href;
+const source = id => new URL('../marks/' + id + '.svg?v=mv45', import.meta.url).href;
 
 function drawMark(element) {
   element.style.setProperty('--mark', 'url("' + source(element.dataset.mark) + '")');
@@ -16,7 +17,13 @@ function drawMark(element) {
 function preview(id) {
   if (!designs.includes(id)) return;
   mark.dataset.mark = id;
-  drawMark(mark);
+  if (id === defaultMark) {
+    mark.replaceChildren(inlineIcon);
+    mark.style.removeProperty('--mark');
+  } else {
+    mark.replaceChildren();
+    drawMark(mark);
+  }
   icon.href = source(id);
   if (!gallery) return;
   for (const button of gallery.querySelectorAll('[data-option]')) {

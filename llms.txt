@@ -1,6 +1,6 @@
 # Mouse Vault: 3D models of computer mice, inside and out
 
-Mouse Vault is a static website built for GitHub Pages. Models retain their original rights. See MODEL-NOTICES.txt, sources.html and WEBSITE-LICENSE.txt.
+Mouse Vault is a static website built for GitHub Pages. Models retain their original rights. See MODEL-NOTICES.txt, about.html#sources and WEBSITE-LICENSE.txt.
 
 Every path in this guide is relative to the folder this file is in. The site can be published under a sub-path (for example https://NAME.github.io/mouse-vault/), so resolve each path against the address of this file, never against the host root. A path that starts with "/" is wrong here.
 
@@ -47,16 +47,17 @@ In the GLB files Y is the vertical axis, X is the width and Z runs along the len
 
 ## Pages for people
 These need JavaScript unless stated.
-- index.html: the library. Search, brand, what is in the file, sort by size or weight. Filters live in the address: index.html?q=WORDS&brand=BRAND&show=board|parts|shape&sort=name|longest|shortest|widest|lightest|heaviest&view=grid|list
-- mouse.html?id=MODEL_ID: one mouse. 3D view, cut through it, pull it apart, part list. Its tabs have addresses: #view, #stress, #files, #about, #ai. Example: mouse.html?id=findmymouse-pwnage-trinity-detailed
+- index.html: the library. Search, brand, what is in the file, sort by size or weight. Filters live in the address: index.html?q=WORDS&brand=BRAND&show=board|parts|shape|tested&sort=name|longest|shortest|widest|lightest|heaviest&view=grid|list
+- mouse.html?id=MODEL_ID: one mouse. 3D view, cut through it, pull it apart, part list. Its tabs have addresses: #view, #stress, #files, #about. Reports and data are under #files. Older #ai links still work. Example: mouse.html?id=findmymouse-pwnage-trinity-detailed
 - A model page offers its complete STL or original STEP package. When several versions are available, the otherSources field lists their exact IDs. Resolve IDs in catalog.json and archive.json before considering aliases.
-- sources.html: where the models come from and what you may do with them. MODEL-NOTICES.txt in full.
+- about.html#sources: where the models come from and what you may do with them. MODEL-NOTICES.txt in full.
 - materials.html: shell materials and how each one is known.
 - priorities.html: a shortlist a visitor can make. It is kept in that visitor's browser; nothing is sent anywhere.
 - trial.html: one early stress trial, kept as a record. It is not validated.
+- simulations.html?model=MODEL_ID opens that mouse's press and grip recordings. G-Wolves HTS Plus 8K also has &test=press and &test=pistons for the two fracture runs.
 - stress-demo.html: the stress view on a made-up test piece. Demo data, not a mouse.
 - collections/printables-755158.html: seven outside-shape CAD forms.
-- about.html and source.html: what the site is, how it is built and how to change it.
+- about.html#code: what the site is, how it is built and how to change it.
 
 ## Assembly category rules
 - full: fully complete assembly. Every required modelled part is positively verified present, including the PCB and every screw. Current count: 0.
@@ -75,9 +76,11 @@ On mouse.html?id=MODEL_ID#files, choose the parts ZIP for separate millimetre ST
 Use download.url for a native file. When download.generated is true, the page builds a binary STL with assets/js/stl.js from the intact scene, including hidden parts. The file is in millimetres with Z up.
 
 ## Stress tests
-No mouse has a published stress test yet: sim/index.json has an empty "models" object. Do not report a breaking force, a stress or a safety figure for any mouse from this site.
+Recorded simulations cover 14 geometries. Use the Simulation tab or simulations.html. These calculations depend on assumed materials, contacts and mesh resolution. Never treat them as measured strength, safety ratings or physical test results.
 - sim/_demo/ is a made-up test piece (an arch on a plate), not a mouse. It exists to show the page working at stress-demo.html. Never quote its numbers as a result.
-- A real test for a mouse will live at sim/ID/manifest.json with binary fields beside it, and is listed in sim/index.json. tools/build_sim_index.py checks a folder and adds it to that index.
+- Look up the geometry ID in sim/index.json. Entries with type replay have sim/replays/GEOMETRY_ID/run.json. Use the entry's id to identify the exact catalogue model studied. Other entries use sim/ID/manifest.json.
+- A null limit means no usable load prediction. Always include the note for that case. Linear studies stop at the estimated limit. Fracture studies use a different setup and the motion beyond the first crack is illustrative.
+- Original renders in sim/renders are archived pictures. The board layouts, materials and finishes in those pictures are illustrative.
 - Materials are named by the ids in sim/materials.json. Its numbers are typical values for a kind of material, not a tested grade of any maker's part.
 
 ## Addresses from the earlier version
@@ -89,11 +92,11 @@ The hosted site serves both the text API and static pages. Static copies can use
 - /ai/model/MODEL_ID/assembly.json and /component/... -> assemblies/GEOMETRY_ID.json.gz (find GEOMETRY_ID in catalog.json) and the files in agent/MODEL_ID/
 - Read the GLB at model.url for triangle data.
 - /ai/scans/ and /ai/scans/NAME -> agent/scans/index.md and agent/scans/NAME.md
-- /ai/source, /api/files -> the files themselves; source.html has the file map
+- /ai/source, /api/files -> the files themselves; about.html#code has the file map
 - /api/publish, /api/revision, /api/releases, /api/rollback and /editor (publishing keys) -> gone. There is no publishing API and no write access through this site.
 
 ## Change this website
-The site is plain HTML, CSS and JavaScript modules with no build step. Edit the files and serve the folder with any static file server, for example: python -m http.server 8000. source.html has the file map. Every address inside the site must stay relative, because the site is published under a sub-path.
+The site is plain HTML, CSS and JavaScript modules with no build step. Edit the files and serve the folder with any static file server, for example: python -m http.server 8000. about.html#code has the file map. Every address inside the site must stay relative, because the site is published under a sub-path.
 - tools/build_static_pages.py: writes sitemap.xml, robots.txt and this file from catalog.json and agent-updates.json. Run it after the catalogue changes.
 - tools/site_chrome.py: keeps the header and footer the same on every page.
 - tools/make_thumbnails.py, tools/build_site_data.py, tools/build_sim_index.py: thumbnails, agent-files.json and library-specs.json, and the stress-test index.

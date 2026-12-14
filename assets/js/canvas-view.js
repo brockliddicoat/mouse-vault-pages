@@ -50,7 +50,9 @@ export class CanvasView {
       if (Array.isArray(mesh.material)) {
         for (const group of geometry.groups) this.draw(geometry, materials[group.materialIndex], group.start, group.count);
       } else {
-        this.draw(geometry, mesh.material, 0, geometry.index?.count ?? geometry.attributes.position.count);
+        const {start, count} = geometry.drawRange;
+        const available = (geometry.index?.count ?? geometry.attributes.position.count) - start;
+        this.draw(geometry, mesh.material, start, Math.min(count, available));
       }
     });
     this.context.putImageData(this.frame, 0, 0);
@@ -91,6 +93,7 @@ export class CanvasView {
     if (!material?.visible) return;
     const {width, height, data} = this.frame, depth = this.depth, v = this.vertices;
     const index = geometry.index?.array, tex = this.texture(material.map);
+    const colors = material.vertexColors && geometry.attributes.color?.array;
     const color = material.color.getHex(), r = color >> 16, g = color >> 8 & 255, b = color & 255;
     for (let i = start; i + 2 < start + count; i += 3) {
       const a0 = (index ? index[i] : i)*stride, a1 = (index ? index[i+1] : i+1)*stride, a2 = (index ? index[i+2] : i+2)*stride;
@@ -115,6 +118,12 @@ export class CanvasView {
           depth[p] = q;
           const shade = (l0*v[a0+3] + l1*v[a1+3] + l2*v[a2+3])/q;
           let red = r, green = g, blue = b;
+          if (colors) {
+            const u = 3*a0/stride, v1 = 3*a1/stride, w = 3*a2/stride;
+            red *= Math.sqrt(l0*colors[u]+l1*colors[v1]+l2*colors[w]);
+            green *= Math.sqrt(l0*colors[u+1]+l1*colors[v1+1]+l2*colors[w+1]);
+            blue *= Math.sqrt(l0*colors[u+2]+l1*colors[v1+2]+l2*colors[w+2]);
+          }
           if (tex) {
             const u = (l0*v[a0+5]+l1*v[a1+5]+l2*v[a2+5])/q;
             const t = (l0*v[a0+6]+l1*v[a1+6]+l2*v[a2+6])/q;

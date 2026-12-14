@@ -1,11 +1,16 @@
-// One mouse: the 3D view and the five tabs (View, Stress, Files, About, Data).
+// One mouse: the 3D view and the tabs (View, Simulation, Files, About).
 // URL: mouse.html?id=<catalogue id>#<tab>
 
 import { loadCatalog, findModel, fetchOptional, url, fmt, h, $, $$, metric } from './data.js';
-import { kindOf, displayName, productName, labelText, boardWords, screwWords, roleWord, ROLE_ORDER, clean, words, shellEvidenceLine } from './plain.js?v=mv43';
-import { copyText, saveBlob, toast } from './site.js?v=mv43';
+import { kindOf, displayName, productName, labelText, boardWords, screwWords, roleWord, ROLE_ORDER, clean, words, shellEvidenceLine } from './plain.js?v=mv45';
+import { copyText, saveBlob, toast } from './site.js?v=mv45';
 
-const TABS = ['view', 'stress', 'files', 'about', 'ai'];
+const TABS = ['view', 'stress', 'files', 'about'];
+function requestedTab() {
+  const tab = location.hash.slice(1);
+  if (tab === 'ai' || tab === 'data') return 'files';
+  return TABS.includes(tab) ? tab : 'view';
+}
 const AUTO_SPLIT_LIMIT = 900_000; // triangles; larger models are split into parts only when asked
 
 const params = new URLSearchParams(location.search);
@@ -63,11 +68,10 @@ async function init() {
     state.detail = state.indexEntry?.detailUrl ? await fetchOptional(state.indexEntry.detailUrl) : null;
   });
 
-  side.then(() => { renderFacts(); renderFiles(); renderAbout(); renderAI(); });
-  renderFiles(); renderAbout(); renderAI();
+  side.then(() => { renderFacts(); renderFiles(); renderAbout(); });
+  renderFiles(); renderAbout();
 
-  const first = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'view';
-  showTab(first, false);
+  showTab(requestedTab(), false);
   await startStage(model, side);
 }
 
@@ -205,7 +209,7 @@ async function startStage(model, side) {
   text.textContent = `Loading Model, ${fmt.megabytes(model.bytes)}`;
   let modules;
   try {
-    modules = await Promise.all([import('./stage.js?v=mv43'), import('./viewer.js?v=mv43')]);
+    modules = await Promise.all([import('./stage.js?v=mv45'), import('./viewer.js?v=mv45')]);
     const [{ Stage, THREE, tokenColor }, { ModelView }] = modules;
     state.three = THREE;
     state.stage = new Stage(host);
@@ -233,6 +237,7 @@ async function startStage(model, side) {
     return;
   }
   load.classList.add('is-done');
+  if (state.tab === 'stress' && state.stressStatus === 'ready') state.stress.show();
   state.view.onSelect = (id) => selectPart(id);
   bindViewControls();
   await side.catch(() => {});
@@ -244,7 +249,7 @@ async function splitParts() {
   const lede = $('#parts-lede');
   lede.textContent = 'Loading Parts…';
   try {
-    const { candidatesFrom } = await import('./viewer.js?v=mv43');
+    const { candidatesFrom } = await import('./viewer.js?v=mv45');
     const names = (state.agentFiles?.files || []).map(([name]) => name).filter((name) => /^parts-\d+\.json(?:\.gz)?$/.test(name)).slice(0, 4);
     const files = await Promise.all(names.map((name) => fetchOptional(`agent/${state.model.id}/${name}`)));
     state.parts = await state.view.buildParts(state.detail, state.shell, candidatesFrom(files));
@@ -272,8 +277,8 @@ function bindTabs() {
     });
   }
   window.addEventListener('hashchange', () => {
-    const tab = location.hash.slice(1);
-    if (TABS.includes(tab) && tab !== state.tab) showTab(tab, false);
+    const tab = requestedTab();
+    if (tab !== state.tab) showTab(tab, false);
   });
 }
 
@@ -492,7 +497,7 @@ async function openStress() {
     state.stressStatus = 'loading';
     host.replaceChildren(h('p.panel-lede', 'Looking for a Stress Test of This Model…'));
     try {
-      const { findSimulation, StressPanel } = await import('./stress.js?v=mv43');
+      const { findSimulation, StressPanel } = await import('./stress.js?v=mv45');
       const found = await findSimulation(state.model);
       // Trial notes and demo links do not depend on decoding a large mesh.
       if (found) await stageReady;
@@ -500,7 +505,8 @@ async function openStress() {
         state.stressStatus = 'none';
         renderNoStress(host, !!found);
       } else {
-        const panel = new StressPanel({ stage: state.stage, host, overlay: $('#stage-overlay'), legendHost: $('#stage-legend') });
+        const Panel = found.replay ? (await import('./replay.js?v=mv45')).ReplayPanel : StressPanel;
+        const panel = new Panel({ stage: state.stage, host, overlay: $('#stage-overlay'), legendHost: $('#stage-legend') });
         await panel.open(found);
         state.stress = panel;
         state.stressStatus = 'ready';
@@ -515,8 +521,11 @@ async function openStress() {
     state.view?.select(null);
     state.view?.setVisible(false);
     state.stress.show();
-    $('#stage-badge').hidden = false;
-    $('#stage-badge').replaceChildren(h('span.flag', 'Stress Test'));
+    if (!$('#stage-load').classList.contains('is-done')) $('#stage-load').classList.add('is-done');
+    $('#stage-badge').hidden = true;
+    if (location.hash === '#stress' && window.matchMedia('(max-width: 63.99rem)').matches) {
+      $('#stage').scrollIntoView({block:'start'});
+    }
   }
 }
 
@@ -541,7 +550,7 @@ function renderNoStress(host, foundButNo3D) {
     h('p.panel-lede', foundButNo3D ? 'The results for this model require a working 3D view.' : why),
     h('div.btn-row',
       g2 && !foundButNo3D ? h('a.btn.btn-primary', { href: url('trial.html') }, 'Keychron G2 Trial') : null,
-      h('a.btn', { href: url('stress-demo.html') }, 'Simulation Demo'),
+      h('a.btn', { href: url('simulations.html') }, 'All Simulations'),
       h('a.btn.btn-quiet', { href: url('priorities.html') }, 'Testing Shortlist')),
   ));
 }
@@ -550,12 +559,12 @@ function renderNoStress(host, foundButNo3D) {
 function renderFiles() {
   const model = state.model;
   const host = $('#panel-files');
+  const report = url(model.agentReport || `agent/${model.id}.md`);
+  const files = state.agentFiles?.files || [];
   const fileName = model.url.split('/').pop();
   const status = h('p.small.muted', { 'aria-live': 'polite' });
   const zipButton = h('button.btn', { type: 'button', onclick: () => makeZip(zipButton, status) }, 'Download Parts (ZIP)');
-  const rows = [
-    h('li', h('span', h('a', { href: url(model.agentReport || `agent/${model.id}.md`) }, 'Text Report'), h('span.row-sub', 'Sizes, part list and notes as plain text.')), h('span.row-end', state.agentFiles?.report ? fmt.megabytes(state.agentFiles.report) : '')),
-  ];
+  const rows = [];
   if (state.indexEntry?.detailUrl) {
     rows.unshift(h('li', h('span', h('a', { href: url(state.indexEntry.detailUrl), download: '' }, 'Parts and Screws Record'), h('span.row-sub', 'Part, fastener and battery data.')), h('span.row-end', '.json.gz')));
   }
@@ -578,6 +587,17 @@ function renderFiles() {
       h('p', zipButton), status,
     ),
     h('section.block', h('h2', 'More Files'), h('ul.rows', rows)),
+    h('section.block.model-data',
+      h('h2', 'Model Data'),
+      h('div.btn-row',h('a.btn', {href:report}, 'Open Report'),
+        h('button.btn', {type:'button',onclick:() => copyText(report, 'Address Copied')}, 'Copy Report Link')),
+      files.length ? h('details.disc', {open:['#ai','#data'].includes(location.hash)},
+        h('summary','Drawings and Part Data'),h('ul.rows',files.map(([name,bytes]) =>
+          h('li',h('span',h('a',{href:url('agent/'+model.id+'/'+name)},labelText(dataName(name))),
+            h('span.row-sub.num',name)),h('span.row-end.num',fmt.megabytes(bytes)))))) : null,
+      h('div.simulation-links',h('a',{href:url('llms.txt')},'Data Guide'),
+        h('a',{href:url('agent/index.md')},'All Reports'),h('a',{href:url('catalog.json')},'Catalog JSON'))),
+
     h('section.block',
       h('h2', 'File Integrity'),
       h('p.panel-lede', 'SHA-256 checksum of the viewer GLB.'),
@@ -623,7 +643,7 @@ function renderAbout() {
       h('dl.facts',
         fact('Source', sourceLink),
         model.permissionBasis ? fact('Permission', clean(typeof model.permissionBasis === 'string' ? model.permissionBasis : JSON.stringify(model.permissionBasis))) : null,
-        fact('Rights', ['The 3D model belongs to its maker. It is shown here for study. ', h('a', { href: url('MODEL-NOTICES.txt') }, 'Model Notices'), ', ', h('a', { href: url('sources.html') }, 'Sources and Licences')]),
+        fact('Rights', ['The 3D model belongs to its maker. It is shown here for study. ', h('a', { href: url('MODEL-NOTICES.txt') }, 'Model Notices'), ', ', h('a', { href: url('about.html#sources') }, 'Sources and Licences')]),
       ),
     ),
   ];
@@ -650,8 +670,8 @@ function renderAbout() {
 const hostOf = (address) => { try { return new URL(address).hostname.replace(/^www\./, ''); } catch { return address; } };
 const flatten = (object) => Object.entries(object).map(([key, value]) => `${words(key)}: ${typeof value === 'object' && value !== null ? JSON.stringify(value) : value}`).join(', ');
 
-// ---------- For AI tab ----------
-const AI_NAMES = [
+// ---------- File labels ----------
+const DATA_NAMES = [
   [/^parts-(\d+)\.json$/, (m) => `Part list ${m[1]}, as data`],
   [/^parts-(\d+)\.md$/, (m) => `Part list ${m[1]}, as text`],
   [/^pcb\.json$/, () => 'Circuit board outline and holes'],
@@ -665,40 +685,11 @@ const AI_NAMES = [
   [/^depth-exterior-top\.json$/, () => 'Height map of the outside top'],
   [/^button-details\.json$/, () => 'Button details'],
 ];
-function aiName(file) {
+function dataName(file) {
   file = file.replace(/\.gz$/, '');
-  for (const [pattern, name] of AI_NAMES) {
+  for (const [pattern, name] of DATA_NAMES) {
     const match = file.match(pattern);
     if (match) return name(match);
   }
   return words(file.replace(/\.(json|md)$/, '').replaceAll('-', ' '));
-}
-
-function renderAI() {
-  const model = state.model;
-  const host = $('#panel-ai');
-  const report = url(model.agentReport || `agent/${model.id}.md`);
-  const files = state.agentFiles?.files || [];
-  host.replaceChildren(
-    h('section.block',
-      h('h2', 'Model Report'),
-      h('pre.codeblock', report),
-      h('div.btn-row',
-        h('button.btn', { type: 'button', onclick: () => copyText(report, 'Address Copied') }, 'Copy Link'),
-        h('a.btn', { href: report }, 'Open Report'),
-      ),
-    ),
-    files.length ? h('section.block',
-      h('h2', 'Files for This Model'),
-      h('ul.rows', files.map(([name, bytes]) => h('li', h('span', h('a', { href: url(`agent/${model.id}/${name}`) }, labelText(aiName(name))), h('span.row-sub.num', name)), h('span.row-end.num', fmt.megabytes(bytes))))),
-    ) : null,
-    h('section.block',
-      h('h2', 'Model Data'),
-      h('ul.rows',
-        h('li', h('span', h('a', { href: url('llms.txt') }, 'llms.txt'), h('span.row-sub', 'Guide to the catalogue and file formats.'))),
-        h('li', h('span', h('a', { href: url('agent/index.md') }, 'Index of All Reports'), h('span.row-sub', 'One line per model, with links.'))),
-        h('li', h('span', h('a', { href: url('catalog.json') }, 'catalog.json'), h('span.row-sub', 'Every model with sizes, sources and file addresses.'))),
-      ),
-    ),
-  );
 }

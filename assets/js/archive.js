@@ -1,5 +1,5 @@
-import './site.js?v=mv43';
-import { productName } from './plain.js?v=mv43';
+import './site.js?v=mv45';
+import { productName } from './plain.js?v=mv45';
 import { fetchJSON, h, $, url, foldWords, matchWords, fmt } from './data.js';
 
 const query = $('#q'), list = $('#archived'), more = $('#more');
@@ -26,7 +26,10 @@ fetchJSON('archive.json').then(({models}) => {
     const typed = foldWords(query.value);
     matches = models.filter(m => matchWords(m.words, typed));
     $('#count').textContent = fmt.int(matches.length) + (matches.length === 1 ? ' Entry' : ' Entries');
-    history.replaceState(null, '', query.value ? '?q=' + encodeURIComponent(query.value) : location.pathname);
+    const current = new URL(location.href);
+    if (query.value) current.searchParams.set('q', query.value);
+    else current.searchParams.delete('q');
+    history.replaceState(null, '', current);
     list.replaceChildren();
     showMore();
   }

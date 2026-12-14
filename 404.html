@@ -17,24 +17,23 @@
   a { color: inherit; }
   .wrap { max-width: 84rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
 </style>
-<link rel="icon" href="assets/favicon.svg?v=mv44" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css?v=mv43">
-<link rel="stylesheet" href="assets/css/site.css?v=mv44">
+<link rel="icon" href="assets/favicon.svg?v=mv45" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css?v=mv45">
+<link rel="stylesheet" href="assets/css/site.css?v=mv45">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the Text</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="wordmark" href="index.html"><span class="brand-icon" data-mark="vault-door" aria-hidden="true"></span>Mouse Vault</a>
+    <a class="wordmark" href="index.html"><span class="brand-icon" data-mark="vault-door" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 64 64" focusable="false"><g fill="currentColor"><rect x="5" y="6" width="51" height="52" rx="12" fill="none" stroke="currentColor" stroke-width="5.5"/><rect x="53" y="15" width="9" height="12" rx="3"/><rect x="53" y="37" width="9" height="12" rx="3"/><path d="M29 13.584A13.5 13.5 0 0 0 17 27v10a13.5 13.5 0 0 0 27 0V27A13.5 13.5 0 0 0 32 13.584v7.35a2.8 2.8 0 0 1 1.3 2.366v4.9a2.8 2.8 0 1 1-5.6 0v-4.9a2.8 2.8 0 0 1 1.3-2.366Z"/></g></svg></span>Mouse Vault</a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a class="nav-home" href="index.html">Browse</a>
-      <a class="nav-sim" href="stress-demo.html">Simulations</a>
+      <a class="nav-sim" href="simulations.html">Simulations</a>
       <a href="collections/printables-755158.html">CAD Shapes</a>
       <a href="archive.html">Scan Archive</a>
-      <a href="sources.html">Sources</a>
       <a href="about.html">About</a>
     </nav>
-    <a class="sim-shortcut" href="stress-demo.html">Simulations</a>
+    <a class="sim-shortcut" href="simulations.html">Simulations</a>
     <details class="appearance">
       <summary title="Theme" aria-label="Theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></summary>
       <div class="theme-switch" role="group" aria-label="Theme">
@@ -65,7 +64,7 @@
         <ul class="rows">
           <li><span><a href="index.html">All Models</a><span class="row-sub">Every mouse, with search and filters.</span></span></li>
           <li><span><a href="archive.html">Scan Archive</a><span class="row-sub">Find earlier exterior scans by name.</span></span></li>
-          <li><span><a href="sources.html">Sources and Licences</a><span class="row-sub">Where the models came from and what you may do with them.</span></span></li>
+          <li><span><a href="about.html#sources">Sources and Licences</a><span class="row-sub">Where the models came from and what you may do with them.</span></span></li>
           <li><span><a href="agent/index.md">Every Model as Text</a><span class="row-sub">Dimensions, part lists and model notes.</span></span></li>
         </ul>
       </div>
@@ -77,8 +76,8 @@
   <div class="wrap">
     <div>
       <nav aria-label="More">
-        <a href="stress-demo.html">Structural Simulations</a>
-        <a href="sources.html">Sources and Licences</a>
+        <a href="simulations.html">Structural Simulations</a>
+        <a href="about.html#sources">Sources and Licences</a>
         <a href="materials.html">Shell Materials</a>
         <a href="priorities.html">Shortlist</a>
         <a href="archive.html">Scan Archive</a>
@@ -115,10 +114,11 @@
   document.querySelectorAll('form[action]').forEach(function (form) {
     if (relative(form.getAttribute('action'))) form.setAttribute('action', root + form.getAttribute('action'));
   });
-  import(root + 'assets/js/site.js?v=mv44').catch(function () { /* the theme buttons simply stay idle */ });
+  import(root + 'assets/js/site.js?v=mv45').catch(function () { /* the theme buttons simply stay idle */ });
 
   // 3. If the address looks like one the earlier site used, or like a mouse's name, say where that is now.
-  var rest = decodeURIComponent(location.pathname.slice(root.length)).replace(/\/+$/, '');
+  var rest = location.pathname.slice(root.length).replace(/\/+$/, '');
+  try { rest = decodeURIComponent(rest); } catch { /* Allow an unmatched percent in an old bookmark. */ }
   var suggest = document.getElementById('suggest');
   var offer = function (lead, href, words) {
     var link = document.createElement('a');
@@ -133,8 +133,15 @@
     try { return (await fetch(root + path, { method: 'HEAD' })).ok; } catch (error) { return false; }
   };
   var match;
-  if (/^(api|editor)(\/|$)/.test(rest) || /^ai\/source/.test(rest)) {
-    offer('This address belonged to the earlier version of the site, which ran on a server. This copy is plain files; how it is built is on', 'source.html', 'the page about the website');
+  if (/^(?:press|crush|simulations?)(?:\.html)?(?:\/|$)/i.test(rest)) {
+    var params = new URLSearchParams(location.search);
+    var wanted = params.get('model') || params.get('id') || rest.split('/')[1] || '';
+    var target = new URLSearchParams();
+    if (wanted) target.set('model', wanted.replace(/^elo-/, ''));
+    if (/^crush/i.test(rest)) target.set('test', params.get('case') === 'pistons' ? 'pistons' : 'press');
+    offer('The pressure and fracture studies are now under', 'simulations.html' + (target.size ? '?' + target : ''), 'Simulations');
+  } else if (/^(api|editor)(\/|$)/.test(rest) || /^ai\/source/.test(rest)) {
+    offer('The file map for the current version is under', 'about.html#code', 'Website Code');
   } else if ((match = /^ai\/scans\/([^/]+)/.exec(rest)) && await exists('agent/scans/' + match[1] + '.md')) {
     offer('This shape scan is now a text report:', 'agent/scans/' + encodeURIComponent(match[1]) + '.md', 'agent/scans/' + match[1] + '.md');
   } else if (/^ai\/scans$/.test(rest)) {

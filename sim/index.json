@@ -1,11 +1,82 @@
 {
  "schema": 0,
- "note": "Written by tools/build_sim_index.py. models = catalogue ids (or geometry ids) that have a stress test under sim/<id>/.",
+ "note": "Written by tools/build_sim_index.py. Replays live at sim/replays/<geometryId>/run.json. Other tests use sim/<id>/manifest.json.",
  "materials": {
   "file": "materials.json",
   "count": 18,
   "sha256": "f42e80009d4eee59634d76f9ebeac2ecd20fb5070d0b22a782b3f1a10456aeec"
  },
  "demo": "_demo",
- "models": {}
+ "models": {
+  "elo-attack-shark-r5-turbo": {
+   "type": "replay",
+   "id": "attack-shark-r5-turbo",
+   "crush": false
+  },
+  "elo-g-wolves-fenrir-asym-8k": {
+   "type": "replay",
+   "id": "g-wolves-fenrir-asym-8k",
+   "crush": false
+  },
+  "elo-g-wolves-hsk-plus-4k": {
+   "type": "replay",
+   "id": "g-wolves-hsk-plus-4k",
+   "crush": false
+  },
+  "elo-g-wolves-hsk-pro-v2-8k": {
+   "type": "replay",
+   "id": "g-wolves-hsk-pro-v2-8k",
+   "crush": false
+  },
+  "elo-g-wolves-ht-s2-8k": {
+   "type": "replay",
+   "id": "g-wolves-ht-s2-8k",
+   "crush": false
+  },
+  "elo-g-wolves-ht-s2-pro-8k": {
+   "type": "replay",
+   "id": "g-wolves-ht-s2-pro-8k",
+   "crush": false
+  },
+  "elo-g-wolves-htr-pro-8k": {
+   "type": "replay",
+   "id": "g-wolves-htr-pro-8k",
+   "crush": false
+  },
+  "elo-g-wolves-hts-plus-8k": {
+   "type": "replay",
+   "id": "g-wolves-hts-plus-8k",
+   "crush": true
+  },
+  "elo-g-wolves-hts-plus-pro": {
+   "type": "replay",
+   "id": "g-wolves-hts-plus-pro",
+   "crush": false
+  },
+  "elo-g-wolves-hts-ultra-8k": {
+   "type": "replay",
+   "id": "g-wolves-hts-ultra-8k",
+   "crush": false
+  },
+  "elo-g-wolves-htx-mini-8k": {
+   "type": "replay",
+   "id": "g-wolves-htx-mini-8k",
+   "crush": false
+  },
+  "elo-g-wolves-htx-mini-asym": {
+   "type": "replay",
+   "id": "g-wolves-htx-mini-asym",
+   "crush": false
+  },
+  "elo-g-wolves-htx-ultra-8k": {
+   "type": "replay",
+   "id": "g-wolves-htx-ultra-8k",
+   "crush": false
+  },
+  "elo-g-wolves-warg": {
+   "type": "replay",
+   "id": "g-wolves-warg",
+   "crush": false
+  }
+ }
 }
