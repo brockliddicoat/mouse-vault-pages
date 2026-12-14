@@ -1,4 +1,4 @@
-import { CanvasView } from './canvas-view.js?v=mv45';
+import { CanvasView } from './canvas-view.js?v=mv47';
 // The 3D stage: one canvas, one camera, studio lights that travel with the camera,
 // free orbit, and drawing only when something changed.
 // "The model is lit like a studio object: matte light-grey material on the paper background,
@@ -203,9 +203,32 @@ export class Stage {
     const width = Math.max(1, Math.round(rect.width));
     const height = Math.max(1, Math.round(rect.height));
     this.renderer.setSize(width, height, false);
+    this.playbackCanvas?.setSize(width,height);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.controls.handleResize();
+    this.invalidate();
+  }
+
+  // When the WebGL implementation is itself a software rasterizer, drawing
+  // the replay directly on a 2D surface avoids a costly GPU emulation step.
+  // Leave controls and the original viewer's renderer attached to its canvas.
+  usePlaybackCanvas(enabled) {
+    if (enabled === !!this.playbackCanvas) return;
+    if (enabled) {
+      const layer = document.createElement('canvas');
+      layer.className = 'playback-surface';
+      layer.setAttribute('aria-hidden','true');
+      layer.style.pointerEvents = 'none';
+      this.canvas.after(layer);
+      this.canvas.style.opacity = '0';
+      this.playbackCanvas = new CanvasView(layer);
+      this.playbackCanvas.setSize(this.host.clientWidth,this.host.clientHeight);
+    } else {
+      this.playbackCanvas.canvas.remove();
+      this.playbackCanvas = null;
+      this.canvas.style.removeProperty('opacity');
+    }
     this.invalidate();
   }
 
@@ -226,7 +249,7 @@ export class Stage {
       this.camera.near = Math.max(0.05, distance - reach);
       this.camera.far = Math.max(this.camera.near + 1, distance + reach);
       this.camera.updateProjectionMatrix();
-      this.renderer.render(this.scene, this.camera);
+      (this.playbackCanvas || this.renderer).render(this.scene, this.camera);
       for (const callback of this.onFrame) callback();
     }
     if (this._active && !this._request) this._request = requestAnimationFrame(() => this.#tick());

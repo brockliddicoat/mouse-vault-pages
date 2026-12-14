@@ -1,5 +1,5 @@
 // Parametric fixtures. The moving contact faces follow the study in millimetres.
-import { THREE } from './stage.js?v=mv45';
+import { THREE } from './stage.js?v=mv47';
 
 export function disposeTree(group) {
   group?.removeFromParent();
@@ -75,7 +75,22 @@ export function makeRig(test) {
       top = 15;
     } else {
       const wide = test.key === 'press';
-      box(tool,steel,wide ? 80 : 70,wide ? 140 : 70,8,0,0,4);
+      if (wide) {
+        // Keep the footprint, thickness and contact height of the recorded
+        // platen, but let the user see the shell through its centre.
+        const plate=box(tool,['#a9c8df',.05,.18],80,140,8,0,0,4);
+        plate.material.transparent=true;
+        plate.material.opacity=.16;
+        plate.material.depthWrite=false;
+        for (const s of [-1,1]) {
+          for (const z of [.3,7.7]) {
+            box(tool,steel,80,.48,.6,0,s*69.76,z);
+            box(tool,steel,.48,140,.6,s*39.76,0,z);
+          }
+          for (const y of [-69.7,69.7]) box(tool,bright,.6,.6,8,s*39.7,y,4);
+        }
+        cylinder(tool,steel,18,1.5,0,0,6.5);
+      } else box(tool,steel,70,70,8,0,0,4);
       top = 8;
     }
     cylinder(tool,black,16,6,0,0,top);

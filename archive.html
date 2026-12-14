@@ -1,77 +1,16 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Scan Archive, Mouse Vault</title>
-<meta name="description" content="Look up archived mouse scans and download individual models in millimetres.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Mouse Vault">
-<meta property="og:description" content="Archived mouse scans, shape references and source versions.">
-<meta property="og:type" content="website">
-<script>try{var t=localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="icon" href="assets/favicon.svg?v=mv45" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css?v=mv45">
-<link rel="stylesheet" href="assets/css/site.css?v=mv45">
-<link rel="alternate" type="application/json" href="archive.json" title="Archived Scans">
-<link rel="help" type="text/plain" href="llms.txt" title="Data Guide">
-<link rel="preload" href="archive.json" as="fetch" crossorigin>
-<script type="module" src="assets/js/archive.js?v=mv46"></script>
-</head>
-<body class="page-home">
-<a class="skip" href="#archived">Skip to the Mice</a>
-<header class="site-head">
-  <div class="wrap">
-    <a class="wordmark" href="index.html"><span class="brand-icon" data-mark="vault-door" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 64 64" focusable="false"><g fill="currentColor"><rect x="5" y="6" width="51" height="52" rx="12" fill="none" stroke="currentColor" stroke-width="5.5"/><rect x="53" y="15" width="9" height="12" rx="3"/><rect x="53" y="37" width="9" height="12" rx="3"/><path d="M29 13.584A13.5 13.5 0 0 0 17 27v10a13.5 13.5 0 0 0 27 0V27A13.5 13.5 0 0 0 32 13.584v7.35a2.8 2.8 0 0 1 1.3 2.366v4.9a2.8 2.8 0 1 1-5.6 0v-4.9a2.8 2.8 0 0 1 1.3-2.366Z"/></g></svg></span>Mouse Vault</a>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <a class="nav-home" href="index.html">Browse</a>
-      <a class="nav-sim" href="simulations.html">Simulations</a>
-      <a href="collections/printables-755158.html">CAD Shapes</a>
-      <a href="archive.html" aria-current="page">Scan Archive</a>
-      <a href="about.html">About</a>
-    </nav>
-    <a class="sim-shortcut" href="simulations.html">Simulations</a>
-    <details class="appearance">
-      <summary title="Theme" aria-label="Theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></summary>
-      <div class="theme-switch" role="group" aria-label="Theme">
-        <button type="button" data-theme="auto">System</button>
-        <button type="button" data-theme="light">Light</button>
-        <button type="button" data-theme="dark">Dark</button>
-      </div>
-    </details>
-    <button class="nav-toggle" aria-expanded="false" aria-label="Menu" aria-controls="site-nav" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  </div>
-</header>
-
-<main id="main">
-  <div class="wrap">
-    <header class="page-head">
-      <h1>Scan Archive</h1>
-      <p class="lede">Earlier scans and shape references. Some variants share a file, so check the source before using one to judge fit.</p>
-    </header>
-    <label class="search">
-      <span class="sr-only">Search Archived Names</span>
-      <input type="search" id="q" placeholder="Search Archived Mice" autocomplete="off" spellcheck="false">
-    </label>
-    <div class="lib-meta"><p class="lib-count" id="count" role="status">Loading archive…</p></div>
-    <ul class="rows" id="archived" tabindex="-1"></ul>
-    <p class="btn-row"><button class="btn" id="more" type="button" hidden>Show More</button></p>
-  </div>
-</main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div>
-      <nav aria-label="More">
-        <a href="simulations.html">Structural Simulations</a>
-        <a href="about.html#sources">Sources and Licences</a>
-        <a href="materials.html">Shell Materials</a>
-        <a href="priorities.html">Shortlist</a>
-        <a href="archive.html">Scan Archive</a>
-        <a href="llms.txt">Data Guide</a>
-      </nav>
-      <p>Models belong to their creators. The site code is MIT licensed. <a href="MODEL-NOTICES.txt">Model Notices</a>, <a href="WEBSITE-LICENSE.txt">Website Licence</a></p>
-    </div>
-  </div>
-</footer>
-</body>
-</html>
+<title>Browse, Mouse Vault</title>
+<link rel="canonical" href="index.html">
+<script>
+const next = new URL('index.html', location.href);
+next.search = location.search;
+if (!next.searchParams.get('q')) next.searchParams.set('show','shape');
+next.hash = 'other-models';
+location.replace(next.href);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=index.html?show=shape#other-models"></noscript>
+</head><body><a href="index.html?show=shape#other-models">Browse Models</a></body></html>

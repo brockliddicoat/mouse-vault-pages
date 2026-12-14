@@ -29,7 +29,7 @@ Every path in this guide is relative to the folder this file is in. The site can
 Start at agent/index.md. Reports use Markdown and JSON. The Pages build stores larger drawings and height maps as gzip-compressed JSON. Use the filenames in agent-files.json.
 - agent/MODEL_ID.md: one model: measured size, part list, sources, notes.
 - agent/MODEL_ID/: its data files (part lists, circuit board outline, drawings, height maps). agent-files.json lists the files in every such folder with their sizes, so you do not have to guess names.
-- agent/scans/index.md: the archive of exterior scans. Open archive.html to browse earlier names and download each model.
+- agent/scans/index.md: the archive of exterior scans. Search by name in index.html to find earlier scans and download each model.
 - agent/eloshapes/index.md, agent/sources/findmymouse/index.md, agent/collections/printables-755158.md: source indexes.
 
 ## Data
@@ -56,7 +56,7 @@ These need JavaScript unless stated.
 - trial.html: one early stress trial, kept as a record. It is not validated.
 - simulations.html?model=MODEL_ID opens that mouse's press and grip recordings. G-Wolves HTS Plus 8K also has &test=press and &test=pistons for the two fracture runs.
 - stress-demo.html: the stress view on a made-up test piece. Demo data, not a mouse.
-- collections/printables-755158.html: seven outside-shape CAD forms.
+- collections/printables-755158.html lists CAD Shapes as coming soon.
 - about.html#code: what the site is, how it is built and how to change it.
 
 ## Assembly category rules

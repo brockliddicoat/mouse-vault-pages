@@ -1,44 +1,63 @@
-import './site.js?v=mv45';
-import { productName } from './plain.js?v=mv45';
+// Extra name matches live in Browse so older sources do not need a second search.
+import { productName } from './plain.js?v=mv47';
 import { fetchJSON, h, $, url, foldWords, matchWords, fmt } from './data.js';
 
-const query = $('#q'), list = $('#archived'), more = $('#more');
-query.value = new URLSearchParams(location.search).get('q') || '';
-const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
-let matches = [];
+const host = $('#other-models'), list = $('#archived'), more = $('#more');
+let records, results = [], request = 0;
 
-function showMore(count = 40) {
-  const start = list.childElementCount;
-  for (const m of matches.slice(start, start + count)) {
+function append(start, count) {
+  for (const m of results.slice(start, start + count)) {
     const link = url('mouse.html?id=' + encodeURIComponent(m.id));
-    list.append(h('li', h('span', h('a', {href: link}, productName(m.name)),
+    list.append(h('li', h('span', h('a', {href:link},productName(m.name)),
       h('span.row-sub', productName(m.source) + ', ' + fmt.one(m.lengthMm) + ' mm')),
       h('span.row-end', 'STL')));
   }
-  more.hidden = list.childElementCount >= matches.length;
+  more.hidden = list.childElementCount >= results.length;
 }
 more.addEventListener('click', () => {
   const first = list.childElementCount;
-  showMore();
-  history.replaceState({shown:list.childElementCount}, '', location.href);
+  append(first, 30);
   list.children[first]?.querySelector('a')?.focus({preventScroll:true});
 });
+host.addEventListener('toggle', () => {
+  if (host.open && !list.childElementCount) append(0, 15);
+});
 
-fetchJSON('archive.json').then(({models}) => {
-  models.sort((a,b) => collator.compare(a.name,b.name));
-  for (const m of models) m.words = foldWords([m.name, m.id, ...(m.aliases || [])].join(' '));
-  function search(restore = false) {
-    const typed = foldWords(query.value);
-    matches = models.filter(m => matchWords(m.words, typed));
-    $('#count').textContent = fmt.int(matches.length) + (matches.length === 1 ? ' Entry' : ' Entries');
-    const current = new URL(location.href);
-    if (query.value) current.searchParams.set('q', query.value);
-    else current.searchParams.delete('q');
-    const count = restore && Number.isInteger(history.state?.shown) ? history.state.shown : 40;
-    list.replaceChildren();
-    showMore(count);
-    history.replaceState({shown:Math.max(40,list.childElementCount)}, '', current);
+export async function matchEarlier({q,brand,show,sort}, primaryCount, fromBookmark) {
+  const current = ++request;
+  host.hidden = true;
+  list.replaceChildren();
+  if ((show && show !== 'shape') || (!q.trim() && !brand && !show && !fromBookmark)) return;
+  try {
+    records ||= fetchJSON('archive.json').then(({models}) => models.map(m => ({
+      ...m, words:foldWords([m.name,m.id,m.source,...(m.aliases || [])].join(' ')),
+    })));
+    const all = await records;
+    if (request !== current) return;
+    const terms = foldWords(q);
+    results = all.filter(m => (!brand || brand.toLowerCase() === m.brand.toLowerCase()) && matchWords(m.words,terms));
+    if (!results.length) return;
+    const collator = new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+    results.sort((a,b) => {
+      const size = sort === 'longest' ? b.lengthMm-a.lengthMm : sort === 'shortest' ? a.lengthMm-b.lengthMm :
+        sort === 'widest' ? b.widthMm-a.widthMm : 0;
+      return size || collator.compare(a.name,b.name);
+    });
+    $('#other-count').textContent = fmt.int(results.length)+(results.length === 1 ? ' Earlier Scan' : ' Earlier Scans');
+    host.hidden = false;
+    host.open = !primaryCount || fromBookmark;
+    if (host.open) append(0,15);
+    if (!primaryCount) {
+      $('#results').replaceChildren();
+      $('#count').textContent = fmt.int(results.length)+(results.length === 1 ? ' Scan' : ' Scans');
+    }
+    if (fromBookmark) host.scrollIntoView({block:'start'});
+  } catch {
+    records = null;
+    if (request !== current) return;
+    host.hidden = false;
+    host.open = false;
+    more.hidden = true;
+    $('#other-count').textContent = 'Earlier Scans Unavailable';
   }
-  query.addEventListener('input', () => search());
-  search(true);
-}).catch(() => { $('#count').textContent = 'Unable to load the scan archive. Please reload the page.'; });
+}

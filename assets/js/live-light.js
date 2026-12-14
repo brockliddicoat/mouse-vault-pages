@@ -1,0 +1,244 @@
+// Rasterize the primary hit at the current camera resolution. Trace secondary
+// paths through a 1 mm volume of the current mesh, including newly exposed faces.
+// Unlike a screen-space probe this also sees the underside and hidden parts.
+// Once motion stops the worker can refine the same view against the triangles.
+import { THREE } from './stage.js?v=mv47';
+
+const NX = 128, NY = 160, NZ = 64, PLANE = NX*NY;
+const vertex = `
+  varying vec3 hit, shadingNormal, reflectance;
+  uniform vec3 base;
+  void main() {
+    vec4 world = modelMatrix * vec4(position,1.0);
+    hit = vec3(world.x,-world.z,world.y);
+    vec3 n = transpose(mat3(viewMatrix))*normalMatrix*normal;
+    shadingNormal = vec3(n.x,-n.z,n.y);
+    reflectance = base;
+    #ifdef USE_COLOR
+      reflectance *= color;
+    #endif
+    gl_Position = projectionMatrix * viewMatrix * world;
+  }
+`;
+
+const fragment = `
+  precision highp sampler3D;
+  uniform sampler3D volume;
+  uniform vec3 dimensions;
+  uniform float metal, roughness, seed;
+  uniform bool hasBed;
+  varying vec3 hit, shadingNormal, reflectance;
+
+  // Stratify the sampled light and bounce directions over neighbouring pixels.
+  float random(inout vec2 uv) {
+    uv += vec2(19.19,3.31);
+    vec3 h = fract(uv.xyx*vec3(.1031,.1030,.0973));
+    h += dot(h,h.yzx+33.33);
+    return fract((h.x+h.y)*h.z);
+  }
+  vec3 sky(vec3 d) {
+    float a = clamp(d.z*.55+.48,0.,1.);
+    vec3 studio = mix(vec3(.14,.155,.19),vec3(.96,.98,1.),a);
+    float strip = smoothstep(.86,.94,abs(d.x)) * smoothstep(-.35,.1,d.z);
+    return studio + vec3(1.4)*strip;
+  }
+
+  // Steps are in physical millimetres. Test the bed analytically so it stays
+  // continuous under thin pieces and rays which leave the volume.
+  float castRay(vec3 p,vec3 d) {
+    vec3 q = p + vec3(64.,80.,1.);
+    vec3 lo = min(-q/(d+1e-7),(dimensions-q)/(d+1e-7));
+    float start = max(0.,max(lo.x,max(lo.y,lo.z)));
+    q += d*start;
+    for (int i=0;i<44;i++) {
+      if (any(lessThan(q,vec3(0.))) || any(greaterThanEqual(q,dimensions))) break;
+      float r = texelFetch(volume,ivec3(q),0).r;
+      if (r>0.) return r;
+      q += d*(i<14 ? .91 : 1.35);
+    }
+    if (hasBed && d.z<-.0001 && p.z>0.) {
+      vec2 onBed = abs(p.xy-d.xy*p.z/d.z);
+      if (onBed.x<102. && onBed.y<84.) return .42;
+    }
+    return 0.;
+  }
+
+  void main(){
+    vec3 n = normalize(shadingNormal);
+    vec3 eye = vec3(cameraPosition.x,-cameraPosition.z,cameraPosition.y);
+    vec3 v = normalize(eye-hit);
+    if(dot(v,n)<0.) n=-n;
+    vec2 uv=gl_FragCoord.xy+seed*vec2(5.41,7.63);
+    vec3 origin=hit+n*1.32;
+    vec3 light=normalize(vec3(-110.+(random(uv)-.5)*54.,145.+(random(uv)-.5)*72.,214.)-hit);
+    float lambert=max(0.,dot(n,light));
+    float visibility=castRay(origin,light)>0. ? .17 : 1.;
+    float shine = pow(max(0.,dot(n,normalize(light+v))),mix(92.,9.,roughness));
+    vec3 direct=(reflectance*lambert*1.12+vec3(shine*(.085+.52*metal)))*visibility;
+    float a=6.2831853*random(uv), z=2.*random(uv)-1.;
+    vec3 u=vec3(sqrt(max(0.,1.-z*z))*vec2(cos(a),sin(a)),z);
+    // Cosine-weighted diffuse bounce or a rough specular bounce for steel.
+    vec3 bounce=normalize(n+u);
+    vec3 mirror=reflect(-v,n);
+    if (metal>.25) bounce=normalize(mirror+roughness*roughness*u);
+    float albedo=castRay(origin,bounce);
+    vec3 incoming=albedo>0. ? vec3(albedo*.65) : sky(bounce);
+    vec3 indirect=reflectance*incoming;
+    vec3 rim=vec3(pow(1.-max(0.,dot(n,v)),4.)*.085);
+    vec3 shaded=reflectance*.27+direct+indirect*.34+rim;
+    shaded=mix(shaded, incoming*(.55+metal*.22)+direct*.28+rim,metal);
+    gl_FragColor=vec4(shaded,1.);
+    #include <colorspace_fragment>
+  }
+`;
+
+// Occupancy and scalar secondary reflectance. Primary colours remain full RGB.
+function raster(grid, geometry) {
+  const p=geometry.attributes.position.array, c=geometry.attributes.color.array;
+  const index=geometry.index.array, end=Math.min(index.length,geometry.drawRange.count);
+  function store(x,y,z,value) {
+    if (x>=0 && x<NX && y>=0 && y<NY && z>=0 && z<NZ)
+      grid[(x|0)+(y|0)*NX+(z|0)*PLANE]=value;
+  }
+  for (let face=0;face<end;face+=3) {
+    const i=index[face]*3, j=index[face+1]*3, k=index[face+2]*3;
+    const x=p[i]+64,y=p[i+1]+80,z=p[i+2]+1;
+    const shade=Math.max(4,Math.min(255,64*c[i]+152*c[i+1]+39*c[i+2]));
+    store(x,y,z,shade);
+    const ux=p[j]-p[i],uy=p[j+1]-p[i+1],uz=p[j+2]-p[i+2];
+    const vx=p[k]-p[i],vy=p[k+1]-p[i+1],vz=p[k+2]-p[i+2];
+    const reach=Math.max(Math.abs(ux),Math.abs(uy),Math.abs(uz),Math.abs(vx),Math.abs(vy),Math.abs(vz));
+    if (reach<.78) continue;
+    const steps=Math.min(24,Math.ceil(reach*1.3));
+    for(let u=0;u<=steps;u++) for(let v=0;u+v<=steps;v++)
+      store(x+(ux*u+vx*v)/steps,y+(uy*u+vy*v)/steps,z+(uz*u+vz*v)/steps,shade);
+  }
+}
+
+// The contact tools are rigid and can be filled directly from their dimensions.
+function contact(grid,test,frame,scale) {
+  const row=test.frames?.[frame];
+  const side=test.key==='pistons' || test.tools?.length===2;
+  const centre=i => row ? (side ? [row[3+i],...test.station] : [0,0,row[3]]) :
+    test.tools[i].start.map((v,j)=>v+test.tools[i].delta[j]*frame*scale);
+  if(side) {
+    for(let i=0;i<2;i++){
+      const [a,b,c]=centre(i);
+      for(let z=Math.floor(c)-5;z<c+5;z++) for(let y=Math.floor(b)-5;y<b+5;y++) {
+        if ((z-c)**2+(y-b)**2>16) continue;
+        const offset=(z+1)*PLANE+(y+80)*NX;
+        const tip=offset+Math.round(a+64);
+        grid.fill(103,i ? tip : offset,i ? offset+NX : tip);
+      }
+    }
+  } else {
+    const [cx,cy,cz]=centre(0), cylinder=test.key==='hump_pad';
+    const x=cylinder ? 20 : row ? 40 : 35, y=cylinder ? 20 : row ? 70 : 35;
+    if (test.key==='press') return; // The wide plate is drawn as a transparent cutaway.
+    const start=Math.round(cz)+1;
+    for(let z=start;z<Math.min(NZ,start+(cylinder ? 15 : 8));z++){
+      for(let dy=-y;dy<=y;dy++){
+        const r=cylinder ? Math.round(Math.sqrt(y*y-dy*dy)) : x;
+        const line=z*PLANE+(80+Math.round(cy)+dy)*NX+64+Math.round(cx);
+        grid.fill(cylinder ? 28 : 120,line-r,line+r);
+      }
+    }
+  }
+}
+
+// Canvas-only browsers sample the same volume at vertices. This avoids
+// requiring a WebGL context just to see indirect lighting during playback.
+function software(mesh,grid,frame) {
+  const {position,normal,color}=mesh.geometry.attributes;
+  const p=position.array, n=normal.array;
+  const original=mesh.userData.unlit;
+  if (!original) return;
+  for(let i=0;i<p.length;i+=3) {
+    const angle=(i*2.39996+frame*.62)%6.28318;
+    const h=2*((i*.61803)%1)-1, r=Math.sqrt(1-h*h);
+    const dx=n[i]+r*Math.cos(angle),dy=n[i+1]+r*Math.sin(angle),dz=n[i+2]+h;
+    const length=Math.sqrt(dx*dx+dy*dy+dz*dz)||1;
+    let multiplier=1.08+dz/length*.18;
+    let x=p[i]+64+n[i]*1.4, y=p[i+1]+80+n[i+1]*1.4, z=p[i+2]+1+n[i+2]*1.4;
+    for(let j=0;j<26;j++) {
+      x+=dx/length; y+=dy/length; z+=dz/length;
+      if (x<0 || x>=NX || y<0 || y>=NY || z<0 || z>=NZ) break;
+      const albedo=grid[(x|0)+(y|0)*NX+(z|0)*PLANE];
+      if (albedo) {multiplier=.68+albedo/640;break;}
+    }
+    for(let c=i;c<i+3;c++) color.array[c]=original[c]*multiplier;
+  }
+  color.needsUpdate=true;
+}
+
+export class LiveLight {
+  constructor(stage) {
+    const gl=stage.renderer.getContext?.();
+    const info=gl?.getExtension('WEBGL_debug_renderer_info');
+    // A software WebGL driver running the fragment shader for every sample
+    // is much slower than tracing at the vertices directly in JavaScript.
+    const emulated=info && /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+    this.gpu=!!stage.renderer.isWebGLRenderer && !emulated;
+    this.grid=new Uint8Array(PLANE*NZ);
+    this.materials=new Map();
+    this.seed={value:0};
+    this.hasBed={value:true};
+    this.texture=new THREE.Data3DTexture(this.grid,NX,NY,NZ);
+    this.texture.format=THREE.RedFormat;
+    this.texture.minFilter=this.texture.magFilter=THREE.NearestFilter;
+    this.texture.unpackAlignment=1;
+  }
+  shade(mesh) {
+    if (this.materials.has(mesh) || mesh.material.transparent) return;
+    const mat=mesh.material;
+    const shader=new THREE.ShaderMaterial({
+      vertexShader:vertex,fragmentShader:fragment, vertexColors:mat.vertexColors,side:mat.side,
+      uniforms:{
+        base:{value:mat.color},volume:{value:this.texture},
+        dimensions:{value:new THREE.Vector3(NX,NY,NZ)},
+        seed:this.seed,hasBed:this.hasBed,metal:{value:mat.metalness},roughness:{value:mat.roughness},
+      },
+    });
+    mesh.userData.originalMaterial=mat;
+    this.materials.set(mesh,shader);
+    mesh.material=shader;
+  }
+  update(root,model,rig,test,value,scale) {
+    const mesh=model.isMesh ? model : model.children.find(m=>m.visible);
+    this.grid.fill(0);
+    raster(this.grid,mesh.geometry);
+    if (rig.visible) contact(this.grid,test,value,scale);
+    this.seed.value=value;
+    this.hasBed.value=rig.visible;
+    if (this.gpu) {
+      this.texture.needsUpdate=true;
+      root.traverseVisible(o=>{if (o.isMesh) this.shade(o);});
+    } else {
+      this.restoreSoftware();
+      this.softwareMesh=mesh;
+      const attr=mesh.geometry.attributes.color;
+      if (!this.buffer || this.buffer.length!==attr.array.length) this.buffer=new Float32Array(attr.array.length);
+      this.buffer.set(attr.array);
+      mesh.userData.unlit=this.buffer;
+      software(mesh,this.grid,value);
+    }
+  }
+  restoreSoftware(){
+    if (!this.softwareMesh) return;
+    const m=this.softwareMesh;
+    m.geometry.attributes.color.array.set(m.userData.unlit);
+    m.geometry.attributes.color.needsUpdate=true;
+    delete m.userData.unlit;
+    this.softwareMesh=null;
+  }
+  clear() {
+    this.restoreSoftware();
+    for(const [mesh,material] of this.materials) {
+      mesh.material=mesh.userData.originalMaterial;
+      delete mesh.userData.originalMaterial;
+      material.dispose();
+    }
+    this.materials.clear();
+    if (this.texture.version>0) this.texture.dispose();
+  }
+}

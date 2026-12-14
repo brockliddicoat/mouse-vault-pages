@@ -1,4 +1,4 @@
-import { applyTheme, copyText } from './site.js?v=mv45';
+import { applyTheme, copyText } from './site.js?v=mv47';
 
 const designs = ['click-lock', 'vault-dial', 'vault-door', 'keyhole', 'cursor-lock', 'safe-wheel'];
 const gallery = document.querySelector('.logo-grid');
@@ -8,7 +8,7 @@ const inlineIcon = mark.firstElementChild;
 const icon = document.querySelector('link[rel="icon"]');
 const url = new URL(location.href);
 const library = document.querySelector('#logo-library');
-const source = id => new URL('../marks/' + id + '.svg?v=mv45', import.meta.url).href;
+const source = id => new URL('../marks/' + id + '.svg?v=mv47', import.meta.url).href;
 
 function drawMark(element) {
   element.style.setProperty('--mark', 'url("' + source(element.dataset.mark) + '")');

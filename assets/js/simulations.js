@@ -1,6 +1,6 @@
-import './site.js?v=mv45';
+import './site.js?v=mv47';
 import { $, h, fetchJSON, loadCatalog } from './data.js';
-import { displayName } from './plain.js?v=mv45';
+import { displayName } from './plain.js?v=mv47';
 
 const choice = $('#run-model'), host = $('#panel-stress'), loading = $('#stage-load');
 const params = new URL(location.href).searchParams;
@@ -15,8 +15,8 @@ function report(error) {
 
 async function init() {
   const [{Stage}, {ReplayPanel}, index, catalog] = await Promise.all([
-    import('./stage.js?v=mv45'),import('./replay.js?v=mv45'),
-    fetchJSON('sim/index.json?v=mv45'),loadCatalog()
+    import('./stage.js?v=mv47'),import('./replay.js?v=mv47'),
+    fetchJSON('sim/index.json?v=mv47'),loadCatalog()
   ]);
   const stage = new Stage($('#stage'));
   $('#reset-view').addEventListener('click', () => stage.frame());
@@ -30,7 +30,7 @@ async function init() {
   choice.value = model.id;
   choice.disabled = false;
 
-  async function select(test) {
+  async function select(test,auto = false) {
     panel?.dispose();
     const selected = catalog.byId.get(choice.value);
     const onTest = (key, render) => {
@@ -49,12 +49,13 @@ async function init() {
       if (panel !== next) return;
       next.show();
       loading.classList.add('is-done');
+      if (auto && !document.hidden && next.current && !matchMedia('(prefers-reduced-motion: reduce)').matches) next.play();
     } catch (error) {
       if (panel === next) report(error);
     }
   }
 
   choice.addEventListener('change', () => select());
-  await select(params.get('test'));
+  await select(params.get('test'),params.get('play') !== '0');
 }
 init().catch(report);

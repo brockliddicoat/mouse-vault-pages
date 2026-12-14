@@ -115,7 +115,7 @@ export class CanvasView {
           if (l0 < -1e-7 || l1 < -1e-7 || l2 < -1e-7) continue;
           const p = y*width+x, q = l0*v[a0+2] + l1*v[a1+2] + l2*v[a2+2];
           if (q <= depth[p] || l0*v[a0+4]+l1*v[a1+4]+l2*v[a2+4] < 0) continue;
-          depth[p] = q;
+          if (material.depthWrite !== false) depth[p] = q;
           const shade = (l0*v[a0+3] + l1*v[a1+3] + l2*v[a2+3])/q;
           let red = r, green = g, blue = b;
           if (colors) {
@@ -132,10 +132,17 @@ export class CanvasView {
             green = tex.data[pixel+1];
             blue = tex.data[pixel+2];
           }
+          if (material.transparent && material.opacity < 1 && data[4*p+3]) {
+            const opacity = material.opacity;
+            data[4*p] += (red*shade-data[4*p])*opacity;
+            data[4*p+1] += (green*shade-data[4*p+1])*opacity;
+            data[4*p+2] += (blue*shade-data[4*p+2])*opacity;
+            continue;
+          }
           data[4*p] = red*shade;
           data[4*p+1] = green*shade;
           data[4*p+2] = blue*shade;
-          data[4*p+3] = 255;
+          data[4*p+3] = material.transparent ? material.opacity*255 : 255;
         }
       }
     }

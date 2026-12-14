@@ -10,15 +10,15 @@
 <meta property="og:description" content="Browse 3D mouse scans and assemblies by brand, dimensions and weight. Download individual STL and STEP files.">
 <meta property="og:type" content="website">
 <!-- The previous site opened a mouse with index.html#<id>. Send those links to the mouse page. -->
-<script>(function(){try{var id=decodeURIComponent(location.hash.slice(1));if(id&&id!=='main'&&id!=='results')location.replace('mouse.html?id='+encodeURIComponent(id))}catch(e){}})()</script>
+<script>(function(){try{var id=decodeURIComponent(location.hash.slice(1));if(id&&id!=='main'&&id!=='results'&&id!=='other-models')location.replace('mouse.html?id='+encodeURIComponent(id))}catch(e){}})()</script>
 <script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('mv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="icon" href="assets/favicon.svg?v=mv45" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/tokens.css?v=mv45">
-<link rel="stylesheet" href="assets/css/site.css?v=mv45">
+<link rel="icon" href="assets/favicon.svg?v=mv47" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css?v=mv47">
+<link rel="stylesheet" href="assets/css/site.css?v=mv47">
 <link rel="alternate" type="application/json" href="catalog.json" title="Mouse Model Catalogue">
 <link rel="help" type="text/plain" href="llms.txt" title="Data Guide">
 <link rel="preload" href="catalog.json" as="fetch" crossorigin>
-<script type="module" src="assets/js/library.js?v=mv45"></script>
+<script type="module" src="assets/js/library.js?v=mv47"></script>
 </head>
 <body class="page-home">
 <a class="skip" href="#results">Skip to the Mice</a>
@@ -29,7 +29,6 @@
       <a class="nav-home" href="index.html" aria-current="page">Browse</a>
       <a class="nav-sim" href="simulations.html">Simulations</a>
       <a href="collections/printables-755158.html">CAD Shapes</a>
-      <a href="archive.html">Scan Archive</a>
       <a href="about.html">About</a>
     </nav>
     <a class="sim-shortcut" href="simulations.html">Simulations</a>
@@ -77,11 +76,16 @@
       </div>
       <div class="filter-feedback">
         <button class="btn btn-quiet" type="button" id="clear" hidden>Clear Filters</button>
-        <a id="archive-search" href="archive.html" hidden>Search the Scan Archive</a>
         <span id="sort-note" hidden></span>
       </div>
     </form>
 
+    <details id="other-models" class="disc more-matches" hidden>
+      <summary id="other-count">Earlier Scans</summary>
+      <p class="small muted">Some names share a scan. Check the source and dimensions before downloading.</p>
+      <ul class="rows" id="archived"></ul>
+      <button class="btn" type="button" id="more" hidden>Show More</button>
+    </details>
     <div class="grid" id="results" tabindex="-1"></div>
 
     <noscript>
@@ -98,7 +102,6 @@
         <a href="about.html#sources">Sources and Licences</a>
         <a href="materials.html">Shell Materials</a>
         <a href="priorities.html">Shortlist</a>
-        <a href="archive.html">Scan Archive</a>
         <a href="llms.txt">Data Guide</a>
       </nav>
       <p>Models belong to their creators. The site code is MIT licensed. <a href="MODEL-NOTICES.txt">Model Notices</a>, <a href="WEBSITE-LICENSE.txt">Website Licence</a></p>
